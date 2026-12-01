@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "organisation": {
+    "legal_name": "BRANDHIVE (Pty) Ltd",
+    "trading_name": "Brandhive",
+    "country": "ZA",
+    "cipc_registration": "2023/600087/07",
+    "csd_master_number": "MAAA1734887",
+    "bbbee_status": "Level 1 Contributor (100% Black & 100% Black Youth Owned EME)",
+    "registered_address": "66 High Road, Norton Park, Benoni, 1509, Gauteng, South Africa",
+    "telephone": "+27 81 455 4743",
+    "website": "https://brandhivegroup.com"
+  },
+  "positioning": "Intelligence-led procurement and supply enterprise connecting institutional and corporate demand with verified suppliers, products, and services.",
+  "mission": "To harness intelligence, technology and commercial relationships to discover economic opportunities, connect demand with supply, and create value across markets.",
+  "capabilities": [
+    "Strategic sourcing & specification matching",
+    "Institutional & business procurement and supply",
+    "Commercial & supply-corridor intelligence",
+    "Authorised OEM & distributor coordination",
+    "Commercial partnerships & national delivery coordination"
+  ],
+  "markets": {
+    "active_primary": [
+      "Public sector & state institutions"
+    ],
+    "applicable_target": [
+      "Technology & enterprise ICT",
+      "Education & research institutions",
+      "Corporate & commercial operations",
+      "Mining & mineral processing",
+      "Industrial & technical MRO",
+      "Infrastructure & utilities"
+    ]
+  },
+  "engagement_endpoints": {
+    "buyer_enquiry": {
+      "page": "https://brandhivegroup.com/buyers.html",
+      "api": "https://intake.brandhivegroup.com:8443/api/v1/intake/buyer-enquiry",
+      "method": "POST"
+    },
+    "supplier_registration": {
+      "page": "https://brandhivegroup.com/suppliers.html",
+      "api": "https://intake.brandhivegroup.com:8443/api/v1/intake/supplier-registration",
+      "method": "POST"
+    },
+    "general_enquiry": {
+      "page": "https://brandhivegroup.com/contact.html",
+      "api": "https://intake.brandhivegroup.com:8443/api/v1/intake/general-enquiry",
+      "method": "POST"
+    }
+  }
+}

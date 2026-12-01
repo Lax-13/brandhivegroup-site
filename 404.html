@@ -4,20 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found — Brandhive</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/tokens.css" />
-  <link rel="stylesheet" href="/site.css" />
+  <!-- Brandhive Brand OS: Inter + JetBrains Mono | #F2EFE7 #131313 #FFE66C -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./site.css" />
 </head>
 <body>
   <main class="shell" style="min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding-block:64px;">
-    <span class="font-mono-label" style="color:#6b675f;">404 / ROUTE NOT FOUND</span>
-    <h1 style="margin:0;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:500;letter-spacing:-0.03em;line-height:0.95;">
+    <div class="brand-link" style="margin-bottom:8px;">
+      <svg width="26" height="26" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
+        <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
+        <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
+        <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
+      </svg>
+      <span>Brandhive</span>
+    </div>
+    <span class="eyebrow">404 / Route Not Found</span>
+    <h1 style="max-width:16ch;">
       That page isn&rsquo;t on this corridor.
     </h1>
-    <p style="margin:0;max-width:460px;color:#4b4842;font-size:15px;">
-      Return to the Brandhive homepage or contact our Operations (`admin@brandhivegroup.com`) or Procurement (`rfq@brandhivegroup.com`) desks directly.
+    <p style="max-width:480px;">
+      Return to the Brandhive homepage, submit a procurement enquiry, or contact our Operations (<span class="mono">admin@brandhivegroup.com</span>) or Procurement (<span class="mono">rfq@brandhivegroup.com</span>) desks directly during South African business hours (08:00&ndash;17:00 SAST).
     </p>
-    <a href="/" class="pill-btn pill-btn-solid">Return to Brandhive &rarr;</a>
+    <div class="btn-row">
+      <a href="./" class="btn btn-primary">Return to Brandhive &rarr;</a>
+      <a href="./buyers.html" class="btn btn-secondary">Submit a procurement enquiry</a>
+    </div>
   </main>
 </body>
 </html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Suppliers — Partner &amp; Supplier Registration | Brandhive</title>
+  <meta name="description" content="Register as a manufacturer, authorised distributor, wholesaler, or service provider with Brandhive in South Africa." />
+  <link rel="canonical" href="https://brandhivegroup.com/suppliers.html" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a href="./" class="brand-link">
+        <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
+          <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
+          <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
+          <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
+        </svg>
+        <span>Brandhive</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./">Home</a></li>
+          <li><a href="./capabilities.html">Capabilities</a></li>
+          <li><a href="./buyers.html">For Buyers</a></li>
+          <li><a href="./suppliers.html" aria-current="page">For Suppliers</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="./suppliers.html" class="btn btn-secondary" aria-current="page">Become a supplier</a>
+        <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
+      </div>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="shell">
+        <nav aria-label="Mobile">
+          <ul class="mobile-nav-list">
+            <li><a href="./">Home</a></li>
+            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
+            <li><a href="./buyers.html">For Buyers</a></li>
+            <li><a href="./suppliers.html" aria-current="page">For Suppliers</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="shell">
+        <span class="eyebrow">For Manufacturers, Distributors &amp; Service Providers</span>
+        <h1 id="main-title" tabindex="-1" class="hero-display">Become a Brandhive supplier.</h1>
+        <p class="hero-sub">
+          We build direct commercial relationships with South African OEMs, authorised distributors, wholesalers, and specialist service providers to fulfil institutional and business demand.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell form-layout">
+        <!-- Left Column: What Suppliers Can Expect -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="panel-subtle">
+            <span class="eyebrow">How We Work With Suppliers</span>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px;color:var(--ink-secondary);font-size:0.925rem;">
+              <li><strong>Structured RFQs:</strong> Clear part numbers, specifications, quantities, and delivery towns sent from <span class="mono">rfq@brandhivegroup.com</span>.</li>
+              <li><strong>Cash / COD &amp; clean settlement:</strong> Brandhive settles supplier orders cleanly on agreed cash-on-delivery or approved trade-account terms (<span class="mono">admin@brandhivegroup.com</span>).</li>
+              <li><strong>OEM &amp; channel integrity:</strong> Respect for authorised distribution tiers, reseller accreditation rules, and per-tender Manufacturer Authorisation Letters (MAFs).</li>
+            </ul>
+          </div>
+
+          <div class="panel-subtle">
+            <span class="eyebrow">Verification Notice</span>
+            <p style="font-size:0.875rem;">
+              All supplier registrations are subject to company identity, channel-authorisation, and compliance verification. Registration adds your profile to Brandhive&rsquo;s supplier intelligence environment and is not a guarantee of RFQ volume or purchase orders.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Structured Supplier Registration Form -->
+        <div class="form-card">
+          <h2 id="supplier-form-heading" style="font-size:1.45rem;margin-bottom:6px;">Supplier registration details</h2>
+          <p style="font-size:0.875rem;margin-bottom:22px;">Fields marked with <span class="req-mark">*</span> are required.</p>
+
+          <form
+            method="POST"
+            action="https://intake.brandhivegroup.com:8443/api/v1/intake/supplier-registration"
+            enctype="multipart/form-data"
+            data-intake-endpoint="/api/v1/intake/supplier-registration"
+            aria-labelledby="supplier-form-heading"
+            novalidate
+          >
+            <div data-form-status role="status" aria-live="polite" class="status-banner" hidden></div>
+
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="sup-trap">Leave this field empty</label>
+              <input type="text" id="sup-trap" name="website_url_trap" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="sup-legal">Legal company name <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="sup-legal" name="legal_name" autocomplete="organization" maxlength="180" required />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-reg">CIPC registration or CSD number <span class="opt-mark">Optional</span></label>
+              <input type="text" id="sup-reg" name="registration_or_csd" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="120" />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-contact">Primary contact full name <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="sup-contact" name="contact_name" autocomplete="name" maxlength="140" required />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-email">Sales or channel desk email <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="sup-email" name="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" required />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-phone">Telephone number <span class="opt-mark">Optional</span></label>
+              <input type="tel" id="sup-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="60" />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <fieldset class="fieldset-group">
+              <legend>Product or service categories <span class="req-mark" aria-hidden="true">*</span></legend>
+              <div class="choice-stack">
+                <div class="choice-row">
+                  <input type="checkbox" id="cat-ict" name="categories" value="Enterprise ICT, Compute & Networking" />
+                  <label for="cat-ict">Enterprise ICT, Compute, Networking &amp; Software</label>
+                </div>
+                <div class="choice-row">
+                  <input type="checkbox" id="cat-aidc" name="categories" value="AIDC, Barcode, POS & Rugged Mobility" />
+                  <label for="cat-aidc">AIDC, Barcode Capture, POS &amp; Rugged Mobility</label>
+                </div>
+                <div class="choice-row">
+                  <input type="checkbox" id="cat-ind" name="categories" value="Industrial, Electrical, Test & PPE" />
+                  <label for="cat-ind">Industrial MRO, Electrical, Test Instrumentation &amp; PPE</label>
+                </div>
+                <div class="choice-row">
+                  <input type="checkbox" id="cat-work" name="categories" value="Office, Print, Furniture & Institutional Supply" />
+                  <label for="cat-work">Workplace Equipment, Print, Branding &amp; Consumables</label>
+                </div>
+                <div class="choice-row">
+                  <input type="checkbox" id="cat-svc" name="categories" value="Logistics, Equipment Leasing & General Services" />
+                  <label for="cat-svc">Courier / Logistics, Equipment Leasing &amp; Specialist Services</label>
+                </div>
+              </div>
+              <span class="field-error" hidden></span>
+            </fieldset>
+
+            <div class="field">
+              <label for="sup-web">Website or online catalogue URL <span class="opt-mark">Optional</span></label>
+              <input type="url" id="sup-web" name="website_or_catalogue" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://" />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-cov">Geographic coverage <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="sup-cov" name="coverage" maxlength="200" required placeholder="e.g. National (all 9 provinces) or Gauteng & Mpumalanga" />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-acc">OEM authorisations &amp; accreditations <span class="opt-mark">Optional</span></label>
+              <span id="sup-acc-hint" class="field-hint">List authorised OEM brands, distributor status, ISO/SABS standards, or B-BBEE level.</span>
+              <textarea id="sup-acc" name="accreditations" aria-describedby="sup-acc-hint" maxlength="500" style="min-height:82px;"></textarea>
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-terms">Standard commercial &amp; settlement terms <span class="opt-mark">Optional</span></label>
+              <input type="text" id="sup-terms" name="commercial_terms" maxlength="500" placeholder="e.g. COD reseller account, minimum order values, lead times" />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-file">Company profile or line card <span class="opt-mark">Optional &middot; Max 5 MB</span></label>
+              <input type="file" id="sup-file" name="attachment_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg" />
+              <span class="field-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <div class="choice-row">
+                <input type="checkbox" id="sup-consent" name="privacy_consent" value="true" required />
+                <label for="sup-consent">I confirm that Brandhive may verify and retain these supplier details in line with the <a href="./privacy.html" style="text-decoration:underline;">Privacy Notice</a>, and understand registration does not guarantee business. <span class="req-mark" aria-hidden="true">*</span></label>
+              </div>
+              <span class="field-error" hidden></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit supplier registration</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 BRANDHIVE (PTY) LTD &middot; REG 2023/600087/07 &middot; CSD MAAA1734887</span>
+        <span><a href="./privacy.html">Privacy Notice &amp; Terms</a> &middot; <a href="./contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

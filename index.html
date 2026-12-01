@@ -3,33 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brandhive — Commercial Intelligence, Supply &amp; Market Execution</title>
-  <meta name="description" content="BRANDHIVE (Pty) Ltd harnesses market intelligence, structured procurement technology, and commercial relationships to connect institutional demand with authorised OEM and distributor supply across South Africa." />
+  <title>Brandhive | Procurement, Strategic Sourcing &amp; Supply</title>
+  <meta name="description" content="Brandhive is an intelligence-led procurement and supply enterprise connecting institutional and business demand with suitable suppliers, products and services across South Africa." />
   <link rel="canonical" href="https://brandhivegroup.com/" />
-
-  <!-- Icons -->
+  <link rel="alternate" type="application/json" href="https://brandhivegroup.com/offering.json" title="Brandhive Commercial Offering" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
-  <!-- OpenGraph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Brandhive" />
-  <meta property="og:title" content="Brandhive — Where Market Intelligence Meets Commercial Execution" />
-  <meta property="og:description" content="Connecting institutional and enterprise demand with verified OEM and authorised distributor supply across South Africa." />
+  <meta property="og:title" content="Brandhive — Connecting demand with possibility." />
+  <meta property="og:description" content="We connect organisations with the products, services and supply networks they need to operate, grow and succeed." />
   <meta property="og:url" content="https://brandhivegroup.com/" />
   <meta property="og:image" content="https://brandhivegroup.com/assets/og-card.png" />
-  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Typography: Inter + JetBrains Mono -->
+  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-
-  <!-- Brand OS Tokens + Production Layout Styles -->
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./site.css" />
 
-  <!-- Structured Organization Schema for Distributor & SCM Vetting -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +32,7 @@
     "alternateName": "Brandhive",
     "url": "https://brandhivegroup.com",
     "logo": "https://brandhivegroup.com/favicon.svg",
-    "taxID": "2023/600087/07",
+    "description": "Intelligence-led procurement and supply company connecting institutional and business demand with verified suppliers, products and services.",
     "identifier": [
       { "@type": "PropertyValue", "name": "CIPC Registration Number", "value": "2023/600087/07" },
       { "@type": "PropertyValue", "name": "National Treasury CSD Master Number", "value": "MAAA1734887" }
@@ -51,31 +45,17 @@
       "postalCode": "1509",
       "addressCountry": "ZA"
     },
-    "contactPoint": [
-      {
-        "@type": "ContactPoint",
-        "contactType": "Operations, Accounts & Distributor Partnerships",
-        "email": "admin@brandhivegroup.com",
-        "telephone": "+27-81-455-4743",
-        "areaServed": "ZA"
-      },
-      {
-        "@type": "ContactPoint",
-        "contactType": "Procurement & Supplier RFQ Desk",
-        "email": "rfq@brandhivegroup.com",
-        "areaServed": "ZA"
-      }
-    ]
+    "telephone": "+27-81-455-4743",
+    "email": "admin@brandhivegroup.com"
   }
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
 
-  <!-- Primary Header -->
-  <header class="template-nav">
-    <nav class="shell nav-inner" aria-label="Primary">
-      <a href="./" class="brand-lockup">
+  <header class="site-header">
+    <div class="shell header-bar">
+      <a href="./" class="brand-link">
         <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
           <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
           <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
@@ -85,412 +65,244 @@
         <span>Brandhive</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#engines">Platform</a></li>
-        <li><a href="#sectors">Sectors</a></li>
-        <li><a href="#desks">Partner Desks</a></li>
-        <li><a href="#verification">Verification</a></li>
-      </ul>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="./capabilities.html">Capabilities</a></li>
+          <li><a href="./buyers.html">For Buyers</a></li>
+          <li><a href="./suppliers.html">For Suppliers</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="pill-btn pill-btn-solid" data-open-enquiry="admin">Partner With Us</button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main-content" class="shell stack-main">
-
-    <!-- 01 / Hero & Interactive Three-Engine Deck -->
-    <section id="engines" aria-labelledby="hero-heading">
-      <div class="hero-header">
-        <div>
-          <div class="font-mono-label" style="color:#6b675f;">COMMERCIAL INTELLIGENCE &middot; SUPPLY &harr; DEMAND &middot; SOUTH AFRICA</div>
-          <h1 id="hero-heading" class="hero-title">Three engines to connect demand with supply.</h1>
-        </div>
-        <p class="hero-lead">
-          Brandhive harnesses market intelligence, structured procurement technology, and commercial relationships to discover economic opportunities, match institutional demand with verified OEM and distributor supply, and deliver value across South African corridors.
-        </p>
+      <div class="header-actions">
+        <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
+        <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
       </div>
 
-      <div class="pillars-deck">
-        <!-- Pillar 01: Intelligence -->
-        <article class="pillar-card card-vermilion" data-active="true">
-          <button type="button" class="pillar-trigger" aria-expanded="true">
-            <span class="font-mono-label">01 / INTELLIGENCE</span>
-            <span class="pillar-plus" aria-hidden="true">+</span>
-          </button>
-
-          <div class="pillar-vertical-label" aria-hidden="true">Intelligence</div>
-
-          <div class="pillar-art" aria-hidden="true">
-            <div class="radar-ring">
-              <div class="radar-ring-inner"></div>
-              <div class="radar-core"></div>
-              <div class="radar-orbit-carrier">
-                <div class="radar-satellite"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pillar-body">
-            <h2 class="pillar-heading">Discover opportunity early.</h2>
-            <p class="pillar-copy">
-              Continuous market monitoring maps institutional demand signals, specification requirements, and regional supply corridors across all 9 South African provinces.
-            </p>
-            <div style="margin-top:20px;">
-              <a href="#sectors" class="pill-btn pill-btn-vermilion">Explore supply sectors</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Pillar 02: Technology -->
-        <article class="pillar-card card-obsidian" data-active="false">
-          <button type="button" class="pillar-trigger" aria-expanded="false">
-            <span class="font-mono-label" style="color:#ffe66c;">02 / TECHNOLOGY</span>
-            <span class="pillar-plus" aria-hidden="true">+</span>
-          </button>
-
-          <div class="pillar-vertical-label" aria-hidden="true">Technology</div>
-
-          <div class="pillar-art" aria-hidden="true">
-            <div class="bridge-frame">
-              <div class="bridge-node-a"></div>
-              <div class="bridge-link"></div>
-              <div class="bridge-node-b"></div>
-            </div>
-          </div>
-
-          <div class="pillar-body">
-            <h2 class="pillar-heading">Structured supply matching.</h2>
-            <p class="pillar-copy" style="color:rgba(255,255,255,0.78);">
-              Purpose-built procurement workflows verify line-by-line OEM conformity, distributor stock availability, lead times, and statutory compliance before every commitment.
-            </p>
-            <div style="margin-top:20px;">
-              <a href="#desks" class="pill-btn pill-btn-light">Connect with our desks</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Pillar 03: Relationships -->
-        <article class="pillar-card card-periwinkle" data-active="false">
-          <button type="button" class="pillar-trigger" aria-expanded="false">
-            <span class="font-mono-label">03 / RELATIONSHIPS</span>
-            <span class="pillar-plus" aria-hidden="true">+</span>
-          </button>
-
-          <div class="pillar-vertical-label" aria-hidden="true">Relationships</div>
-
-          <div class="pillar-art" aria-hidden="true">
-            <div class="monogram-mark">Bh</div>
-          </div>
-
-          <div class="pillar-body">
-            <h2 class="pillar-heading">Authorised channel trust.</h2>
-            <p class="pillar-copy">
-              Direct partnerships with South Africa&rsquo;s tier-1 distributors and manufacturers turn clean COD and accredited trade fulfilment into reliable long-term supply corridors.
-            </p>
-            <div style="margin-top:20px;">
-              <a href="#verification" class="pill-btn pill-btn-periwinkle">View corporate credentials</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Accessible Corridor Marquee Strip (WCAG 2.2.2 Pause Control) -->
-    <section class="marquee-bar" aria-label="Brandhive operating highlights">
-      <div class="marquee-viewport">
-        <div id="marquee-track" class="marquee-track" data-paused="false">
-          <span class="marquee-segment">BRANDHIVE (PTY) LTD &bull; CIPC 2023/600087/07 &bull; CSD MAAA1734887 &bull; LEVEL 1 B-BBEE EME &bull; AUTHORISED OEM &amp; DISTRIBUTOR FULFILMENT &bull; NATIONAL 9-PROVINCE DELIVERY &bull;</span>
-          <span class="marquee-segment" aria-hidden="true">BRANDHIVE (PTY) LTD &bull; CIPC 2023/600087/07 &bull; CSD MAAA1734887 &bull; LEVEL 1 B-BBEE EME &bull; AUTHORISED OEM &amp; DISTRIBUTOR FULFILMENT &bull; NATIONAL 9-PROVINCE DELIVERY &bull;</span>
-        </div>
-      </div>
-      <button type="button" id="marquee-toggle" class="marquee-pause-btn">Pause</button>
-    </section>
-
-    <!-- 02 / Commercial Supply <-> Demand Sectors -->
-    <section id="sectors" aria-labelledby="sectors-heading">
-      <div class="section-head">
-        <div>
-          <span class="font-mono-label" style="color:#6b675f;">ACTIVE SUPPLY &harr; DEMAND CORRIDORS</span>
-          <h2 id="sectors-heading" class="section-title">Commercial fulfilment built on verified channel supply.</h2>
-        </div>
-        <p class="section-sub">
-          We partner with authorised South African distributors and OEMs to supply institutional, public-sector, and corporate buyers with full manufacturer warranty backing.
-        </p>
-      </div>
-
-      <div class="sectors-grid">
-        <article class="sector-card card-cream">
-          <div>
-            <span class="font-mono-label" style="color:#6b675f;">01 / ENTERPRISE ICT &amp; AIDC</span>
-            <h3>Compute, Networking &amp; Rugged Mobility</h3>
-            <p>
-              End-user laptops and workstations, enterprise switching and Wi-Fi, rugged mobile barcode computers (AIDC), UPS power continuity, and commercial software licensing sourced via authorised SA distribution.
-            </p>
-          </div>
-          <ul class="sector-tags" aria-label="ICT categories">
-            <li class="sector-tag">End-User Compute</li>
-            <li class="sector-tag">AIDC &amp; Scanners</li>
-            <li class="sector-tag">Networking &amp; UPS</li>
-            <li class="sector-tag">Software Licensing</li>
-          </ul>
-        </article>
-
-        <article class="sector-card card-cream">
-          <div>
-            <span class="font-mono-label" style="color:#6b675f;">02 / INDUSTRIAL &amp; TECHNICAL</span>
-            <h3>Test Instrumentation, Electrical &amp; MRO</h3>
-            <p>
-              Calibrated test and measurement equipment, electrical switchgear, cabling, industrial tooling, and SABS/NRCS-compliant safety equipment backed by local calibration and RMA centres.
-            </p>
-          </div>
-          <ul class="sector-tags" aria-label="Industrial categories">
-            <li class="sector-tag">Test &amp; Measurement</li>
-            <li class="sector-tag">Electrical Supply</li>
-            <li class="sector-tag">Industrial MRO</li>
-            <li class="sector-tag">Safety &amp; PPE</li>
-          </ul>
-        </article>
-
-        <article class="sector-card card-cream">
-          <div>
-            <span class="font-mono-label" style="color:#6b675f;">03 / INSTITUTIONAL &amp; WORKPLACE</span>
-            <h3>Commercial Operations &amp; National Delivery</h3>
-            <p>
-              Institutional furniture, office and print consumables, specialized audiovisual equipment, and coordinated multi-site delivery across metropolitan and regional South African facilities.
-            </p>
-          </div>
-          <ul class="sector-tags" aria-label="Institutional categories">
-            <li class="sector-tag">Workplace Equipment</li>
-            <li class="sector-tag">Print &amp; Consumables</li>
-            <li class="sector-tag">AV &amp; Conferencing</li>
-            <li class="sector-tag">9-Province Courier</li>
-          </ul>
-        </article>
-
-        <article class="sector-card card-obsidian">
-          <div>
-            <span class="font-mono-label" style="color:#ffe66c;">04 / CHANNEL EXECUTION DISCIPLINE</span>
-            <h3 style="color:#ffffff;">Why Distributors &amp; OEMs Work With Brandhive</h3>
-            <p style="color:rgba(242,239,231,0.8);">
-              Structured part-number RFQs with exact quantities, clean cash/COD settlement discipline, formal reseller accreditation, and per-opportunity Manufacturer Authorisation (MAF) governance.
-            </p>
-          </div>
-          <ul class="sector-tags" aria-label="Channel standards">
-            <li class="sector-tag" style="border-color:rgba(255,255,255,0.22);color:#ffe66c;">Clean SKU RFQs</li>
-            <li class="sector-tag" style="border-color:rgba(255,255,255,0.22);color:#a9c8ff;">COD Settlement</li>
-            <li class="sector-tag" style="border-color:rgba(255,255,255,0.22);color:#f2efe7;">OEM Deal Alignment</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 / Editorial Visual Showcase -->
-    <section aria-label="Operational execution overview" class="editorial-grid">
-      <div class="photo-panel">
-        <picture>
-          <source srcset="./assets/photo-glass.webp" type="image/webp" />
-          <img src="./assets/photo-glass.jpg" alt="Architectural sunlit glass representing clear market intelligence" width="1376" height="768" fetchpriority="high" />
-        </picture>
-        <div class="photo-scrim"></div>
-
-        <div class="floating-dispatch">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:11px;color:#ffe66c;letter-spacing:0.08em;text-transform:uppercase;">
-            <span>&#9679; EXECUTION STANDARD</span>
-            <span style="color:rgba(255,255,255,0.6);">GAUTENG &rarr; NATIONAL</span>
-          </div>
-          <p style="margin:10px 0 12px 0;font-size:19px;font-weight:500;line-height:1.28;letter-spacing:-0.02em;color:#ffffff;">
-            Every quotation is anchored to verified OEM datasheets, current channel stock checks, and insured delivery to site.
-          </p>
-          <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:#a9c8ff;">
-            <span>100% STATUTORY COMPLIANCE</span>
-            <span>360&deg; AUDIT TRAIL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="photo-panel">
-        <picture>
-          <source srcset="./assets/photo-corridor.webp" type="image/webp" />
-          <img src="./assets/photo-corridor.jpg" alt="Warm architectural corridor representing supply and demand alignment" width="1376" height="768" loading="lazy" />
-        </picture>
-        <div class="photo-scrim"></div>
-
-        <div style="position:relative;z-index:2;">
-          <span class="font-mono-label" style="color:#ffe66c;">LONG-TERM PARTNERSHIPS</span>
-          <h3 style="margin:8px 0 8px 0;font-size:26px;font-weight:500;line-height:1.06;letter-spacing:-0.02em;">
-            Built for partners who value speed, clarity, and commercial reliability.
-          </h3>
-          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.84);">
-            Direct operational desks ensure distributors, OEM account managers, and institutional buyers reach the right team on the first message.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / Direct Partner & Procurement Desks -->
-    <section id="desks" aria-labelledby="desks-heading">
-      <div class="section-head">
-        <div>
-          <span class="font-mono-label" style="color:#6b675f;">DIRECT OPERATIONAL ROUTING</span>
-          <h2 id="desks-heading" class="section-title">Two dedicated desks. Zero switchboard friction.</h2>
-        </div>
-        <p class="section-sub">
-          Route distributor onboarding, OEM authorisations, or supplier quotations directly to the responsible Brandhive desk.
-        </p>
-      </div>
-
-      <div class="desks-grid">
-        <!-- Admin & Partnerships Desk -->
-        <article class="desk-card card-obsidian">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-              <span class="desk-badge" style="background:#a9c8ff;">ADMIN &amp; PARTNERSHIPS</span>
-              <span class="font-mono-label" style="color:rgba(255,255,255,0.58);">ACCOUNTS &bull; OEM</span>
-            </div>
-            <h3 style="margin:0 0 10px 0;font-size:24px;font-weight:500;letter-spacing:-0.02em;color:#ffffff;">
-              Operations, Reseller Accounts &amp; Buyers
-            </h3>
-            <p style="margin:0;font-size:14px;color:rgba(242,239,231,0.78);line-height:1.6;">
-              Distributor trade-account onboarding, OEM partner accreditation, buyer award &amp; purchase order correspondence, invoicing, and executive enquiries.
-            </p>
-          </div>
-
-          <div class="desk-email-row">
-            <a href="mailto:admin@brandhivegroup.com" style="font-family:var(--font-mono);font-size:13.5px;font-weight:600;color:#ffe66c;">
-              admin@brandhivegroup.com
-            </a>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="copy-chip" data-copy="admin@brandhivegroup.com">Copy Email</button>
-              <button type="button" class="copy-chip" style="background:#ffe66c;color:#131313;border-color:#ffe66c;" data-open-enquiry="admin">Message Desk</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Procurement & RFQ Desk -->
-        <article class="desk-card card-cream">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-              <span class="desk-badge" style="background:#ffe66c;">RFQ &amp; SOURCING DESK</span>
-              <span class="font-mono-label" style="color:#6b675f;">QUOTES &bull; STOCK</span>
-            </div>
-            <h3 style="margin:0 0 10px 0;font-size:24px;font-weight:500;letter-spacing:-0.02em;">
-              Procurement, Supplier Quotes &amp; Stock
-            </h3>
-            <p style="margin:0;font-size:14px;color:#4b4842;line-height:1.6;">
-              Formal supplier quotations, wholesale price lists, stock and lead-time confirmations, OEM datasheets, and per-project Manufacturer Authorisation Letters (MAFs).
-            </p>
-          </div>
-
-          <div class="desk-email-row">
-            <a href="mailto:rfq@brandhivegroup.com" style="font-family:var(--font-mono);font-size:13.5px;font-weight:600;color:#131313;">
-              rfq@brandhivegroup.com
-            </a>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="copy-chip" data-copy="rfq@brandhivegroup.com">Copy Email</button>
-              <button type="button" class="copy-chip" style="background:#131313;color:#f2efe7;border-color:#131313;" data-open-enquiry="rfq">Send Quote / Catalogue</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 05 / Statutory & Corporate Verification Block -->
-    <section id="verification" aria-labelledby="verification-heading" class="card-obsidian trust-ledger">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;">
-        <div>
-          <span class="font-mono-label" style="color:#ffe66c;">CORPORATE &amp; STATUTORY VERIFICATION</span>
-          <h2 id="verification-heading" style="margin:8px 0 0 0;font-size:clamp(1.6rem,3vw,2.35rem);font-weight:500;letter-spacing:-0.025em;color:#ffffff;">
-            Verified South African entity profile.
-          </h2>
-        </div>
-        <button type="button" class="copy-chip" style="color:#ffe66c;" data-copy="MAAA1734887">Copy CSD: MAAA1734887</button>
-      </div>
-
-      <dl class="ledger-dl">
-        <div class="ledger-item">
-          <dt>Registered Legal Name</dt>
-          <dd>BRANDHIVE (Pty) Ltd</dd>
-        </div>
-        <div class="ledger-item">
-          <dt>CIPC Registration Number</dt>
-          <dd style="font-family:var(--font-mono);">2023/600087/07</dd>
-        </div>
-        <div class="ledger-item">
-          <dt>National Treasury CSD No.</dt>
-          <dd style="font-family:var(--font-mono);color:#ffe66c;">MAAA1734887</dd>
-        </div>
-        <div class="ledger-item">
-          <dt>B-BBEE Status</dt>
-          <dd>Level 1 Contributor (100% Black &amp; Youth Owned EME)</dd>
-        </div>
-        <div class="ledger-item">
-          <dt>Registered Physical Address</dt>
-          <dd>66 High Road, Norton Park, Benoni, 1509, Gauteng</dd>
-        </div>
-        <div class="ledger-item">
-          <dt>Direct Telephone</dt>
-          <dd style="font-family:var(--font-mono);"><a href="tel:+27814554743">+27 81 455 4743</a></dd>
-        </div>
-      </dl>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="shell site-footer">
-    <div>&copy; 2026 BRANDHIVE (PTY) LTD &middot; ALL RIGHTS RESERVED</div>
-    <div>GAUTENG, SOUTH AFRICA &middot; INTELLIGENCE &bull; TECHNOLOGY &bull; COMMERCIAL RELATIONSHIPS</div>
-  </footer>
-
-  <!-- Native Accessible <dialog> Enquiry Composer -->
-  <dialog id="enquiry-dialog" class="enquiry-modal" closedby="any" aria-labelledby="dialog-title">
-    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;">
-      <div>
-        <div class="font-mono-label" style="color:#6b675f;">DIRECT DESK ENQUIRY</div>
-        <h2 id="dialog-title" style="margin:4px 0 0 0;font-size:22px;font-weight:600;letter-spacing:-0.02em;">Connect with Brandhive</h2>
-      </div>
-      <form method="dialog">
-        <button type="submit" class="copy-chip" aria-label="Close modal">Close &times;</button>
-      </form>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
 
-    <form id="enquiry-form">
-      <div class="field-group">
-        <label for="enquiry-desk">Destination Desk</label>
-        <select id="enquiry-desk" name="desk">
-          <option value="admin">Operations, Distributor Partnerships &amp; Buyers (admin@brandhivegroup.com)</option>
-          <option value="rfq">Procurement, Supplier Quotes &amp; Catalogues (rfq@brandhivegroup.com)</option>
-        </select>
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="shell">
+        <nav aria-label="Mobile">
+          <ul class="mobile-nav-list">
+            <li><a href="./" aria-current="page">Home</a></li>
+            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
+            <li><a href="./buyers.html">For Buyers</a></li>
+            <li><a href="./suppliers.html">For Suppliers</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="cta-row">
+          <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
+          <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Proposition -->
+    <section class="page-hero">
+      <div class="shell">
+        <span class="eyebrow">Procurement &middot; Strategic Sourcing &middot; Supply</span>
+        <h1 id="main-title" tabindex="-1" class="hero-display">Connecting demand with possibility.</h1>
+        <p class="hero-sub">
+          We connect organisations with the products, services and supply networks they need to operate, grow and succeed.
+        </p>
+        <div class="cta-row">
+          <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
+          <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Visual & Company Proposition -->
+    <section class="section">
+      <div class="shell">
+        <div class="split-intro">
+          <div>
+            <span class="eyebrow">What We Do</span>
+            <h2 class="section-heading">Intelligence-led procurement and supply execution.</h2>
+          </div>
+          <p>
+            Brandhive connects institutional and business demand with suitable suppliers, products and services through strategic sourcing, commercial intelligence and technology-enabled execution. Public-sector procurement in South Africa is our primary active focus, supported by structured manufacturer and distributor partnerships.
+          </p>
+        </div>
+
+        <figure class="editorial-frame" style="margin:0;">
+          <picture>
+            <source srcset="./assets/photo-corridor.webp" type="image/webp" />
+            <img src="./assets/photo-corridor.jpg" alt="Sunlit architectural corridor symbolising clear alignment between institutional demand and verified supply" width="1376" height="768" fetchpriority="high" />
+          </picture>
+          <figcaption class="editorial-caption">
+            Our mission is to harness intelligence, technology and commercial relationships to discover economic opportunities, connect demand with supply, and create value across markets.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="section">
+      <div class="shell">
+        <div class="split-intro">
+          <div>
+            <span class="eyebrow">Core Capabilities</span>
+            <h2 class="section-heading">Practical commercial services grounded in delivery.</h2>
+          </div>
+          <div>
+            <a href="./capabilities.html" class="btn btn-secondary">View capabilities &amp; markets &rarr;</a>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <div>
+              <span class="eyebrow">01 / Sourcing</span>
+              <h3>Strategic Sourcing &amp; Specification Matching</h3>
+              <p>Identifying compliant products, authorised OEM channels, and qualified wholesalers against exact technical specifications and institutional compliance requirements.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div>
+              <span class="eyebrow">02 / Supply</span>
+              <h3>Procurement &amp; Coordinated Delivery</h3>
+              <p>Managing end-to-end commercial quotation, stock and lead-time verification, statutory documentation, and insured delivery to designated institutional or business sites.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div>
+              <span class="eyebrow">03 / Partnerships</span>
+              <h3>Supplier &amp; Distributor Alignment</h3>
+              <p>Working alongside manufacturers, tier-1 South African distributors, and specialist service providers through structured RFQs and clear settlement terms.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buyer & Supplier Engagement Pathways -->
+    <section class="section">
+      <div class="shell">
+        <div class="grid-2">
+          <article class="panel">
+            <div>
+              <span class="tag-pill tag-active">For Buyers</span>
+              <h2 style="font-size:1.65rem;margin:14px 0 10px 0;">Have an institutional or business purchasing requirement?</h2>
+              <p>Submit your specification, quantities, and delivery location directly—no product catalogue lookup required. Our sourcing team evaluates every legitimate requirement against verified supply channels.</p>
+            </div>
+            <div>
+              <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div>
+              <span class="tag-pill">For Suppliers &amp; Distributors</span>
+              <h2 style="font-size:1.65rem;margin:14px 0 10px 0;">Supplying quality products, equipment, or specialist services?</h2>
+              <p>Register your company profile, product categories, geographic coverage, and accreditations so Brandhive can match your offering to relevant institutional and corporate demand.</p>
+            </div>
+            <div>
+              <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Corporate Credentials -->
+    <section class="section">
+      <div class="shell">
+        <div class="dark-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.16);">
+            <div>
+              <span class="eyebrow" style="color:#ffe66c;margin-bottom:6px;">Verified Corporate Credentials</span>
+              <h2 style="color:#ffffff;font-size:clamp(1.5rem,2.8vw,2.1rem);">Registered South African procurement &amp; supply entity.</h2>
+            </div>
+            <a href="./about.html" class="btn btn-light">Company profile &amp; compliance</a>
+          </div>
+
+          <dl class="cred-dl">
+            <div>
+              <dt>Registered Legal Name</dt>
+              <dd>BRANDHIVE (Pty) Ltd</dd>
+            </div>
+            <div>
+              <dt>CIPC Registration Number</dt>
+              <dd class="mono">2023/600087/07</dd>
+            </div>
+            <div>
+              <dt>National Treasury CSD No.</dt>
+              <dd class="mono" style="color:#ffe66c;">MAAA1734887</dd>
+            </div>
+            <div>
+              <dt>B-BBEE Status</dt>
+              <dd>Level 1 Contributor (100% Black &amp; Youth Owned EME)</dd>
+            </div>
+            <div>
+              <dt>Tax Compliance Status</dt>
+              <dd>SARS Tax Compliant (verification PIN provided on controlled request)</dd>
+            </div>
+            <div>
+              <dt>Registered Office</dt>
+              <dd>66 High Road, Norton Park, Benoni, 1509, Gauteng</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link" style="margin-bottom:10px;">
+            <svg width="24" height="24" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
+              <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
+              <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
+              <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
+            </svg>
+            <span>BRANDHIVE (Pty) Ltd</span>
+          </div>
+          <p style="font-size:0.875rem;max-width:380px;">
+            Intelligence-led procurement and supply. Reg: <span class="mono">2023/600087/07</span> &middot; CSD: <span class="mono">MAAA1734887</span>.
+          </p>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">Navigation</span>
+          <ul class="footer-links">
+            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
+            <li><a href="./buyers.html">For Buyers</a></li>
+            <li><a href="./suppliers.html">For Suppliers</a></li>
+            <li><a href="./about.html">About Brandhive</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">Contact &amp; Legal</span>
+          <ul class="footer-links">
+            <li><a href="./contact.html">Contact &amp; General Enquiries</a></li>
+            <li><a href="mailto:admin@brandhivegroup.com">admin@brandhivegroup.com</a></li>
+            <li><a href="mailto:rfq@brandhivegroup.com">rfq@brandhivegroup.com</a></li>
+            <li><a href="./privacy.html">Privacy Notice &amp; Terms (POPIA)</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="field-group">
-        <label for="enquiry-name">Your Name</label>
-        <input id="enquiry-name" name="name" type="text" autocomplete="name" required placeholder="Full name" />
+      <div class="footer-bottom">
+        <span>&copy; 2026 BRANDHIVE (PTY) LTD. ALL RIGHTS RESERVED.</span>
+        <span>BENONI, GAUTENG, SOUTH AFRICA &middot; MON&ndash;FRI 08:00&ndash;17:00 SAST &middot; +27 81 455 4743</span>
       </div>
-
-      <div class="field-group">
-        <label for="enquiry-org">Company / Institution</label>
-        <input id="enquiry-org" name="organization" type="text" autocomplete="organization" placeholder="Distributor, OEM, or Buyer organisation" />
-      </div>
-
-      <div class="field-group">
-        <label for="enquiry-email">Work Email</label>
-        <input id="enquiry-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="name@company.co.za" />
-      </div>
-
-      <div class="field-group">
-        <label for="enquiry-msg">How can we collaborate?</label>
-        <textarea id="enquiry-msg" name="message" required placeholder="Share onboarding details, product lines, or procurement requirements..."></textarea>
-      </div>
-
-      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
-        <button type="button" id="dialog-cancel" class="pill-btn">Cancel</button>
-        <button type="submit" class="pill-btn pill-btn-solid">Compose Email &rarr;</button>
-      </div>
-    </form>
-  </dialog>
+    </div>
+  </footer>
 
   <script src="./app.js" defer></script>
 </body>
