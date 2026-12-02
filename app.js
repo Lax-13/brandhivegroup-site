@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const queryIntakeBase = new URLSearchParams(window.location.search).get('intake_base');
   const DEFAULT_API_BASE = window.BRANDHIVE_INTAKE_BASE
     || (queryIntakeBase && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(queryIntakeBase) ? queryIntakeBase : null)
-    || 'https://intake.brandhivegroup.com:8443';
+    || 'https://intake.brandhivegroup.com';
 
   const readFileAsAttachment = (fileInput) => new Promise((resolve, reject) => {
     const file = fileInput && fileInput.files && fileInput.files[0];

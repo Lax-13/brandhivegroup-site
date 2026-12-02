@@ -36,17 +36,17 @@
   "engagement_endpoints": {
     "buyer_enquiry": {
       "page": "https://brandhivegroup.com/buyers.html",
-      "api": "https://intake.brandhivegroup.com:8443/api/v1/intake/buyer-enquiry",
+      "api": "https://intake.brandhivegroup.com/api/v1/intake/buyer-enquiry",
       "method": "POST"
     },
     "supplier_registration": {
       "page": "https://brandhivegroup.com/suppliers.html",
-      "api": "https://intake.brandhivegroup.com:8443/api/v1/intake/supplier-registration",
+      "api": "https://intake.brandhivegroup.com/api/v1/intake/supplier-registration",
       "method": "POST"
     },
     "general_enquiry": {
       "page": "https://brandhivegroup.com/contact.html",
-      "api": "https://intake.brandhivegroup.com:8443/api/v1/intake/general-enquiry",
+      "api": "https://intake.brandhivegroup.com/api/v1/intake/general-enquiry",
       "method": "POST"
     }
   }
