@@ -1,0 +1,69 @@
+:root { --bar-height: 76px; }
+.bh-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--brand-ink);
+  color: var(--brand-bg);
+  box-shadow: inset 0 -1px var(--rule-dark);
+}
+.bh-header-hero {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+}
+.bh-bar, .bh-home, .bh-links, .bh-directory {
+  display: flex;
+  align-items: center;
+}
+.bh-bar {
+  justify-content: space-between;
+  min-height: var(--bar-height);
+  gap: 16px;
+  padding-inline: clamp(28px, 4vw, 60px);
+}
+.bh-header-hero .bh-bar { min-height: 0; padding: 0; }
+.bh-home { gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.025em; }
+.bh-links, .bh-directory { font-size: 10px; color: #f2efe7da; }
+.bh-links { gap: clamp(16px, 1.9vw, 32px); }
+.bh-links a, .bh-directory a { padding-block: 10px; transition: color .2s; }
+.bh-directory { flex-wrap: wrap; max-width: 36rem; column-gap: 24px; }
+.bh-links a:last-child { color: var(--brand-accent); }
+.bh-links a[aria-current], .bh-directory a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--brand-accent);
+}
+.bh-links a:hover, .bh-directory a:hover, .bh-menu:hover { color: #ffe66c; }
+.bh-header :focus-visible, .bh-directory a:focus-visible { outline: 2px solid #ffe66c; outline-offset: 4px; }
+.bh-menu.pill-btn { padding: 9px 16px; border-color: #ffffff66; }
+.bh-menu[hidden] { display: none; }
+html:has(.bh-header:not(.bh-header-hero)) { scroll-padding-top: var(--bar-height); }
+@media (min-width: 1024px) {
+  .bh-header ~ .grid > aside {
+    top: var(--bar-height);
+    height: calc(100svh - var(--bar-height));
+    overflow: auto;
+  }
+  .bh-header ~ .grid > aside > .space-y-6 { margin-block: auto; }
+}
+@media (max-width: 1099px) {
+  :root { --bar-height: 68px; }
+  .bh-bar { flex-wrap: wrap; }
+  .bh-links { width: 100%; flex-direction: column; align-items: stretch; gap: 0; }
+  .bh-links a { padding: 15px 0; font-size: 11px; }
+  .bh-links a + a { border-top: 1px solid var(--rule-dark); }
+  .bh-links span { margin-right: 10px; color: #ffe66c; }
+  .bh-menu:not([hidden]) + .bh-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--brand-ink);
+    padding: 8px 28px 18px;
+    max-height: calc(100dvh - 82px);
+    overflow: auto;
+    border: 1px solid var(--rule-dark);
+  }
+  .bh-header-hero .bh-links { margin-top: 10px; max-height: calc(100dvh - 112px); }
+  .bh-menu:not([hidden])[aria-expanded="false"] + .bh-links { display: none; }
+}

@@ -1,17 +1,5 @@
 // Brandhive Corporate Website — Accessible Navigation & Buzz-Native Form Submission
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Navigation Drawer
-  const menuBtn = document.getElementById('menu-toggle');
-  const drawer = document.getElementById('mobile-drawer');
-  if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      drawer.hidden = open;
-      menuBtn.textContent = open ? 'Menu' : 'Close';
-    });
-  }
-
   // Keep the topic editable when a partner arrives from Governance.
   const credentials = document.getElementById('top-cred');
   if (credentials && new URLSearchParams(location.search).get('topic') === 'credentials_request') {

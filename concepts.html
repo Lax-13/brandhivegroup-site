@@ -25,11 +25,13 @@
     .concept-pane { display: none; }
     .concept-pane.active { display: block; }
     .switcher-dock {
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 100;
+      z-index: 50;
       background: rgba(19, 19, 19, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -56,6 +58,7 @@
       transition: all 220ms var(--ease-expo);
       white-space: nowrap;
     }
+    #directory { padding-bottom: 64px; }
     .switcher-btn:hover { color: #f2efe7; }
     .switcher-btn.active {
       background: #ff5c35;
@@ -73,32 +76,39 @@
     .ledger-row:hover .ledger-muted { color: rgba(242, 239, 231, 0.6); }
     .ledger-row:hover .ledger-accent { color: #ffe66c; }
   </style>
+  <link rel="stylesheet" href="/navigation.css" />
+  <script src="/navigation.js" defer></script>
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased">
+  <header class="bh-header">
+    <div class="bh-bar">
+      <a class="bh-home" href="/index.html" aria-label="Brandhive home">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+          <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="4.5" fill="#FF5C35" />
+          <circle cx="26" cy="12" r="2.2" fill="#131313" />
+        </svg>
+        Brandhive
+      </a>
+      <button class="pill-btn bh-menu" type="button" aria-controls="primary-links" aria-expanded="false" hidden>Menu</button>
+      <nav class="bh-links t-label" id="primary-links" aria-label="Primary">
+        <a href="/buyers.html"><span aria-hidden="true">01</span> Buyers</a>
+        <a href="/suppliers.html"><span aria-hidden="true">02</span> Suppliers &amp; OEMs</a>
+        <a href="/capabilities.html"><span aria-hidden="true">03</span> Capabilities</a>
+        <a href="/about.html"><span aria-hidden="true">04</span> About</a>
+        <a href="/markets.html"><span aria-hidden="true">05</span> Markets</a>
+        <a href="/governance.html"><span aria-hidden="true">06</span> Governance</a>
+        <a href="/contact.html"><span aria-hidden="true">07</span> Corporate Enquiries</a>
+      </nav>
+    </div>
+  </header>
 
   <!-- ======================================================================
        DIRECTION A — SWISS TRADE MONOGRAPH (Light-First, Giant 148px Type, Live Corridor Ledger)
        ====================================================================== -->
   <div id="concept-a" class="concept-pane active bg-[#f2efe7] text-[#131313] min-h-screen pb-28">
-    <!-- Minimal Hairline Header -->
-    <header class="bh-frame py-5 flex items-center justify-between bh-rule-bottom">
-      <div class="flex items-center gap-3">
-        <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
-          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313" />
-          <circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5" />
-          <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
-          <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
-        </svg>
-        <span class="font-semibold tracking-tight text-sm">Brandhive</span>
-        <span class="hidden md:inline t-label !text-[10px] text-[#77736b] ml-3">CIPC 2023/600087/07 · CSD MAAA1734887</span>
-      </div>
-      <nav class="flex items-center gap-6 t-label !text-[10px]">
-        <a href="./buyers.html" class="hidden sm:inline hover:text-[#ff5c35]">01 Buyers</a>
-        <a href="./suppliers.html" class="hidden sm:inline hover:text-[#ff5c35]">02 Suppliers</a>
-        <a href="./brand/index.html" class="hidden sm:inline text-[#77736b] hover:text-[#131313]">03 Brand OS</a>
-        <a href="./buyers.html#buyer-form" class="px-4 py-2 rounded-full bg-[#131313] text-[#f2efe7] hover:bg-[#ff5c35] hover:text-[#131313] transition-colors">Submit RFQ →</a>
-      </nav>
-    </header>
+
 
     <!-- Giant Edge-to-Edge Editorial Headline on Pure Warm Cream -->
     <section class="bh-frame pt-12 md:pt-20 pb-10 space-y-10">
@@ -200,12 +210,7 @@
           </div>
         </div>
 
-        <nav class="flex flex-col sm:flex-row items-end sm:items-center gap-3 sm:gap-7 t-label !text-[10px]">
-          <a href="./buyers.html" class="hover:text-[#ffe66c]">01 Buyers</a>
-          <a href="./suppliers.html" class="hover:text-[#ffe66c]">02 Suppliers</a>
-          <a href="./capabilities.html" class="hover:text-[#ffe66c]">03 Capabilities</a>
-          <a href="./brand/index.html" class="text-[#ff5c35]">04 Brand OS</a>
-        </nav>
+
       </div>
 
       <!-- Center Asymmetric Giant Kinetic Type -->
@@ -290,7 +295,7 @@
         <div class="pt-6 bh-rule-top-dark flex flex-wrap items-center justify-between gap-3 t-label !text-[10px] text-white/55">
           <span>CIPC 2023/600087/07</span>
           <span>CSD MAAA1734887</span>
-          <a href="./brand/index.html" class="text-[#ffe66c] hover:underline">Brand OS ↗</a>
+          <a href="./governance.html" class="text-[#ffe66c] hover:underline">Governance ↗</a>
         </div>
       </aside>
 
@@ -339,5 +344,24 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   </script>
+  <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
+    <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="text-sm font-semibold">Brandhive (Pty) Ltd — South African Trade House</div>
+        <div class="t-label !text-[10px] text-white/55">CIPC 2023/600087/07 • CSD MAAA1734887 • BENONI, SOUTH AFRICA</div>
+      </div>
+      <nav aria-label="Site links" class="bh-directory t-label">
+        <a href="/index.html">Home</a>
+        <a href="/buyers.html">Buyers</a>
+        <a href="/suppliers.html">Suppliers &amp; OEMs</a>
+        <a href="/capabilities.html">Capabilities</a>
+        <a href="/about.html">About</a>
+        <a href="/markets.html">Markets</a>
+        <a href="/governance.html">Governance</a>
+        <a href="/contact.html">Corporate Enquiries</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

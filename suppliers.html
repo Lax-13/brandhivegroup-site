@@ -22,30 +22,39 @@
   </script>
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./editorial.css" />
+  <link rel="stylesheet" href="/navigation.css" />
+  <script src="/navigation.js" defer></script>
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+  <header class="bh-header">
+    <div class="bh-bar">
+      <a class="bh-home" href="/index.html" aria-label="Brandhive home">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+          <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="4.5" fill="#FF5C35" />
+          <circle cx="26" cy="12" r="2.2" fill="#131313" />
+        </svg>
+        Brandhive
+      </a>
+      <button class="pill-btn bh-menu" type="button" aria-controls="primary-links" aria-expanded="false" hidden>Menu</button>
+      <nav class="bh-links t-label" id="primary-links" aria-label="Primary">
+        <a href="/buyers.html"><span aria-hidden="true">01</span> Buyers</a>
+        <a href="/suppliers.html" aria-current="page"><span aria-hidden="true">02</span> Suppliers &amp; OEMs</a>
+        <a href="/capabilities.html"><span aria-hidden="true">03</span> Capabilities</a>
+        <a href="/about.html"><span aria-hidden="true">04</span> About</a>
+        <a href="/markets.html"><span aria-hidden="true">05</span> Markets</a>
+        <a href="/governance.html"><span aria-hidden="true">06</span> Governance</a>
+        <a href="/contact.html"><span aria-hidden="true">07</span> Corporate Enquiries</a>
+      </nav>
+    </div>
+  </header>
 
   <!-- DIRECTION C: 40% STICKY OBSIDIAN COMMAND RAIL + 60% SCROLLING WARM CREAM WORKSPACE -->
   <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
 
     <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
     <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-7 md:p-12 flex flex-col justify-between gap-10">
-      <div class="flex items-center justify-between gap-4">
-        <a href="./index.html" class="flex items-center gap-3">
-          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
-            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
-            <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
-            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
-            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
-          </svg>
-          <span class="font-semibold text-base tracking-tight">Brandhive</span>
-        </a>
-        <nav class="flex items-center gap-4 t-label !text-[10px]">
-          <a href="./index.html" class="text-white/55 hover:text-white">Home</a>
-          <a href="./buyers.html" class="text-white/55 hover:text-[#ffe66c]">Buyers</a>
-          <a href="./brand/index.html" class="text-[#ff5c35]">Brand OS</a>
-        </nav>
-      </div>
 
       <div class="space-y-6">
         <div class="t-label text-[#a9c8ff]">02 / MANUFACTURERS &amp; DISTRIBUTORS</div>
@@ -221,23 +230,22 @@
       updateProgress();
     })();
   </script>
-  <footer class="bg-[#131313] text-[#f2efe7]">
+  <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">
         <div class="text-sm font-semibold">Brandhive (Pty) Ltd — South African Trade House</div>
         <div class="t-label !text-[10px] text-white/55">CIPC 2023/600087/07 • CSD MAAA1734887 • BENONI, SOUTH AFRICA</div>
       </div>
-      <nav aria-label="Site links" class="flex flex-wrap gap-x-6 gap-y-4 t-label !text-[10px] text-white/65 max-w-xl">
-        <a href="./index.html" class="hover:text-[#ffe66c]">Home</a>
-        <a href="./buyers.html" class="hover:text-[#ffe66c]">Buyers</a>
-        <a href="./suppliers.html" class="hover:text-[#ffe66c]">Suppliers</a>
-        <a href="./capabilities.html" class="hover:text-[#ffe66c]">Capabilities</a>
-        <a href="./about.html" class="hover:text-[#ffe66c]">About</a>
-        <a href="./markets.html" class="hover:text-[#ffe66c]">Markets</a>
-        <a href="./governance.html" class="hover:text-[#ffe66c]">Governance</a>
-        <a href="./contact.html" class="hover:text-[#ffe66c]">Corporate Enquiries</a>
-        <a href="./privacy.html" class="hover:text-[#ffe66c]">Privacy</a>
-        <a href="./brand/index.html" class="hover:text-[#ffe66c]">Brand OS</a>
+      <nav aria-label="Site links" class="bh-directory t-label">
+        <a href="/index.html">Home</a>
+        <a href="/buyers.html">Buyers</a>
+        <a href="/suppliers.html" aria-current="page">Suppliers &amp; OEMs</a>
+        <a href="/capabilities.html">Capabilities</a>
+        <a href="/about.html">About</a>
+        <a href="/markets.html">Markets</a>
+        <a href="/governance.html">Governance</a>
+        <a href="/contact.html">Corporate Enquiries</a>
+        <a href="/privacy.html">Privacy</a>
       </nav>
     </div>
   </footer>
