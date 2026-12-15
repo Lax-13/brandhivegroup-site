@@ -50,7 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
       || `bh-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     let idempotencyKey = newKey();
     const categories = Array.from(form.querySelectorAll('[name="categories"]'));
-    const progress = form.closest('section').querySelector('.form-progress');
+    const desk = form.closest('.story');
+    const progress = desk.querySelector('[role="progressbar"]');
+    const percent = desk.querySelector('[id$="-progress-pct"]');
     const controls = Array.from(form.querySelectorAll('input:not([name="website_url_trap"]), textarea, select'))
       .filter(c => c.name !== 'categories' || c === categories[0]);
     const required = controls.filter(c => c.required || c === categories[0]);
@@ -96,9 +98,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateProgress() {
       if (!progress) return;
       const completed = required.filter(c => !errorFor(c)).length;
-      progress.hidden = false;
-      progress.querySelector('[data-count]').textContent = `${completed} / ${required.length}`;
-      progress.querySelector('progress').value = 100 * completed / required.length;
+      const value = Math.round(100 * completed / required.length);
+      progress.style.width = value + '%';
+      progress.setAttribute('aria-valuenow', String(value));
+      percent.textContent = value === 100 ? '100% READY TO SUBMIT' : value + '% READY';
     }
 
     form.noValidate = true;

@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./editorial.css" />
   <link rel="canonical" href="https://brandhivegroup.com/contact.html" />
+  <link rel="stylesheet" href="./corporate.css" />
   <link rel="stylesheet" href="/navigation.css" />
   <script src="/navigation.js" defer></script>
-  <link rel="stylesheet" href="/corporate.css" />
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
   <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
@@ -41,24 +41,30 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="corporate contact-page">
-    <section class="page-intro">
-      <div class="page-lead">
-        <div class="t-label">07 / Corporate Enquiries</div>
-        <h1>Contact our<br /><span>Benoni office.</span></h1>
-        <p>Our team handles commercial partnerships, company records and corporate correspondence.</p>
-        <a class="pill-btn" href="#contact-form">Send an Enquiry <span aria-hidden="true">↓</span></a>
+  <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <aside class="company-rail lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 md:p-12 flex flex-col justify-between gap-10">
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">07 / Corporate Enquiries</div>
+        <h1 class="t-h1">Contact our<br /><span class="text-white/50">Benoni office.</span></h1>
+        <p class="t-body text-white/75">Our team handles commercial partnerships, company records and corporate correspondence.</p>
+        <div class="pt-6 bh-rule-top-dark">
+          <a class="pill-btn pill-btn-light" href="#contact-form">Send an Enquiry →</a>
+        </div>
       </div>
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap gap-3 justify-between t-label !text-[10px] text-white/55">
+        <span>CIPC 2023/600087/07</span><span>CSD MAAA1734887</span>
+      </div>
+    </aside>
+    <main id="main" class="lg:col-span-7 min-w-0 divide-y divide-[#131313]/15">
       <div class="bh-photo-stage bh-halftone story-photo">
         <img src="/assets/bh-08-commercial-studio.jpg" alt="A desk facing an open landscape" fetchpriority="high" />
       </div>
-    </section>
-    <section id="section-1" class="story-section">
-      <div class="story-heading">
+
+      <section id="section-1" class="story-section">
+        <div class="story-heading">
           <div class="t-label"><span>01</span> / Contact details</div>
           <h2 class="t-h2">Choose the right <span class="text-[#77736b] font-normal">commercial contact.</span></h2>
-      </div>
-      <div class="story-content">
+        </div>
         <dl class="bh-rule-top">
           <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Corporate enquiries</dt>
@@ -76,15 +82,12 @@
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Registered office</dt>
             <dd class="sm:col-span-3 t-body text-[#4b4843]">66 High Road, Norton Park, Benoni, 1509, Gauteng, South Africa</dd>
           </div></dl><div class="flex flex-wrap gap-3"><a class="pill-btn pill-btn-dark" href="./buyers.html#buyer-form">Buyer Enquiries →</a><a class="pill-btn pill-btn-dark" href="./suppliers.html#supplier-form">Supplier Registration →</a></div>
-      </div>
-    </section>
-    <section id="contact-form" class="story-section">
-      <div class="story-heading">
+      </section>
+      <section id="contact-form" class="story-section">
+        <div class="story-heading">
           <div class="t-label"><span>02</span> / Corporate correspondence</div>
           <h2 id="contact-form-heading" class="t-h2">Send a <span class="text-[#77736b] font-normal">corporate enquiry.</span></h2>
-          <p>Select the subject of your enquiry so we can direct it to the right team.</p>
-      </div>
-      <div class="story-content">
+        </div>
         <form class="space-y-7"
             method="POST"
             action="https://intake.brandhivegroup.com/api/v1/intake/general-enquiry"
@@ -163,9 +166,9 @@
             <div data-form-status hidden role="status" tabindex="-1" aria-live="polite"></div>
           <button type="submit" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">Send Enquiry</button>
           </form>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
   <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">

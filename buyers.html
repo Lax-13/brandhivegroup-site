@@ -42,38 +42,76 @@
     </div>
   </header>
 
-  <main id="main" class="corporate buyers-page">
-    <section class="page-intro">
-      <div class="page-lead">
-        <div class="t-label">01 / INSTITUTIONAL BUYERS</div>
-        <h1>One contract.<br /><span>One supplier.</span></h1>
-        <p>We check specifications, confirm pricing in rand and manage delivery to your site.</p>
-        <a class="pill-btn" href="#buyer-form">Buyer Enquiry <span aria-hidden="true">↓</span></a>
+  <!-- DIRECTION C: 40% STICKY OBSIDIAN COMMAND RAIL + 60% SCROLLING WARM CREAM WORKSPACE -->
+  <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+
+    <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
+    <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-7 md:p-12 flex flex-col justify-between gap-10">
+
+      <!-- Center Desk Identity -->
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">01 / INSTITUTIONAL BUYERS</div>
+        <h1 class="t-h1 text-[#f2efe7]">
+          One contract.<br /><span class="text-white/55">One supplier.</span>
+        </h1>
+        <p class="t-body text-white/70">
+          We confirm specifications and pricing in writing and manage delivery to your site.
+        </p>
+
+        <!-- Commercial terms and form progress -->
+        <div class="grid grid-cols-2 gap-4 pt-6 bh-rule-top-dark">
+          <div>
+            <div class="t-label !text-[10px] text-white/45">PRICING</div>
+            <div class="text-base font-medium tabular-nums mt-1">South African rand</div>
+          </div>
+          <div>
+            <div class="t-label !text-[10px] text-white/45">SUPPLY BASE</div>
+            <div class="text-base font-medium mt-1">South Africa</div>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <div class="flex items-center justify-between t-label !text-[10px]">
+            <span class="text-white/55">ENQUIRY READINESS</span>
+            <span id="buyer-progress-pct" class="text-[#ffe66c] tabular-nums">0% READY</span>
+          </div>
+          <div class="h-[2px] w-full bg-white/15 overflow-hidden">
+            <div id="buyer-progress-bar" role="progressbar" aria-label="Required fields completed" aria-valuenow="0" class="h-full bg-[#ff5c35] w-0 transition-all duration-300"></div>
+          </div>
+        </div>
       </div>
+
+      <!-- Bottom Institutional Credentials -->
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap items-center justify-between gap-3 t-label !text-[10px] text-white/50">
+        <span>CIPC 2023/600087/07</span>
+        <span>CSD MAAA1734887</span>
+        <a href="./privacy.html" class="hover:text-white">Privacy</a>
+      </div>
+    </aside>
+
+    <!-- Right 60% (7 cols) Scrolling Warm Cream Monograph & Live Intake Form -->
+    <main id="main" class="min-w-0 lg:col-span-7 divide-y divide-[#131313]/14">
       <div class="bh-photo-stage bh-halftone story-photo">
         <img src="/assets/bh-25-aidc-operator.jpg" alt="An operator holds a barcode scanner at a warehouse" fetchpriority="high" />
       </div>
-    </section>
-    <section class="story-section">
-      <div class="story-heading">
+
+      <!-- Chapter 01: Grounded Field Frame -->
+      <section class="story-section">
+        <div class="story-heading">
           <div class="t-label"><span>01</span> / TECHNICAL REQUIREMENTS</div>
           <h2 class="t-h2">We verify supply <span class="text-[#77736b] font-normal">before we quote.</span></h2>
-      </div>
-      <div class="story-content">
-        <p>Send a specification, part number or bill of quantities. We check the product, available stock and warranty cover with the manufacturer or distributor.</p>
-      </div>
-    </section>
-    <section id="buyer-form" class="story-section">
-      <div class="story-heading">
+        </div>
+        <p class="t-body text-[#4b4843]">We check part numbers, standards and warranty cover with the manufacturer before confirming price and availability.</p>
+      </section>
+
+      <!-- Chapter 02: Live Hairline Architectural Intake Form -->
+      <section id="buyer-form" class="story-section">
+        <div class="story-heading">
           <div class="t-label"><span>02</span> / BUYER ENQUIRIES</div>
           <h2 class="t-h2">Tell us what <span class="text-[#77736b] font-normal">you need.</span></h2>
-          <p class="t-body text-[#4b4843]">Include product codes, quantities and the delivery site so we can check stock and lead times.</p>
-          <div class="form-progress" hidden>
-            <div class="t-label">Required fields <span data-count></span></div>
-            <progress value="0" max="100" aria-label="Required fields completed"></progress>
-          </div>
-      </div>
-      <div class="story-content">
+        </div>
+
+        <p class="t-body text-[#4b4843]">Include product codes, quantities and the delivery site so we can check stock and lead times.</p>
         <form
           class="space-y-8"
           method="post"
@@ -158,9 +196,11 @@
           <div data-form-status hidden role="status" tabindex="-1" aria-live="polite"></div>
           <button type="submit" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35] w-full sm:w-auto !py-3.5 !px-8">Send Buyer Enquiry →</button>
         </form>
-      </div>
-    </section>
-  </main>
+      </section>
+
+    </main>
+  </div>
+
   <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">

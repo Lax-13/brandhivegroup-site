@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./editorial.css" />
   <link rel="canonical" href="https://brandhivegroup.com/capabilities.html" />
+  <link rel="stylesheet" href="./corporate.css" />
   <link rel="stylesheet" href="/navigation.css" />
   <script src="/navigation.js" defer></script>
-  <link rel="stylesheet" href="/corporate.css" />
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
   <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
@@ -41,24 +41,30 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="corporate capabilities-page">
-    <section class="page-intro">
-      <div class="page-lead">
-        <div class="t-label">03 / Capabilities</div>
-        <h1>We manage<br /><span>supply contracts.</span></h1>
-        <p>We take responsibility for technical sourcing, commercial terms and delivery on individual orders and multi-year agreements.</p>
-        <a class="pill-btn" href="./buyers.html#buyer-form">Buyer Enquiries <span aria-hidden="true">↗</span></a>
+  <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <aside class="company-rail lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 md:p-12 flex flex-col justify-between gap-10">
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">03 / Capabilities</div>
+        <h1 class="t-h1">We manage<br /><span class="text-white/50">supply contracts.</span></h1>
+        <p class="t-body text-white/75">We take responsibility for technical sourcing, commercial terms and delivery on individual orders and multi-year agreements.</p>
+        <div class="pt-6 bh-rule-top-dark">
+          <a class="pill-btn pill-btn-light" href="./buyers.html#buyer-form">Buyer Enquiries →</a>
+        </div>
       </div>
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap gap-3 justify-between t-label !text-[10px] text-white/55">
+        <span>CIPC 2023/600087/07</span><span>CSD MAAA1734887</span>
+      </div>
+    </aside>
+    <main id="main" class="lg:col-span-7 min-w-0 divide-y divide-[#131313]/15">
       <div class="bh-photo-stage bh-halftone story-photo">
         <img src="/assets/bh-27-hardware-staging.jpg" alt="Industrial equipment staged in a dispatch bay" fetchpriority="high" />
       </div>
-    </section>
-    <section id="section-1" class="story-section">
-      <div class="story-heading">
+
+      <section id="section-1" class="story-section">
+        <div class="story-heading">
           <div class="t-label"><span>01</span> / Commercial execution</div>
           <h2 class="t-h2">Five checks govern <span class="text-[#77736b] font-normal">each supply contract.</span></h2>
-      </div>
-      <div class="story-content">
+        </div>
         <dl class="bh-rule-top">
           <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Technical fit</dt>
@@ -80,17 +86,15 @@
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Delivery to site</dt>
             <dd class="sm:col-span-3 t-body text-[#4b4843]">We coordinate freight, customs clearance and dispatch checks against agreed terms.</dd>
           </div></dl>
-      </div>
-    </section>
-    <section id="section-2" class="story-section">
-      <div class="story-heading">
-          <div class="t-label"><span>02</span> / Current focus</div>
-          <h2 class="t-h2">Institutions rely on <span class="text-[#77736b] font-normal">specialist equipment.</span></h2>
-          <div class="bh-photo-stage bh-halftone story-photo story-detail">
+      </section>
+      <div class="bh-photo-stage bh-halftone story-photo story-detail">
         <img src="/assets/bh-10-mid-switchgear.jpg" alt="A technician inspects electrical switchgear" loading="lazy" />
       </div>
-      </div>
-      <div class="story-content">
+      <section id="section-2" class="story-section">
+        <div class="story-heading">
+          <div class="t-label"><span>02</span> / Current focus</div>
+          <h2 class="t-h2">Institutions rely on <span class="text-[#77736b] font-normal">specialist equipment.</span></h2>
+        </div>
         <dl class="bh-rule-top">
           <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Public sector</dt>
@@ -105,14 +109,12 @@
             <dd class="sm:col-span-3 t-body text-[#4b4843]">Laboratory equipment and campus infrastructure for colleges, universities and research councils.</dd>
           </div></dl>
         <a class="pill-btn pill-btn-dark" href="./buyers.html">Discuss a Requirement →</a>
-      </div>
-    </section>
-    <section id="section-3" class="story-section">
-      <div class="story-heading">
+      </section>
+      <section id="section-3" class="story-section">
+        <div class="story-heading">
           <div class="t-label"><span>03</span> / Expansion priorities</div>
           <h2 class="t-h2">Three sectors guide <span class="text-[#77736b] font-normal">our expansion plans.</span></h2>
-      </div>
-      <div class="story-content">
+        </div>
         <dl class="bh-rule-top">
           <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Corporate procurement</dt>
@@ -127,9 +129,9 @@
             <dd class="sm:col-span-3 t-body text-[#4b4843]">Electrical equipment and plant supplies. We exclude work requiring specialist registrations we do not hold.</dd>
           </div></dl>
         <a class="pill-btn pill-btn-dark" href="./markets.html">Regional Markets →</a>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
   <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">
