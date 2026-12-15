@@ -118,6 +118,63 @@
       .bh-curtain { clip-path: none !important; }
       .ledger-stagger { opacity: 1; transform: none; }
     }
+    /* Keep the figure beyond the end of the second line. */
+    .coastal-hero .bh-photo-stage {
+      position: absolute;
+      left: 25%;
+      mask-image: linear-gradient(to right, transparent, black 24%);
+    }
+    .coastal-hero .bh-photo-stage img {
+      width: 133.333%;
+      max-width: none;
+      object-position: 38% center;
+    }
+    .coastal-hero .bh-photo-stage::before { opacity: .38; }
+    .coastal-hero .bh-photo-stage:hover img { transform: none; }
+    .coastal-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #131313 0%, #131313c9 29%, transparent 54%),
+        linear-gradient(#131313f2, #131313d9 82px, transparent 36%, transparent 60%, #131313 98%);
+    }
+    #hero-kinetic h1 {
+      font-size: min(6.3vw, 15vh);
+      line-height: .96;
+    }
+    #hero-kinetic .t-label { max-width: 44vw; }
+    @media (orientation: landscape) and (max-aspect-ratio: 5/4) {
+      .coastal-hero .bh-photo-stage { left: 30%; }
+      #hero-kinetic .t-label { text-wrap: balance; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .coastal-hero { padding-block: 16px; }
+      #hero-kinetic { padding-block: 14px; }
+      #hero-kinetic .t-label { font-size: 9px; margin-bottom: 12px; }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .coastal-hero .bh-photo-stage {
+        inset: 23% 0 0;
+        mask-image: linear-gradient(transparent, black 22%, black 72%, transparent 95%);
+      }
+      .coastal-hero .bh-photo-stage img {
+        width: 100%;
+        object-position: 34% 50%;
+      }
+      .coastal-shade {
+        background: linear-gradient(#131313 1%, #131313ad 14%, transparent 36%, #13131321 53%, #131313 81%);
+      }
+      .coastal-hero .bh-photo-stage::before {
+        mask-image: linear-gradient(transparent, black 30%, black 60%, transparent 85%);
+      }
+      #hero-kinetic {
+        container-type: inline-size;
+        margin: 0 0 auto;
+        padding: clamp(22px, 6svh, 100px) 0 30svh;
+      }
+      #hero-kinetic h1 { font-size: min(13.25cqw, 9svh); }
+      #hero-kinetic .t-label { max-width: none; font-size: clamp(9px, 2vw, 11px); }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -137,11 +194,11 @@
   <!-- ======================================================================
        PART 1 — DIRECTION B: OBSIDIAN INSTRUMENT (100svh Full-Bleed + 4-Corner Nav)
        ====================================================================== -->
-  <section class="relative min-h-[100svh] bg-[#131313] text-[#f2efe7] flex flex-col justify-between p-6 md:p-14 overflow-hidden">
+  <section class="coastal-hero relative min-h-[100svh] bg-[#131313] text-[#f2efe7] flex flex-col justify-between p-6 md:p-14 overflow-hidden">
     <!-- Full-Bleed Optical Photography + 20% Soft-Light + Halftone + Vignette -->
     <div class="absolute inset-0 z-0 bh-photo-stage bh-halftone">
-      <img src="./assets/bh-01-coastal-threshold.jpg" alt="Southern African commercial trade corridor" class="opacity-55" loading="eager" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/45 to-[#131313]/75"></div>
+      <img src="./assets/bh-01-coastal-threshold.jpg" alt="A figure looks out over the Southern African coastline" loading="eager" />
+      <div class="coastal-shade"></div>
     </div>
 
     <header class="bh-header bh-header-hero">
@@ -168,15 +225,15 @@
     </div>
   </header>
 
-    <!-- Center Giant Kinetic Display Statement (Scroll-Parallax Driven) -->
-    <div id="hero-kinetic" class="relative z-10 my-auto py-12 max-w-[1160px] will-change-transform">
+    <!-- Headline and coastal view -->
+    <div id="hero-kinetic" class="relative z-10 my-auto py-12">
       <div class="flex items-center gap-2.5 t-label text-white/60 mb-5">
         <span class="w-2 h-2 rounded-full bg-[#ff5c35] bh-pulse-dot"></span>
         <span>SOUTH AFRICAN TRADE HOUSE · INSTITUTIONAL SUPPLY</span>
       </div>
-      <h1 class="font-medium tracking-[-0.055em] leading-[0.84] text-[clamp(56px,11vw,156px)] text-[#f2efe7]">
-        <span id="hero-line-1" class="block will-change-transform">Global supply.</span>
-        <span id="hero-line-2" class="block text-[#ff5c35] will-change-transform">Local ownership.</span>
+      <h1 class="font-medium tracking-[-0.055em] text-[#f2efe7]">
+        <span id="hero-line-1" class="block">Global supply.</span>
+        <span id="hero-line-2" class="block text-[#ff5c35]">Local ownership.</span>
       </h1>
     </div>
 
@@ -445,10 +502,8 @@
       });
     });
 
-    // 2. Anticipatory Scroll Choreography (Hero Kinetic Drift, Curtain Unmask, Magnetic Lock-In)
+    // 2. Anticipatory Scroll Choreography (Curtain Unmask, Magnetic Lock-In)
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const heroLine1 = document.getElementById('hero-line-1');
-    const heroLine2 = document.getElementById('hero-line-2');
     const panoCurtain = document.getElementById('pano-curtain');
     const panoImg = document.getElementById('pano-img');
     const lockStage = document.getElementById('magnetic-lock-stage');
@@ -462,15 +517,7 @@
       rafPending = false;
       if (reducedMotion) return;
 
-      // Hero Kinetic Drift (pulls eye downward)
       const vh = window.innerHeight || 800;
-      const heroP = Math.max(0, Math.min(1, window.scrollY / vh));
-      if (heroLine1 && heroLine2) {
-        heroLine1.style.transform = `translate3d(${-heroP * 28}px, ${heroP * 18}px, 0)`;
-        heroLine2.style.transform = `translate3d(${heroP * 28}px, ${heroP * 26}px, 0)`;
-      }
-
-      // Panoramic Photo Scroll-Scrubbed Curtain Unmask
       if (panoCurtain && panoImg) {
         const r = panoCurtain.getBoundingClientRect();
         const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
