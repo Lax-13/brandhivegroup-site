@@ -7,19 +7,8 @@
   <meta name="description" content="Brandhive builds and owns distribution businesses that connect South African and global manufacturers with institutional buyers in Southern Africa." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
-        }
-      }
-    }
-  </script>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site-utilities.css" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./editorial.css" />
   <style>
@@ -33,7 +22,7 @@
       padding-right: 18px;
     }
     .ledger-row:hover .ledger-muted { color: rgba(242, 239, 231, 0.62); }
-    .ledger-row:hover .ledger-accent { color: #ffe66c; }
+    .ledger-row:hover .ledger-accent, .ledger-row:hover .ledger-cta { color: #ffe66c; }
     @keyframes bhTicker {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -188,6 +177,7 @@
   </script>
   <link rel="stylesheet" href="/navigation.css" />
   <script src="/navigation.js" defer></script>
+  <link rel="canonical" href="https://brandhivegroup.com/" />
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
 
@@ -264,13 +254,13 @@
   <section class="bg-[#f2efe7] text-[#131313]">
     <div class="bh-frame py-20 lg:py-28 space-y-12 bh-reveal">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <span class="t-label text-[#ff5c35]">01 / THE GROUP</span>
-        <span class="t-label text-[#77736b]"><a href="./governance.html" class="hover:underline">Ownership and governance ↗</a></span>
+        <span class="t-label text-[#b53819]">01 / THE GROUP</span>
+        <span class="t-label text-[#69655e]"><a href="./governance.html" class="hover:underline">Ownership and governance ↗</a></span>
       </div>
 
       <h2 class="font-medium tracking-[-0.05em] leading-[0.96] text-[clamp(34px,10.8vw,116px)]">
         We build and own<br />
-        <span class="text-[#77736b] font-normal">trade businesses.</span>
+        <span class="text-[#69655e] font-normal">trade businesses.</span>
       </h2>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 bh-rule-top items-end">
@@ -301,8 +291,8 @@
       <!-- BRANDHIVE VISUALIZATION BAND: Editorial Waffle Matrix + Hex-Orbit Supply↔Demand -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 bh-rule-bottom items-center">
         <div class="lg:col-span-5 space-y-6">
-          <div class="t-label text-[#ff5c35]">02 / COMMERCIAL EXECUTION</div>
-          <h2 class="t-h2">We sign the contract. <span class="text-[#77736b] font-normal">We manage delivery.</span></h2>
+          <div class="t-label text-[#b53819]">02 / COMMERCIAL EXECUTION</div>
+          <h2 class="t-h2">We sign the contract. <span class="text-[#69655e] font-normal">We manage delivery.</span></h2>
           <p class="t-body text-[#4b4843]">
             We check specifications, price and stock in parallel, then confirm delivery terms in writing.
           </p>
@@ -318,7 +308,7 @@
               </div>
             </div>
             <div class="flex-1 space-y-2.5">
-              <div class="flex items-center justify-between t-label !text-[9px] text-[#77736b]">
+              <div class="flex items-center justify-between t-label !text-[9px] text-[#69655e]">
                 <span id="lock-supply" class="px-2.5 py-1 rounded-full bg-[#a9c8ff] text-[#131313] will-change-transform">OEM SUPPLY</span>
                 <span class="flex-1 h-[2px] bg-[#131313]/15 mx-2 relative overflow-hidden">
                   <span id="lock-bridge" class="block h-full bg-[#ff5c35] w-0"></span>
@@ -326,8 +316,8 @@
                 <span id="lock-demand" class="px-2.5 py-1 rounded-full bg-[#ffe66c] text-[#131313] will-change-transform">BUYER DEMAND</span>
               </div>
               <div class="flex items-center justify-between">
-                <span id="lock-status" class="t-label !text-[9px] text-[#77736b]">SUPPLY REVIEW</span>
-                <a href="./buyers.html#buyer-form" class="t-label !text-[9px] text-[#ff5c35] hover:underline">BUYER ENQUIRIES →</a>
+                <span id="lock-status" class="t-label !text-[9px] text-[#69655e]">SUPPLY REVIEW</span>
+                <a href="./buyers.html#buyer-form" class="t-label !text-[9px] text-[#b53819] hover:underline">BUYER ENQUIRIES →</a>
               </div>
             </div>
           </div>
@@ -335,7 +325,7 @@
 
         <!-- Editorial Dissolving Waffle Matrix (Interactive Squares + Live Telemetry) -->
         <div class="lg:col-span-7 bh-powerline-left lg:pl-12 space-y-6">
-          <div class="flex items-center justify-between t-label !text-[10px] text-[#77736b]">
+          <div class="flex items-center justify-between t-label !text-[10px] text-[#69655e]">
             <span>CONTRACT EXECUTION</span>
             <span id="waffle-telemetry" class="text-[#131313] tabular-nums">THREE STAGES</span>
           </div>
@@ -365,47 +355,47 @@
 
       <div class="flex flex-wrap items-end justify-between gap-4 pb-5 bh-rule-bottom">
         <div>
-          <div class="t-label text-[#77736b]">03 / SUPPLY MARKETS</div>
-          <h2 class="t-h2 mt-1">Four supply markets. <span class="text-[#77736b] font-normal">One local contract.</span></h2>
+          <div class="t-label text-[#69655e]">03 / SUPPLY MARKETS</div>
+          <h2 class="t-h2 mt-1">Four supply markets. <span class="text-[#69655e] font-normal">One local contract.</span></h2>
         </div>
-        <span class="t-label text-[#77736b]"><a href="./markets.html" class="hover:underline">Explore our markets ↗</a></span>
+        <span class="t-label text-[#69655e]"><a href="./markets.html" class="hover:underline">Explore our markets ↗</a></span>
       </div>
 
       <div class="divide-y divide-[#131313]/14 bh-rule-bottom">
-        <a href="./buyers.html?corridor=South+Africa+National+(ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:0ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">01 / ZA → ZA</div>
+        <a href="./buyers.html?corridor=South+Africa+National+(ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:0ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">01 / ZA → ZA</div>
           <div class="md:col-span-3 t-h3">South African supply</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Local manufacturers and authorised distributors of network hardware and electrical equipment.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
             <span>ZAR</span>
-            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+            <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
-        <a href="./buyers.html?corridor=Germany+%2F+Europe+OEM+(DE+to+ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:70ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">02 / DE → ZA</div>
+        <a href="./buyers.html?corridor=Germany+%2F+Europe+OEM+(DE+to+ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:70ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">02 / DE → ZA</div>
           <div class="md:col-span-3 t-h3">Germany and Europe</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Precision instruments and switchgear for utilities and industrial operators.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
             <span>EXW / CIF</span>
-            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+            <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
-        <a href="./buyers.html?corridor=India+Manufacturing+(IN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:140ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">03 / IN → SADC</div>
+        <a href="./buyers.html?corridor=India+Manufacturing+(IN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:140ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">03 / IN → SADC</div>
           <div class="md:col-span-3 t-h3">India</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Electrical assemblies and industrial consumables for institutional contracts.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
             <span>FOB / CIF</span>
-            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+            <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
-        <a href="./buyers.html?corridor=China+Direct+Factory+(CN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:210ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">04 / CN → SADC</div>
+        <a href="./buyers.html?corridor=China+Direct+Factory+(CN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:210ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">04 / CN → SADC</div>
           <div class="md:col-span-3 t-h3">China</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Rugged devices and network hardware for regional distribution.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
             <span>FOB / DDP</span>
-            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+            <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
       </div>

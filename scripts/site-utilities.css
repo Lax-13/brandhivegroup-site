@@ -1,0 +1,5 @@
+/* Regenerate from the repository root with:
+   npx --yes tailwindcss@3.4.17 -i scripts/site-utilities.css -c scripts/site-tailwind.cjs -o assets/site-utilities.css --minify */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

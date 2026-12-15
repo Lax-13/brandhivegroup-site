@@ -7,25 +7,17 @@
   <meta name="description" content="Brandhive contracts directly with institutional buyers for equipment supply, delivery and warranty support." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
-        }
-      }
-    }
-  </script>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site-utilities.css" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./editorial.css" />
   <link rel="stylesheet" href="/navigation.css" />
   <script src="/navigation.js" defer></script>
+  <link rel="canonical" href="https://brandhivegroup.com/buyers.html" />
+  <link rel="stylesheet" href="/corporate.css" />
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+  <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
   <header class="bh-header">
     <div class="bh-bar">
       <a class="bh-home" href="/index.html" aria-label="Brandhive home">
@@ -50,90 +42,53 @@
     </div>
   </header>
 
-  <!-- DIRECTION C: 40% STICKY OBSIDIAN COMMAND RAIL + 60% SCROLLING WARM CREAM WORKSPACE -->
-  <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
-
-    <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
-    <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-7 md:p-12 flex flex-col justify-between gap-10">
-
-      <!-- Center Desk Identity -->
-      <div class="space-y-6">
-        <div class="t-label text-[#ffe66c]">01 / INSTITUTIONAL BUYERS</div>
-        <h1 class="t-h1 text-[#f2efe7]">
-          One contract.<br /><span class="text-white/55">One supplier.</span>
-        </h1>
-        <p class="t-body text-white/70">
-          We confirm specifications and pricing in writing and manage delivery to your site.
-        </p>
-
-        <!-- Commercial terms and form progress -->
-        <div class="grid grid-cols-2 gap-4 pt-6 bh-rule-top-dark">
-          <div>
-            <div class="t-label !text-[10px] text-white/45">PRICING</div>
-            <div class="text-base font-medium tabular-nums mt-1">South African rand</div>
-          </div>
-          <div>
-            <div class="t-label !text-[10px] text-white/45">SUPPLY BASE</div>
-            <div class="text-base font-medium mt-1">South Africa</div>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-2">
-          <div class="flex items-center justify-between t-label !text-[10px]">
-            <span class="text-white/55">ENQUIRY READINESS</span>
-            <span id="buyer-progress-pct" class="text-[#ffe66c] tabular-nums">0% READY</span>
-          </div>
-          <div class="h-[2px] w-full bg-white/15 overflow-hidden">
-            <div id="buyer-progress-bar" class="h-full bg-[#ff5c35] w-0 transition-all duration-300"></div>
-          </div>
-        </div>
+  <main id="main" class="corporate buyers-page">
+    <section class="page-intro">
+      <div class="page-lead">
+        <div class="t-label">01 / INSTITUTIONAL BUYERS</div>
+        <h1>One contract.<br /><span>One supplier.</span></h1>
+        <p>We check specifications, confirm pricing in rand and manage delivery to your site.</p>
+        <a class="pill-btn" href="#buyer-form">Buyer Enquiry <span aria-hidden="true">↓</span></a>
       </div>
-
-      <!-- Bottom Institutional Credentials -->
-      <div class="pt-5 bh-rule-top-dark flex flex-wrap items-center justify-between gap-3 t-label !text-[10px] text-white/50">
-        <span>CIPC 2023/600087/07</span>
-        <span>CSD MAAA1734887</span>
-        <a href="./privacy.html" class="hover:text-white">Privacy</a>
-      </div>
-    </aside>
-
-    <!-- Right 60% (7 cols) Scrolling Warm Cream Monograph & Live Intake Form -->
-    <main class="min-w-0 lg:col-span-7 divide-y divide-[#131313]/14">
       <div class="bh-photo-stage bh-halftone story-photo">
         <img src="/assets/bh-25-aidc-operator.jpg" alt="An operator holds a barcode scanner at a warehouse" fetchpriority="high" />
       </div>
-
-      <!-- Chapter 01: Grounded Field Frame -->
-      <section class="story-section">
-        <div class="story-heading">
+    </section>
+    <section class="story-section">
+      <div class="story-heading">
           <div class="t-label"><span>01</span> / TECHNICAL REQUIREMENTS</div>
           <h2 class="t-h2">We verify supply <span class="text-[#77736b] font-normal">before we quote.</span></h2>
-        </div>
-        <p class="t-body text-[#4b4843]">We check part numbers, standards and warranty cover with the manufacturer before confirming price and availability.</p>
-      </section>
-
-      <!-- Chapter 02: Live Hairline Architectural Intake Form -->
-      <section id="buyer-form" class="story-section">
-        <div class="story-heading">
+      </div>
+      <div class="story-content">
+        <p>Send a specification, part number or bill of quantities. We check the product, available stock and warranty cover with the manufacturer or distributor.</p>
+      </div>
+    </section>
+    <section id="buyer-form" class="story-section">
+      <div class="story-heading">
           <div class="t-label"><span>02</span> / BUYER ENQUIRIES</div>
           <h2 class="t-h2">Tell us what <span class="text-[#77736b] font-normal">you need.</span></h2>
-        </div>
-
-        <p class="t-body text-[#4b4843]">Include product codes, quantities and the delivery site so we can check stock and lead times.</p>
+          <p class="t-body text-[#4b4843]">Include product codes, quantities and the delivery site so we can check stock and lead times.</p>
+          <div class="form-progress" hidden>
+            <div class="t-label">Required fields <span data-count></span></div>
+            <progress value="0" max="100" aria-label="Required fields completed"></progress>
+          </div>
+      </div>
+      <div class="story-content">
         <form
           class="space-y-8"
           method="post"
           action="https://intake.brandhivegroup.com/api/v1/intake/buyer-enquiry"
           enctype="multipart/form-data"
           data-intake-endpoint="/api/v1/intake/buyer-enquiry"
-          novalidate
+
         >
+          <p class="required-note">Fields marked * are required.</p>
           <div class="hidden" aria-hidden="true">
             <label for="buyer-trap">Leave empty</label>
             <input type="text" id="buyer-trap" name="website_url_trap" tabindex="-1" autocomplete="off" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="form-pair">
             <div>
               <label for="buyer-org" class="block t-label text-[#77736b] mb-1">Organisation *</label>
               <input type="text" id="buyer-org" name="organisation" autocomplete="organization" maxlength="180" required class="bh-input" placeholder="Company or institution name" />
@@ -144,7 +99,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="form-pair">
             <div>
               <label for="buyer-email" class="block t-label text-[#77736b] mb-1">Work Email *</label>
               <input type="email" id="buyer-email" name="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" required class="bh-input" placeholder="name@organisation.co.za" />
@@ -167,7 +122,7 @@
             <p id="buyer-specs-hint" class="text-xs text-[#77736b] mt-1.5">Optional—attach a BOQ or spec sheet below if easier.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="form-pair">
             <div>
               <label for="buyer-qty" class="block t-label text-[#77736b] mb-1">Quantity</label>
               <input type="text" id="buyer-qty" name="quantity" maxlength="160" placeholder="e.g. 25 units / 12-month supply" class="bh-input" />
@@ -178,7 +133,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="form-pair">
             <div>
               <label for="buyer-date" class="block t-label text-[#77736b] mb-1">Required Date</label>
               <input type="date" id="buyer-date" name="required_date" class="bh-input" />
@@ -192,51 +147,20 @@
           <div>
             <label for="buyer-file" class="block t-label text-[#77736b] mb-2">Attach BOQ / Spec Sheet (Optional)</label>
             <input type="file" id="buyer-file" name="attachment_file" aria-describedby="buyer-file-hint" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.txt" class="w-full text-xs font-mono" />
-            <p id="buyer-file-hint" class="text-xs text-[#77736b] mt-1.5">PDF, Excel, Word, CSV, or image.</p>
+            <p id="buyer-file-hint" class="field-hint">PDF, Word, Excel, CSV, TXT, PNG or JPG · Up to 5 MB.</p>
           </div>
 
           <label class="flex items-start gap-3 text-xs text-[#4b4843]">
             <input type="checkbox" id="buyer-consent" name="privacy_consent" value="true" required class="mt-0.5 accent-[#131313]" />
-            <span>I consent to Brandhive (Pty) Ltd processing this procurement enquiry in accordance with our <a href="./privacy.html" class="underline text-[#131313]">Privacy Notice</a>.</span>
+            <span>I consent to Brandhive (Pty) Ltd processing this procurement enquiry in accordance with our <a href="./privacy.html" class="underline text-[#131313]">Privacy Notice</a>. *</span>
           </label>
 
-          <div data-form-status hidden class="form-status text-xs font-mono" role="status" aria-live="polite"></div>
-
+          <div data-form-status hidden role="status" tabindex="-1" aria-live="polite"></div>
           <button type="submit" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35] w-full sm:w-auto !py-3.5 !px-8">Send Buyer Enquiry →</button>
         </form>
-      </section>
-
-    </main>
-  </div>
-
-  <script>
-    (function () {
-      const form = document.querySelector('#buyer-form form');
-      if (!form) return;
-      // Corridor Click-to-Prefill from Home Ledger
-      const params = new URLSearchParams(window.location.search);
-      const corridor = params.get('corridor');
-      if (corridor) {
-        const desc = document.getElementById('buyer-desc');
-        if (desc && !desc.value) desc.value = `Corridor enquiry (${corridor}): `;
-        const org = document.getElementById('buyer-org');
-        if (org) setTimeout(() => org.focus(), 250);
-      }
-      // Live Sticky Form Progress Rail
-      const reqs = [...form.querySelectorAll('[required]')];
-      const bar = document.getElementById('buyer-progress-bar');
-      const pct = document.getElementById('buyer-progress-pct');
-      const updateProgress = () => {
-        const done = reqs.filter((el) => el.type === 'checkbox' ? el.checked : el.value.trim().length > 0).length;
-        const p = Math.round((done / reqs.length) * 100);
-        if (bar) bar.style.width = p + '%';
-        if (pct) pct.textContent = p === 100 ? '100% READY TO SUBMIT' : `${p}% READY`;
-      };
-      form.addEventListener('input', updateProgress);
-      form.addEventListener('change', updateProgress);
-      updateProgress();
-    })();
-  </script>
+      </div>
+    </section>
+  </main>
   <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">

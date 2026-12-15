@@ -36,7 +36,7 @@
 }
 .bh-links a:hover, .bh-directory a:hover, .bh-menu:hover { color: #ffe66c; }
 .bh-header :focus-visible, .bh-directory a:focus-visible { outline: 2px solid #ffe66c; outline-offset: 4px; }
-.bh-menu.pill-btn { padding: 9px 16px; border-color: #ffffff66; }
+.bh-menu.pill-btn { min-height: 44px; padding: 9px 16px; border-color: #ffffff66; }
 .bh-menu[hidden] { display: none; }
 html:has(.bh-header:not(.bh-header-hero)) { scroll-padding-top: var(--bar-height); }
 @media (min-width: 1024px) {
@@ -49,7 +49,8 @@ html:has(.bh-header:not(.bh-header-hero)) { scroll-padding-top: var(--bar-height
 }
 @media (max-width: 1099px) {
   :root { --bar-height: 68px; }
-  .bh-bar { flex-wrap: wrap; }
+  .bh-bar { flex-wrap: wrap; padding-inline: clamp(22px, 6vw, 48px); }
+  .bh-directory a { display: flex; align-items: center; min-height: 44px; font-size: 11px; }
   .bh-links { width: 100%; flex-direction: column; align-items: stretch; gap: 0; }
   .bh-links a { padding: 15px 0; font-size: 11px; }
   .bh-links a + a { border-top: 1px solid var(--rule-dark); }

@@ -6,10 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
     credentials.checked = true;
   }
 
-  // 2. Progressive Enhancement for Buzz-Native Intake Forms
+  const corridor = new URLSearchParams(location.search).get('corridor');
+  const description = document.getElementById('buyer-desc');
+  if (description && corridor && !description.value) {
+    description.value = `Corridor enquiry (${corridor.slice(0, 120)}): `;
+  }
+
   const queryIntakeBase = new URLSearchParams(window.location.search).get('intake_base');
+  const isPreview = ['localhost', '127.0.0.1'].includes(location.hostname);
   const DEFAULT_API_BASE = window.BRANDHIVE_INTAKE_BASE
-    || (queryIntakeBase && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(queryIntakeBase) ? queryIntakeBase : null)
+    || (isPreview && queryIntakeBase && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(queryIntakeBase) ? queryIntakeBase : null)
     || 'https://intake.brandhivegroup.com';
 
   const readFileAsAttachment = (fileInput) => new Promise((resolve, reject) => {
@@ -40,81 +46,92 @@ document.addEventListener('DOMContentLoaded', () => {
     const endpoint = form.getAttribute('data-intake-endpoint');
     const statusBox = form.querySelector('[data-form-status]');
     const submitBtn = form.querySelector('button[type="submit"]');
-    const idempotencyKey = (crypto && crypto.randomUUID)
-      ? crypto.randomUUID()
-      : `bh-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const newKey = () => crypto.randomUUID?.()
+      || `bh-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    let idempotencyKey = newKey();
+    const categories = Array.from(form.querySelectorAll('[name="categories"]'));
+    const progress = form.closest('section').querySelector('.form-progress');
+    const controls = Array.from(form.querySelectorAll('input:not([name="website_url_trap"]), textarea, select'))
+      .filter(c => c.name !== 'categories' || c === categories[0]);
+    const required = controls.filter(c => c.required || c === categories[0]);
 
-    const setFieldError = (control, message) => {
-      const container = control.closest('.field, .fieldset-group');
-      const errEl = container ? container.querySelector('.field-error') : null;
-      if (message) {
-        control.setAttribute('aria-invalid', 'true');
-        if (errEl) {
-          errEl.textContent = message;
-          errEl.hidden = false;
-        }
-      } else {
-        control.removeAttribute('aria-invalid');
-        if (errEl) {
-          errEl.textContent = '';
-          errEl.hidden = true;
-        }
+    function errorFor(c) {
+      if (c === categories[0] && !categories.some(box => box.checked)) return 'Select at least one supply category.';
+      if (c.type === 'checkbox' && c.required && !c.checked) return 'Confirm your consent to send this enquiry.';
+      if (c.required && !c.value.trim()) return 'Complete this field.';
+      if (c.type === 'email' && c.value && !/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(c.value)) {
+        return 'Enter a full email address, such as name@example.com.';
       }
-    };
+      const file = c.files?.[0];
+      if (file) {
+        if (!file.size || file.size > 5 * 1024 * 1024) return 'Choose a non-empty file up to 5 MB.';
+        if (!c.accept.split(',').some(ext => file.name.toLowerCase().endsWith(ext))) return 'Choose one of the file types listed above.';
+      }
+      return c.validationMessage;
+    }
 
-    // Validate on blur (once edited), clear on input (Modern Web Guidance Validation Timing Matrix)
-    form.querySelectorAll('input, textarea, select').forEach((ctrl) => {
-      let touched = false;
-      ctrl.addEventListener('input', () => {
-        touched = true;
-        if (ctrl.validity.valid) {
-          setFieldError(ctrl, '');
-        }
-      });
-      ctrl.addEventListener('blur', () => {
-        if (touched && !ctrl.validity.valid) {
-          setFieldError(ctrl, ctrl.validationMessage || 'Please check this field.');
-        }
-      });
+    function validate(c) {
+      const message = errorFor(c);
+      const group = c === categories[0] ? c.closest('fieldset') : c.closest('.field, label') || c.parentElement;
+      let error = group.querySelector('.field-error');
+      if (!error && message) {
+        error = document.createElement('span');
+        error.className = 'field-error';
+        group.append(error);
+      }
+      if (error) {
+        error.id = c.id + '-error';
+        error.hidden = !message;
+        error.textContent = message;
+        const ids = (c.getAttribute('aria-describedby') || '').split(' ').filter(id => id && id !== error.id);
+        if (message) ids.push(error.id);
+        if (ids.length) c.setAttribute('aria-describedby', ids.join(' '));
+        else c.removeAttribute('aria-describedby');
+      }
+      if (message) c.setAttribute('aria-invalid', 'true');
+      else c.removeAttribute('aria-invalid');
+      return !message;
+    }
+
+    function updateProgress() {
+      if (!progress) return;
+      const completed = required.filter(c => !errorFor(c)).length;
+      progress.hidden = false;
+      progress.querySelector('[data-count]').textContent = `${completed} / ${required.length}`;
+      progress.querySelector('progress').value = 100 * completed / required.length;
+    }
+
+    form.noValidate = true;
+    form.addEventListener('input', e => {
+      const c = e.target.name === 'categories' ? categories[0] : e.target;
+      if (c.hasAttribute('aria-invalid')) validate(c);
+      if (!submitBtn.disabled) {
+        if (!statusBox.hidden) idempotencyKey = newKey();
+        statusBox.hidden = true;
+      }
+      updateProgress();
     });
+    form.addEventListener('change', e => {
+      if (e.target.type === 'file') validate(e.target);
+      updateProgress();
+    });
+    updateProgress();
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (statusBox) {
-        statusBox.hidden = true;
-        statusBox.removeAttribute('data-state');
-      }
-
-      // Check constraints and route focus to first invalid field
-      let firstInvalid = null;
-      form.querySelectorAll('input, textarea, select').forEach((ctrl) => {
-        if (!ctrl.validity.valid) {
-          setFieldError(ctrl, ctrl.validationMessage || 'Please complete this required field.');
-          if (!firstInvalid) firstInvalid = ctrl;
-        } else {
-          setFieldError(ctrl, '');
-        }
-      });
-
-      // For supplier categories multi-checkbox group: require at least one checked if present
-      const catBoxes = Array.from(form.querySelectorAll('input[name="categories"][type="checkbox"]'));
-      if (catBoxes.length > 0 && !catBoxes.some((cb) => cb.checked)) {
-        const fs = catBoxes[0].closest('.fieldset-group');
-        const errEl = fs ? fs.querySelector('.field-error') : null;
-        if (errEl) {
-          errEl.textContent = 'Please select at least one product or service category.';
-          errEl.hidden = false;
-        }
-        if (!firstInvalid) firstInvalid = catBoxes[0];
-      }
-
-      if (firstInvalid) {
-        firstInvalid.focus();
+      if (submitBtn.disabled) return;
+      statusBox.hidden = true;
+      statusBox.removeAttribute('data-state');
+      const [invalid] = controls.filter(c => !validate(c));
+      if (invalid) {
+        invalid.focus({ preventScroll: true });
+        invalid.scrollIntoView({ block: 'center', behavior: 'instant' });
         return;
       }
 
       const originalLabel = submitBtn ? submitBtn.textContent : 'Submit';
       if (submitBtn) {
+        form.setAttribute('aria-busy', 'true');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Submitting…';
       }
@@ -141,6 +158,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const apiBase = form.getAttribute('data-api-base') || DEFAULT_API_BASE;
+        if (isPreview && apiBase === 'https://intake.brandhivegroup.com') {
+          throw new Error('Local preview only. Your details have not been sent. Use the published website to submit this form.');
+        }
         const resp = await fetch(`${apiBase}${endpoint}`, {
           method: 'POST',
           headers: {
@@ -173,14 +193,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         document.title = `Submission Received (${result.receipt_id}) | Brandhive`;
         form.reset();
+        idempotencyKey = newKey();
+        updateProgress();
       } catch (err) {
         if (statusBox) {
           statusBox.dataset.state = 'error';
-          statusBox.textContent = err instanceof Error ? err.message : 'Network error submitting form. Please try again or email admin@brandhivegroup.com.';
+          statusBox.textContent = err instanceof Error && !(err instanceof TypeError || err instanceof SyntaxError) ? err.message : 'Network error submitting form. Please try again or email admin@brandhivegroup.com.';
           statusBox.hidden = false;
+          statusBox.scrollIntoView({ block: 'nearest' });
         }
       } finally {
         if (submitBtn) {
+          form.removeAttribute('aria-busy');
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
         }

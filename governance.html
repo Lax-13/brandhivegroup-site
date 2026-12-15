@@ -7,25 +7,14 @@
   <meta name="description" content="We check counterparties, funding and delivery obligations before accepting an order." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
-        }
-      }
-    }
-  </script>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site-utilities.css" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./editorial.css" />
   <link rel="canonical" href="https://brandhivegroup.com/governance.html" />
-  <link rel="stylesheet" href="./corporate.css" />
   <link rel="stylesheet" href="/navigation.css" />
   <script src="/navigation.js" defer></script>
+  <link rel="stylesheet" href="/corporate.css" />
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
   <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
@@ -52,30 +41,24 @@
       </nav>
     </div>
   </header>
-  <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
-    <aside class="company-rail lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 md:p-12 flex flex-col justify-between gap-10">
-      <div class="space-y-6">
-        <div class="t-label text-[#ffe66c]">06 / Governance</div>
-        <h1 class="t-h1">How we manage<br /><span class="text-white/50">commercial risk.</span></h1>
-        <p class="t-body text-white/75">We check counterparties, funding and delivery obligations before accepting an order.</p>
-        <div class="pt-6 bh-rule-top-dark">
-          <a class="pill-btn pill-btn-light" href="./contact.html?topic=credentials_request#contact-form">Request Credentials →</a>
-        </div>
+  <main id="main" class="corporate governance-page">
+    <section class="page-intro">
+      <div class="page-lead">
+        <div class="t-label">06 / Governance</div>
+        <h1>How we manage<br /><span>commercial risk.</span></h1>
+        <p>We review ownership, payment terms and supply commitments before signing a contract.</p>
+        <a class="pill-btn" href="./contact.html?topic=credentials_request#contact-form">Request Credentials <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="pt-5 bh-rule-top-dark flex flex-wrap gap-3 justify-between t-label !text-[10px] text-white/55">
-        <span>CIPC 2023/600087/07</span><span>CSD MAAA1734887</span>
-      </div>
-    </aside>
-    <main id="main" class="lg:col-span-7 min-w-0 divide-y divide-[#131313]/15">
       <div class="bh-photo-stage bh-halftone story-photo">
         <img src="/assets/bh-12-close-hands-caliper.jpg" alt="Hands on a sheet of paper beside a caliper" fetchpriority="high" />
       </div>
-
-      <section id="section-1" class="story-section">
-        <div class="story-heading">
+    </section>
+    <section id="section-1" class="story-section">
+      <div class="story-heading">
           <div class="t-label"><span>01</span> / Transformation</div>
-          <h2 class="t-h2">Brandhive is <span class="text-[#77736b] font-normal">100% Black youth-owned.</span></h2>
-        </div>
+          <h2 class="t-h2">Brandhive is 100% <span class="text-[#77736b] font-normal">Black youth-owned.</span></h2>
+      </div>
+      <div class="story-content">
         <p class="t-body text-[#4b4843]">BRANDHIVE (Pty) Ltd is an exempted micro enterprise and a Level 1 B-BBEE contributor.</p>
         <dl class="bh-rule-top">
           <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
@@ -99,12 +82,14 @@
             <dd class="sm:col-span-3 t-body text-[#4b4843]">Non-VAT vendor</dd>
           </div></dl>
         <p class="t-body text-[#4b4843]">CSD registration confirms supplier status only. It carries no government endorsement or guarantee of awards.</p>
-      </section>
-      <section id="section-2" class="story-section">
-        <div class="story-heading">
+      </div>
+    </section>
+    <section id="section-2" class="story-section">
+      <div class="story-heading">
           <div class="t-label"><span>02</span> / Ethical trade</div>
           <h2 class="t-h2">Three checks <span class="text-[#77736b] font-normal">precede each contract.</span></h2>
-        </div>
+      </div>
+      <div class="story-content">
         <dl class="bh-rule-top">
           <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Counterparties</dt>
@@ -118,17 +103,19 @@
             <dt class="sm:col-span-2 text-base font-medium tracking-tight">Supply continuity</dt>
             <dd class="sm:col-span-3 t-body text-[#4b4843]">We confirm stock, lead times and warranty responsibilities before we quote.</dd>
           </div></dl>
-      </section>
-      <section id="section-3" class="story-section">
-        <div class="story-heading">
+      </div>
+    </section>
+    <section id="section-3" class="story-section">
+      <div class="story-heading">
           <div class="t-label"><span>03</span> / Due diligence</div>
           <h2 class="t-h2">Request records for <span class="text-[#77736b] font-normal">your compliance review.</span></h2>
-        </div>
+      </div>
+      <div class="story-content">
         <p class="t-body text-[#4b4843]">Banks, manufacturers and institutional buyers can request current tax compliance evidence, ownership records and company documents. We verify the requester before releasing sensitive information.</p>
         <a class="pill-btn pill-btn-dark" href="./contact.html?topic=credentials_request#contact-form">Request Credentials →</a>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
   <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-1.5">
