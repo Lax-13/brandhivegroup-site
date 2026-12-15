@@ -9,11 +9,11 @@ description: Single source of truth for Brandhive's visual design system, verbal
 **Coherence Principle:** Consistent does not mean identical. Brandhive behaves like jazz—coherent across every market moment, never a rigid monolith.
 
 ## 1. Non-Negotiable External Positioning (Trade House Charter)
-- Externally (`brandhivegroup.com`, proposals, buyer/supplier/OEM outreach, decks, social), Brandhive is strictly a **Southern African Commercial Trade House / Principal Supply Group**.
+- Externally (`brandhivegroup.com`, proposals, buyer/supplier/OEM outreach, decks, social), Brandhive is strictly a **South African commercial holding group**.
 - **Anchor:** South Africa (`ZA`) — CIPC `2023/600087/07` · CSD `MAAA1734887`.
 - **SADC Horizon:** Namibia (`NA`), Botswana (`BW`), Zambia (`ZM`), Mozambique (`MZ`).
 - **Global OEM Corridors:** South Africa, Germany / Europe, India, China.
-- **Banned Drift Phrases:** Never use `"synergy"`, `"game-changing"`, `"best-in-class"`, `"unlock your full potential"`, `"seamless end-to-end solution"`, or software/platform clichés that contradict our Trade House positioning.
+- **The Quiet Operator** — Use declarative four-to-eight-word headlines, one sentence per subheading and brief paragraphs. Check copy against verbal.banned_drift_phrases in brandhive-os.json.
 
 ## 2. Design Tokens (`tokens.css` & `brandhive-os.json`)
 - **Canvas Anchor:** Warm Editorial Cream `#F2EFE7` (`--brand-bg`)
@@ -29,10 +29,10 @@ description: Single source of truth for Brandhive's visual design system, verbal
 ## 3. Verbal Nuance by Audience
 | Audience | Tone | Example |
 |---|---|---|
-| `investor_partner` | Institutional, evidence-led, calm authority | *"Brandhive reduces cross-border matching friction by 3.4× across 18 active trade corridors."* |
-| `active_partner` | Direct, high-signal, zero fluff, action-oriented | *"Verified buyer demand (#BH-804) matched to your Q1 capacity. 72-hour allocation window."* |
-| `market_feed` | Sharp, contrarian, data-backed insight | *"Don't guess. Connect. +38% demand velocity detected across Southern African industrial corridors."* |
-| `ooh_summit` | 6–8 word poetic thesis, high contrast | *"Intelligence that turns signals into market value."* |
+| `investor_partner` | Institutional, evidence-led, calm authority | *"Brandhive builds and owns distribution businesses for institutional supply."* |
+| `active_partner` | Direct, high-signal, zero fluff, action-oriented | *"Please confirm stock and lead times against the attached specification."* |
+| `market_feed` | Calm, specific and evidence-led | *"South African distribution connects manufacturers with institutional demand."* |
+| `ooh_summit` | 6–8 word poetic thesis, high contrast | *"Connecting manufacturers to Southern African demand."* |
 
 ## 4. Autonomy Levels
 1. **Strict (Production):** 100% token & layout adherence for sales decks, RFQ templates, partner alerts, and everyday assets.

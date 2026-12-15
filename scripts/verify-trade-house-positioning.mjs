@@ -13,8 +13,23 @@ const FORBIDDEN_PATTERNS = [
 
 const violations = [];
 
+// The editorial policy lives with the existing Brand OS copy evaluator.
+const { verbal } = JSON.parse(fs.readFileSync(path.join(ROOT, "brand/brandhive-os.json"), "utf8"));
+const bannedPhrases = verbal.banned_drift_phrases.map(phrase =>
+  phrase.toLowerCase().replace(/[-‐‑–—]/g, " ")
+);
+function checkVoice(name, source) {
+  const copy = source.replace(/<[^>]+>/g, " ").replace(/&nbsp;|[-‐‑–—]/g, " ")
+    .replace(/\s+/g, " ").toLowerCase();
+  for (const phrase of bannedPhrases) {
+    if (copy.includes(phrase)) violations.push(name + ": remove " + phrase);
+  }
+}
+checkVoice("brand/index.html", fs.readFileSync(path.join(ROOT, "brand/index.html"), "utf8"));
+
 const offeringPath = path.join(ROOT, "offering.json");
 const offeringRaw = fs.readFileSync(offeringPath, "utf8");
+checkVoice("offering.json", offeringRaw);
 let offering;
 try {
   offering = JSON.parse(offeringRaw);
@@ -57,6 +72,7 @@ const combinedHtml = [];
 for (const name of htmlFiles) {
   const src = fs.readFileSync(path.join(ROOT, name), "utf8");
   combinedHtml.push(src);
+  checkVoice(name, src);
 
   if (src.includes("https://intake.brandhivegroup.com/api/v1/intake/")) {
     foundIntakeEndpoint = true;

@@ -59,46 +59,59 @@
     ]
   },
   "verbal": {
-    "conviction_pov": "Markets do not suffer from a lack of opportunity—they suffer from disconnected intelligence and friction between demand and supply.",
-    "positioning_guardrail": "Externally, Brandhive is strictly a Southern African Commercial Trade House / Principal Supply Group — never termed an AI company, AI-native/AI-powered platform, or self-serve marketplace.",
+    "conviction_pov": "Brandhive builds and owns businesses that connect manufacturers with institutional demand. Our trade house stands behind each transaction.",
+    "positioning_guardrail": "Lead with a South African commercial holding group. Show direct commercial accountability, ethical trade and disciplined regional growth.",
     "by_audience": {
       "investor_partner": {
         "label": "Investor / Executive Partner",
         "tone": "Institutional, evidence-led, calm authority",
-        "example": "Brandhive reduces cross-border matching friction by 3.4× across 18 active trade corridors.",
+        "example": "Brandhive builds and owns distribution businesses for institutional supply.",
         "why": "Executives trust quantified commercial velocity and clear economic theses over agency poetry."
       },
       "active_partner": {
         "label": "Active Supply / Demand Partner",
         "tone": "Direct, high-signal, zero fluff, action-oriented",
-        "example": "Verified buyer demand (#BH-804) matched to your Q1 capacity. 72-hour allocation window.",
+        "example": "Please confirm stock and lead times against the attached specification.",
         "why": "Active partners are making real commercial decisions under time pressure; clarity beats cleverness."
       },
       "market_feed": {
         "label": "LinkedIn / X Market Audience",
-        "tone": "Sharp, contrarian, data-backed insight",
-        "example": "Don’t guess. Connect. +38% demand velocity detected across Southern African industrial corridors.",
+        "tone": "Calm, specific and evidence-led",
+        "example": "South African distribution connects manufacturers with institutional demand.",
         "why": "Social feeds reward an unmistakable point of view that cuts through generic B2B noise."
       },
       "ooh_summit": {
         "label": "Conference / OOH Billboard",
         "tone": "6–8 word poetic thesis, high contrast",
-        "example": "Intelligence that turns signals into market value.",
+        "example": "Connecting manufacturers to Southern African demand.",
         "why": "Viewers have under 3 seconds in transit or summit halls; one memorable idea beats a feature list."
       }
     },
     "banned_drift_phrases": [
+      "turnkey",
+      "holistic",
       "synergy",
+      "world-class",
+      "cutting-edge",
+      "seamless",
+      "one-stop shop",
+      "value-add",
+      "leveraging",
+      "solutions provider",
+      "dynamic",
+      "strive",
+      "passionate",
+      "AI-powered",
       "revolutionary AI-powered platform",
       "AI company",
       "AI-native",
-      "AI-powered",
       "self-serve marketplace",
       "unlock your full potential",
       "seamless end-to-end solution",
       "game-changing",
       "best-in-class"
-    ]
+    ],
+    "website_voice": "The Quiet Operator. Use present tense, four to eight words per headline, one sentence per subheading and two to three lines per paragraph. Invite corporate enquiries without sales pressure."
   },
   "visual_rules_with_why": [
     {
@@ -181,7 +194,7 @@
         "You will receive a structured landed-cost proposal and delivery schedule within 24 business hours."
       ],
       "cta_label": "Reference: BH-BUY-XXXX",
-      "meta": "SOUTHERN AFRICAN COMMERCIAL TRADE HOUSE • ZA / SADC"
+      "meta": "SOUTH AFRICAN COMMERCIAL HOLDING GROUP • ZA / SADC"
     },
     {
       "id": "partner-allocation",
@@ -204,7 +217,7 @@
       "id": "landing-page",
       "category": "Web / UI",
       "title": "Build a Brandhive Landing Section",
-      "prompt": "Using Brandhive Brand OS v2.0 (tokens.css + brandhive-os.json), design a responsive HTML/CSS section in Warm Editorial Cream (#F2EFE7) and Obsidian Ink (#131313) with Signal Vermilion (#FF5C35) reserved strictly for the primary CTA. Use Inter (tight display leading 0.90) paired with JetBrains Mono uppercase metadata. Position Brandhive strictly as a Southern African Commercial Trade House & Principal Supply Group—zero generic B2B buzzwords."
+      "prompt": "Using Brandhive Brand OS v2.0 (tokens.css + brandhive-os.json), design a responsive HTML/CSS section in Warm Editorial Cream (#F2EFE7) and Obsidian Ink (#131313) with Signal Vermilion (#FF5C35) reserved strictly for the primary CTA. Use Inter (tight display leading 0.90) paired with JetBrains Mono uppercase metadata. Position Brandhive strictly as a South African commercial holding group—zero generic B2B buzzwords."
     },
     {
       "id": "commercial-email",
@@ -216,7 +229,7 @@
       "id": "market-post",
       "category": "Social",
       "title": "Write a LinkedIn / X Market Signal Post",
-      "prompt": "Write a sharp, data-backed LinkedIn post in Brandhive's market_feed voice. Open with a contrarian commercial observation about South African / SADC supply corridors, include one concrete operational proof point, and close with calm institutional authority. Avoid all banned drift phrases (synergy, game-changing, best-in-class, seamless end-to-end)."
+      "prompt": "Write a short market note on Southern African supply. State one verified commercial fact and what it means for buyers. Apply the website voice and banned phrase list."
     },
     {
       "id": "pitch-slide",
