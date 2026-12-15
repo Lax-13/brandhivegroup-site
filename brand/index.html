@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brandhive — Brand OS v2.0 | Single Source of Truth</title>
+  <meta name="description" content="Brandhive Brand OS v2.0 — interactive brand guidelines, design tokens, email signature builder, commercial templates, and agent-ready skills from one source of truth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    :root {
+      --sidebar-w: 256px;
+    }
+    body {
+      background-color: var(--brand-bg);
+      color: var(--brand-ink);
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #4b4843;
+      transition: background-color 180ms var(--ease-expo), color 180ms var(--ease-expo);
+    }
+    .sidebar-link:hover {
+      background: rgba(19, 19, 19, 0.06);
+      color: #131313;
+    }
+    .sidebar-link.active {
+      background: #131313;
+      color: #f2efe7;
+      font-weight: 500;
+    }
+    .section-anchor {
+      scroll-margin-top: 32px;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(19, 19, 19, 0.16);
+      color: #4b4843;
+      background: transparent;
+      transition: all 180ms var(--ease-expo);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #131313;
+      color: #f2efe7;
+      border-color: #131313;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: #131313;
+      color: #f2efe7;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 32px rgba(19, 19, 19, 0.25);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms var(--ease-expo);
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .motion-demo-dot {
+      transition: transform 650ms cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+    .motion-demo-track:hover .motion-demo-dot,
+    .motion-demo-track.active .motion-demo-dot {
+      transform: translateX(calc(100% + 140px));
+    }
+    .code-surface {
+      background: #131313;
+      color: #f2efe7;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-[#f2efe7]/90 backdrop-blur-md border-b border-[#131313]/10">
+    <div class="flex items-center gap-2.5">
+      <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+        <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313" />
+        <circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5" />
+        <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+        <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+      </svg>
+      <span class="font-semibold tracking-tight text-sm">Brandhive Brand OS</span>
+      <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#131313] text-[#ffe66c]">v2.0</span>
+    </div>
+    <button id="mobile-menu-btn" class="pill-btn !py-1.5 !px-3">Menu</button>
+  </header>
+
+  <div class="flex min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-[256px] shrink-0 bg-[#f2efe7] border-r border-[#131313]/12 px-4 py-6 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-300">
+      <div class="flex items-center justify-between mb-6 px-2">
+        <a href="#overview" class="flex items-center gap-2.5">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313" />
+            <circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+          </svg>
+          <div>
+            <div class="font-semibold text-sm leading-none tracking-tight">Brandhive</div>
+            <div class="font-mono text-[10px] text-[#77736b] mt-1">BRAND OS v2.5</div>
+          </div>
+        </a>
+        <button id="mobile-close-btn" class="lg:hidden text-xs font-mono uppercase px-2 py-1 rounded border border-[#131313]/20">✕</button>
+      </div>
+
+      <nav class="space-y-6" aria-label="Brand OS Navigation">
+        <div>
+          <div class="px-3 mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#77736b]">Basics</div>
+          <div class="space-y-0.5">
+            <a href="#overview" class="sidebar-link active">Overview</a>
+            <a href="#contents" class="sidebar-link">Contents</a>
+            <a href="#charter" class="sidebar-link">Trade House Charter</a>
+            <a href="#foundations" class="sidebar-link">Basic Design &amp; Critique</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#77736b]">Brand &amp; Verbal</div>
+          <div class="space-y-0.5">
+            <a href="#verbal" class="sidebar-link">Audience Voice</a>
+            <a href="#autonomy" class="sidebar-link">Autonomy &amp; Evals</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#77736b]">Graphic System</div>
+          <div class="space-y-0.5">
+            <a href="#mark" class="sidebar-link">Mark &amp; 6 Lockups</a>
+            <a href="#color" class="sidebar-link">Color &amp; 9-Step Scales</a>
+            <a href="#contrast" class="sidebar-link">Contrast Pairs</a>
+            <a href="#typography" class="sidebar-link">Typography (5-Size System)</a>
+            <a href="#layout-direction" class="sidebar-link">Visual Direction</a>
+            <a href="#laws-responsive" class="sidebar-link">7 Laws &amp; Responsive</a>
+            <a href="#craft-playbook" class="sidebar-link">23 Type Ops &amp; Grid Craft</a>
+            <a href="#textures" class="sidebar-link">Trade Textures</a>
+            <a href="#backgrounds" class="sidebar-link">Backgrounds &amp; Motion</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#77736b]">Resources (1-Click)</div>
+          <div class="space-y-0.5">
+            <a href="#email-signature" class="sidebar-link">Email Signature</a>
+            <a href="#email-templates" class="sidebar-link">Email Templates</a>
+            <a href="#design-tokens" class="sidebar-link">Design Tokens</a>
+            <a href="#downloads" class="sidebar-link">Downloads &amp; Kits</a>
+            <a href="#ai-tools" class="sidebar-link">For AI Tools <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#ffe66c] text-[#131313]">NEW</span></a>
+            <a href="#prompt-starters" class="sidebar-link">Prompt Starters</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="mt-8 pt-4 border-t border-[#131313]/12 px-2 space-y-2">
+        <div class="font-mono text-[10px] text-[#77736b] uppercase">Source of Truth</div>
+        <div class="flex items-center gap-1.5 text-xs text-[#131313]">
+          <span class="w-2 h-2 rounded-full bg-[#ff5c35]"></span>
+          <span id="sot-status">brandhive-os.json v2.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 max-w-[1040px] mx-auto px-5 md:px-10 py-8 md:py-12 space-y-20">
+
+      <!-- 01. HERO / OVERVIEW -->
+      <section id="overview" class="section-anchor space-y-8">
+        <div class="card-obsidian p-8 md:p-12 relative overflow-hidden">
+          <!-- Subtle geometric data-bar accents -->
+          <div class="absolute right-8 top-8 hidden md:flex flex-col gap-2 opacity-80" aria-hidden="true">
+            <div class="flex gap-1.5">
+              <span class="h-2.5 w-24 rounded-full bg-[#ff5c35]"></span>
+              <span class="h-2.5 w-10 rounded-full bg-[#ffe66c]"></span>
+            </div>
+            <div class="flex gap-1.5 justify-end">
+              <span class="h-2.5 w-14 rounded-full bg-[#a9c8ff]"></span>
+              <span class="h-2.5 w-28 rounded-full bg-[#f2efe7]/25"></span>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="h-2.5 w-32 rounded-full bg-[#f2efe7]/15"></span>
+              <span class="h-2.5 w-8 rounded-full bg-[#ff5c35]"></span>
+            </div>
+          </div>
+
+          <div class="relative z-10 max-w-[680px] space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-[#ffe66c] text-[#131313] font-mono text-[10px] font-semibold uppercase tracking-wider">BRAND OS v2.0 • SINGLE SOURCE OF TRUTH</span>
+              <span class="font-mono text-[10px] text-white/60 uppercase tracking-wider">HUMANS + CODING &amp; MARKETING TOOLS</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-medium leading-[0.89] tracking-tight text-[#f2efe7]">
+              Every corridor has friction.<br /><span class="text-white/50">Every decision can clear it.</span>
+            </h1>
+            <p class="text-base text-white/75 leading-relaxed max-w-[580px]">
+              No more stale PDF handoffs. Every color token, commercial email template, Obsidian signature card, and agent skill pulls from <code class="font-mono text-xs text-[#ffe66c]">brandhive-os.json</code> and <code class="font-mono text-xs text-[#a9c8ff]">tokens.css</code>—so every screen, tender brief, and partner touchpoint stays unmistakably Brandhive.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#ai-tools" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">1-Click Agent Skill →</a>
+              <a href="#email-signature" class="pill-btn pill-btn-light !text-[#f2efe7] !border-white/30">Email Signature Builder</a>
+              <a href="#design-tokens" class="pill-btn pill-btn-light !text-[#f2efe7] !border-white/30">Copy Design Tokens</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Philosophy Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] text-[#77736b] uppercase">Mantra</div>
+            <div class="text-lg font-medium leading-snug">Easy to love, impossible to misuse.</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Every rule ships with its explicit WHY so teams and tools never drift toward generic B2B averages.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] text-[#77736b] uppercase">Coherence Principle</div>
+            <div class="text-lg font-medium leading-snug">Consistent does not mean identical.</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Brandhive behaves like jazz—coherent across RFQ desks, executive decks, and market feeds.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] text-[#77736b] uppercase">Human / Software Split</div>
+            <div class="text-lg font-medium leading-snug">Repetition is software; conviction is human.</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Automate tokens, layouts, and drift checks; keep commercial judgment and taste human.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. CONTENTS -->
+      <section id="contents" class="section-anchor space-y-5">
+        <div class="flex items-end justify-between border-b border-[#131313]/12 pb-3">
+          <div>
+            <div class="font-mono-label text-[#77736b]">01 / INDEX</div>
+            <h2 class="text-3xl font-medium tracking-tight mt-1">Contents</h2>
+          </div>
+          <button onclick="copyText(window.location.href, 'Portal link copied')" class="pill-btn pill-btn-dark">Copy Portal Link</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-cream p-5 space-y-2.5">
+            <div class="font-mono text-[10px] font-semibold uppercase text-[#77736b]">Basics</div>
+            <ul class="space-y-1.5 text-sm">
+              <li><a href="#overview" class="hover:text-[#ff5c35]">→ Overview &amp; Mantra</a></li>
+              <li><a href="#charter" class="hover:text-[#ff5c35]">→ Trade House Charter</a></li>
+            </ul>
+          </div>
+          <div class="card-cream p-5 space-y-2.5">
+            <div class="font-mono text-[10px] font-semibold uppercase text-[#77736b]">Brand &amp; Verbal</div>
+            <ul class="space-y-1.5 text-sm">
+              <li><a href="#verbal" class="hover:text-[#ff5c35]">→ Audience Voice Matrix</a></li>
+              <li><a href="#autonomy" class="hover:text-[#ff5c35]">→ Autonomy Dial</a></li>
+              <li><a href="#autonomy" class="hover:text-[#ff5c35]">→ Anti-Drift Evaluator</a></li>
+            </ul>
+          </div>
+          <div class="card-cream p-5 space-y-2.5">
+            <div class="font-mono text-[10px] font-semibold uppercase text-[#77736b]">Graphic System</div>
+            <ul class="space-y-1.5 text-sm">
+              <li><a href="#mark" class="hover:text-[#ff5c35]">→ Hex-Orbit Mark</a></li>
+              <li><a href="#color" class="hover:text-[#ff5c35]">→ Color Swatches</a></li>
+              <li><a href="#typography" class="hover:text-[#ff5c35]">→ Inter + JetBrains Mono</a></li>
+              <li><a href="#backgrounds" class="hover:text-[#ff5c35]">→ Backgrounds &amp; Motion</a></li>
+            </ul>
+          </div>
+          <div class="card-cream p-5 space-y-2.5">
+            <div class="font-mono text-[10px] font-semibold uppercase text-[#77736b]">Resources</div>
+            <ul class="space-y-1.5 text-sm">
+              <li><a href="#email-signature" class="hover:text-[#ff5c35]">→ Email Signature Builder</a></li>
+              <li><a href="#email-templates" class="hover:text-[#ff5c35]">→ Commercial Emails</a></li>
+              <li><a href="#design-tokens" class="hover:text-[#ff5c35]">→ Design Tokens</a></li>
+              <li><a href="#ai-tools" class="hover:text-[#ff5c35]">→ Agent Skills &amp; Prompts</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. TRADE HOUSE CHARTER -->
+      <section id="charter" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">02 / POSITIONING GUARDRAIL</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Trade House Strategic Charter</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-7 card-obsidian p-7 space-y-4">
+            <span class="px-2.5 py-1 rounded-full bg-[#ff5c35] text-[#131313] font-mono text-[10px] font-semibold uppercase">EXTERNAL IDENTITY</span>
+            <h3 class="text-2xl font-medium leading-tight">Southern African Commercial Trade House &amp; Principal Supply Group.</h3>
+            <p class="text-sm text-white/75 leading-relaxed">
+              Anchored in South Africa with SABS/SANS rigor and direct OEM relationships across South Africa, Germany/Europe, India, and China—scaling commercial fulfillment across Namibia, Botswana, Zambia, and Mozambique.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[10px]">
+              <span class="px-2.5 py-1 rounded-full border border-white/20 text-white/80">CIPC 2023/600087/07</span>
+              <span class="px-2.5 py-1 rounded-full border border-white/20 text-white/80">CSD MAAA1734887</span>
+              <span class="px-2.5 py-1 rounded-full border border-white/20 text-[#ffe66c]">ZA → NA · BW · ZM · MZ</span>
+            </div>
+          </div>
+          <div class="md:col-span-5 card-cream p-7 space-y-4">
+            <div class="font-mono text-[10px] font-semibold uppercase text-[#77736b]">Banned Drift Phrases</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Never dilute institutional trade authority with generic SaaS or agency clichés:</p>
+            <div id="banned-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03B. BASIC DESIGN & FELDMAN 4-STEP CRITIQUE -->
+      <section id="foundations" class="section-anchor space-y-6">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">02B / DESIGN FOUNDATIONS</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Not decoration. <span class="text-[#77736b] font-normal">Order, meaning, and behavior.</span></h2>
+        </div>
+
+        <!-- 3 Core Laws -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">01 / THE MILLISECOND SCAN</div>
+            <div class="text-base font-medium">Horizontal eye, instant judgment.</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Human eyes scan horizontally for contrast and figure/ground separation in milliseconds. Every Brandhive screen must establish clear hierarchy before a single paragraph is read.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">02 / THE BOLD RULE</div>
+            <div class="text-base font-medium">When everything shouts, nothing speaks.</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">If 390 of 400 words are bold, regular becomes the highlight. That is why Signal Vermilion (<code class="font-mono">#FF5C35</code>) is capped at ≤25% and heavy emphasis is rationed.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">03 / PURPOSEFULNESS</div>
+            <div class="text-base font-medium">Zero unmotivated elements.</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Anything placed “just to fill space” reveals itself immediately. Translate vague feedback (“make it pop”) into space, contrast, alignment, or proximity.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Space / Proximity Demo -->
+        <div class="card-cream p-6 md:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">INTERACTIVE LAW — PROXIMITY</div>
+            <h3 class="text-xl font-medium leading-tight">Space does the work, not the shapes.</h3>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Drag the slider to move the two Obsidian dots apart. Without a single word of text, negative space alone decides whether your brain reads them as <strong>related</strong> or <strong>separate</strong>.</p>
+            <div class="pt-2 flex items-center gap-3">
+              <input id="proximity-slider" type="range" min="12" max="180" value="24" class="w-full accent-[#131313]" />
+              <span id="proximity-label" class="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-[#131313] text-[#ffe66c] shrink-0">RELATED</span>
+            </div>
+          </div>
+          <div class="md:col-span-7 h-32 rounded-2xl bg-white border border-[#131313]/10 flex items-center justify-center">
+            <div id="proximity-dots" class="flex items-center transition-all duration-150" style="gap: 24px;">
+              <span class="w-9 h-9 rounded-full bg-[#131313]"></span>
+              <span class="w-9 h-9 rounded-full bg-[#131313]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feldman 4-Step Critique Protocol -->
+        <div class="card-obsidian p-6 md:p-8 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#ffe66c]">EDMUND FELDMAN'S 4-STEP CRITIQUE METHOD</div>
+              <h3 class="text-2xl font-medium mt-1">Judge design by method, <span class="text-white/55">not personal opinion.</span></h3>
+            </div>
+            <button onclick="copyFeldmanPrompt()" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">Copy AI Critique Prompt</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+              <div class="font-mono text-[10px] text-[#ffe66c] uppercase">01 / DESCRIBE</div>
+              <div class="text-sm font-medium">What do I literally see?</div>
+              <p class="text-xs text-white/65 leading-relaxed">Pure objective inventory of elements, colors, type, and layout—zero opinion yet.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+              <div class="font-mono text-[10px] text-[#a9c8ff] uppercase">02 / ANALYZE</div>
+              <div class="text-sm font-medium">How is it organized?</div>
+              <p class="text-xs text-white/65 leading-relaxed">Check contrast, repetition, alignment, proximity, negative space, and balance.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+              <div class="font-mono text-[10px] text-[#ff5c35] uppercase">03 / INTERPRET</div>
+              <div class="text-sm font-medium">What does it communicate?</div>
+              <p class="text-xs text-white/65 leading-relaxed">Identify the main commercial message and whether it matches Brandhive's Trade House voice.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+              <div class="font-mono text-[10px] text-[#f2efe7] uppercase">04 / JUDGE</div>
+              <div class="text-sm font-medium">Does it deliver its promise?</div>
+              <p class="text-xs text-white/65 leading-relaxed">Can the buyer, OEM, or partner complete their primary goal cleanly and effortlessly?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. VERBAL & AUDIENCE MATRIX -->
+      <section id="verbal" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">03 / VERBAL IDENTITY</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Audience Voice <span class="text-[#77736b] font-normal">&amp; Proof Lines.</span></h2>
+        </div>
+        <!-- 4-Pillar Proof Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="card-cream p-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">01 / VELOCITY</div>
+            <div class="font-medium text-sm">24h Quote Turnaround</div>
+            <div class="text-xs text-[#4b4843]">Days, not months—from spec to landed ZAR offer.</div>
+          </div>
+          <div class="card-cream p-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">02 / ORIGIN</div>
+            <div class="font-medium text-sm">Direct OEM Corridors</div>
+            <div class="text-xs text-[#4b4843]">South Africa, Germany, India, and China factory access.</div>
+          </div>
+          <div class="card-cream p-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">03 / RIGOR</div>
+            <div class="font-medium text-sm">SABS / SANS Verified</div>
+            <div class="text-xs text-[#4b4843]">Datasheets, compliance certificates, and spec parity.</div>
+          </div>
+          <div class="card-cream p-4 space-y-1">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">04 / GOVERNANCE</div>
+            <div class="font-medium text-sm">Audit-Ready Trail</div>
+            <div class="text-xs text-[#4b4843]">CIPC 2023/600087/07 · CSD MAAA1734887.</div>
+          </div>
+        </div>
+        <div id="audience-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 05. AUTONOMY DIAL & LIVE ANTI-DRIFT EVALUATOR -->
+      <section id="autonomy" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">04 / GOVERNANCE</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Creative Autonomy &amp; Live Anti-Drift Evaluator</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="autonomy-cards"></div>
+
+        <!-- Live Evaluator -->
+        <div class="card-cream p-6 md:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[10px] font-semibold uppercase text-[#77736b]">LIVE COPY CHECKER</div>
+              <h3 class="text-xl font-medium">Test copy against Brandhive's Anti-Drift Rubric</h3>
+            </div>
+            <div id="eval-score-badge" class="px-3.5 py-1.5 rounded-full bg-[#131313] text-[#ffe66c] font-mono text-xs font-semibold tabular-nums">READY</div>
+          </div>
+          <textarea id="eval-input" rows="3" class="w-full rounded-2xl border border-[#131313]/15 bg-[#f2efe7] p-4 text-sm focus:outline-none focus:border-[#131313]" placeholder="Paste a headline, RFQ email, or LinkedIn post to check for banned buzzwords and concrete commercial signal...">Brandhive reduces cross-border matching friction by 3.4x across Southern African industrial corridors.</textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="eval-feedback" class="text-xs text-[#4b4843]"></div>
+            <button id="eval-run-btn" class="pill-btn pill-btn-dark">Run Anti-Drift Eval</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. HEX-ORBIT MARK — ONE MARK, SIX WAYS TO SIGN OFF -->
+      <section id="mark" class="section-anchor space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#131313]/12 pb-3">
+          <div>
+            <div class="font-mono-label text-[#77736b]">05 / GRAPHIC SYSTEM — LOCKUPS</div>
+            <h2 class="text-3xl font-medium tracking-tight mt-1">One mark, <span class="text-[#77736b] font-normal">six ways to sign off.</span></h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="copyMarkSvg()" class="pill-btn pill-btn-dark">Copy Mark SVG</button>
+            <button onclick="downloadMarkSvg()" class="pill-btn pill-btn-dark">Download .svg</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 1. Horizontal Primary -->
+          <div class="card-cream p-7 flex flex-col justify-between min-h-[170px]">
+            <div class="flex-1 flex items-center justify-center gap-3">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313"/><circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+              <span class="text-2xl font-semibold tracking-tight">Brandhive</span>
+            </div>
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">01 / Horizontal Primary</div>
+          </div>
+          <!-- 2. Stacked -->
+          <div class="card-cream p-7 flex flex-col justify-between min-h-[170px]">
+            <div class="flex-1 flex flex-col items-center justify-center gap-2">
+              <svg width="38" height="38" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313"/><circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+              <span class="text-base font-semibold tracking-tight">Brandhive</span>
+            </div>
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">02 / Stacked</div>
+          </div>
+          <!-- 3. Mark Only (Inverted) -->
+          <div class="card-obsidian p-7 flex flex-col justify-between min-h-[170px]">
+            <div class="flex-1 flex items-center justify-center">
+              <svg width="52" height="52" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7"/><circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FF5C35"/><circle cx="26" cy="12" r="2.2" fill="#131313"/></svg>
+            </div>
+            <div class="font-mono text-[10px] uppercase text-white/60">03 / Mark Only (Dark)</div>
+          </div>
+          <!-- 4. App Icon -->
+          <div class="card-cream p-7 flex flex-col justify-between min-h-[170px]">
+            <div class="flex-1 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-2xl bg-[#131313] flex items-center justify-center shadow-md">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7"/><circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+              </div>
+            </div>
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">04 / App Icon</div>
+          </div>
+          <!-- 5. Favicon Scale -->
+          <div class="card-cream p-7 flex flex-col justify-between min-h-[170px]">
+            <div class="flex-1 flex items-center justify-center gap-4">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313"/><circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+              <svg width="24" height="24" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313"/><circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+              <svg width="16" height="16" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313"/><circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+            </div>
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">05 / Favicon · 64 · 32 · 16</div>
+          </div>
+          <!-- 6. Social Avatar -->
+          <div class="card-vermilion p-7 flex flex-col justify-between min-h-[170px]">
+            <div class="flex-1 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-[#131313] flex items-center justify-center">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7"/><circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5"/><circle cx="18" cy="18" r="4.5" fill="#FFE66C"/><circle cx="26" cy="12" r="2.2" fill="#FF5C35"/></svg>
+              </div>
+            </div>
+            <div class="font-mono text-[10px] uppercase text-[#131313]/80">06 / Social Avatar</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. COLOR PALETTE & 9-STEP SCALES -->
+      <section id="color" class="section-anchor space-y-6">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">06 / COLOR SCALES</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Every colour, <span class="text-[#77736b] font-normal">nine steps deep.</span></h2>
+        </div>
+        <div id="color-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- 9-Step Tonal Ramps -->
+        <div class="card-cream p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">100 → 900 TONAL RAMPS (CLICK ANY CHIP TO COPY HEX)</div>
+            <div class="font-mono text-[10px] uppercase text-[#131313]">OUTLINED = CANONICAL TOKEN</div>
+          </div>
+          <div id="tonal-ramps" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- 07B. WCAG CONTRAST PAIRING MATRIX -->
+      <section id="contrast" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">06B / ACCESSIBILITY PAIRINGS</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Pairs that read. <span class="text-[#77736b] font-normal">Checked, not guessed.</span></h2>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="contrast-grid"></div>
+      </section>
+
+      <!-- 08. TYPOGRAPHY — 5-SIZE SYSTEM & CRAFT -->
+      <section id="typography" class="section-anchor space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#131313]/12 pb-3">
+          <div>
+            <div class="font-mono-label text-[#77736b]">07 / TYPOGRAPHY — 5 SIZES ONLY</div>
+            <h2 class="text-3xl font-medium tracking-tight mt-1">Few sizes. <span class="text-[#77736b] font-normal">Bold jumps. 1–5 word titles.</span></h2>
+          </div>
+          <button onclick="copyTypeAuditPrompt()" class="pill-btn pill-btn-dark">Copy AI Type Audit Prompt</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card-cream p-7 space-y-4">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">Display &amp; Body — Inter (Workhorse)</div>
+            <div class="text-5xl font-medium leading-[0.88] tracking-tight">Aa Bb Cc</div>
+            <p class="text-sm text-[#4b4843] leading-relaxed">Never chase novelty fonts. Tight display leading (<code class="font-mono text-xs">0.88–0.94</code>), <code class="font-mono text-xs">-0.03em</code> tracking, and titles capped at <strong>1–5 words</strong> so hierarchy hits in milliseconds.</p>
+          </div>
+          <div class="card-obsidian p-7 space-y-4">
+            <div class="font-mono text-[10px] uppercase text-[#ffe66c]">Metadata &amp; KPIs — JetBrains Mono</div>
+            <div class="font-mono text-3xl font-semibold tracking-wider tabular-nums text-[#f2efe7]">R 4,820,000 · 72H</div>
+            <p class="text-sm text-white/75 leading-relaxed">Uppercase <code class="font-mono text-xs">11px</code> labels match the cap-height of <code class="font-mono text-xs">14px</code> body copy. Always use <code class="font-mono text-xs">tabular-nums</code> for financial figures.</p>
+          </div>
+        </div>
+
+        <!-- Strict 5-Size Type System -->
+        <div class="card-cream p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">CANONICAL 5-SIZE TYPE SYSTEM (NO TIMID 1–2PX JUMPS)</div>
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">DO LESS, BUT BETTER</div>
+          </div>
+          <div class="divide-y divide-[#131313]/10">
+            <div class="py-3 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-[#77736b]">01 / LABEL · 11PX MONO UPPERCASE</span>
+              <span class="font-mono text-[11px] text-[#77736b]">11px · 0.10em</span>
+            </div>
+            <div class="py-3 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="text-[14px] text-[#131313]">02 / Body — Clean, readable commercial prose with balanced rags.</span>
+              <span class="font-mono text-[11px] text-[#77736b]">14px · 1.55</span>
+            </div>
+            <div class="py-3 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="text-[24px] font-medium tracking-tight leading-tight">03 / Subhead — Clear secondary anchor</span>
+              <span class="font-mono text-[11px] text-[#77736b]">24px · 1.15</span>
+            </div>
+            <div class="py-3 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="text-[40px] font-medium tracking-tight leading-[0.94]">04 / Section Title</span>
+              <span class="font-mono text-[11px] text-[#77736b]">40–48px · 0.94</span>
+            </div>
+            <div class="py-3 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="text-[56px] md:text-[64px] font-medium tracking-tight leading-[0.88]">05 / H1 Hero</span>
+              <span class="font-mono text-[11px] text-[#77736b]">64–72px · 0.88</span>
+            </div>
+            <div class="py-3 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="text-[72px] md:text-[96px] font-medium tracking-tight leading-[0.82] text-[#131313]/15">06 / H0</span>
+              <span class="font-mono text-[11px] text-[#77736b]">114px+ · Ornamental only (max 6 hierarchies)</span>
+            </div>
+          </div>
+          <!-- Typesetting Craft Strip -->
+          <div class="pt-3 border-t border-[#131313]/10 flex flex-wrap gap-2 font-mono text-[10px]">
+            <span class="px-2.5 py-1 rounded-full bg-[#131313] text-[#f2efe7]">USE “ ” SMART QUOTES</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#131313] text-[#f2efe7]">USE × NOT x (3.4×)</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#131313] text-[#f2efe7]">USE — EM-DASH</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#131313] text-[#f2efe7]">USE • BULLETS NOT -</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08A. VISUAL DIRECTION & BREAKING THE MOLD -->
+      <section id="layout-direction" class="section-anchor space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#131313]/12 pb-3">
+          <div>
+            <div class="font-mono-label text-[#77736b]">07A / LAYOUT JOURNEY</div>
+            <h2 class="text-3xl font-medium tracking-tight mt-1">Control the eye. <span class="text-[#77736b] font-normal">Break predictable molds.</span></h2>
+          </div>
+          <button onclick="copyLayoutVariantsPrompt()" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">Copy 5-Variant Layout Prompt</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">01 / PREDIGEST CONTENT</div>
+            <div class="text-base font-medium">Primary → Secondary → Tertiary</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Don't dump walls of text. Use scale, contrast, and whitespace-as-magnet to tell the buyer what to read first, second, and third—while respecting left-to-right, top-to-bottom flow.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">02 / ARTIFICIAL DIRECTION</div>
+            <div class="text-base font-medium">Lines, Color Blocks &amp; Gaze</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Guide the eye intentionally with 1px structural lines, selective color-blocking, asymmetric whitespace, and subject eye-gaze pointing toward the headline or CTA.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">03 / ITERATE, NEVER ONE-SHOT</div>
+            <div class="text-base font-medium">Generate 5 variants, keep 1</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Never settle for the first safe F-pattern layout. Generate 5 layout variations using the exact same elements, verify functionality, and pick the most memorable one.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08B. 7 LAWS, OPTICAL GRID & RESPONSIVE ARCHITECTURE -->
+      <section id="laws-responsive" class="section-anchor space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[#131313]/12 pb-3">
+          <div>
+            <div class="font-mono-label text-[#77736b]">07B / SYSTEM LAWS &amp; RESPONSIVE</div>
+            <h2 class="text-3xl font-medium tracking-tight mt-1">Visual results over rules. <span class="text-[#77736b] font-normal">Fold, hide, reposition.</span></h2>
+          </div>
+          <button onclick="copyResponsiveAuditPrompt()" class="pill-btn pill-btn-dark">Copy Responsive &amp; 7-Laws Prompt</button>
+        </div>
+
+        <!-- The 7 Laws Strip -->
+        <div class="card-obsidian p-6 md:p-7 space-y-4">
+          <div class="font-mono text-[10px] uppercase text-[#ffe66c]">THE 7 LAWS OF BRANDHIVE WEB &amp; PRODUCT DESIGN</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><span class="font-mono text-[#ff5c35]">01</span> <strong class="text-white">Effective</strong> — Business goal + usability + aesthetics. Without commercial outcome, it’s cosmetics.</div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><span class="font-mono text-[#ff5c35]">02</span> <strong class="text-white">Meaningful</strong> — Every choice tied to Brandhive’s Trade House edge; zero trend-chasing.</div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><span class="font-mono text-[#ff5c35]">03</span> <strong class="text-white">Intentional</strong> — Clarity of intention: ≥2× size jumps (*go big or go home*).</div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><span class="font-mono text-[#ff5c35]">04</span> <strong class="text-white">Sophisticated</strong> — Minimal variables, zero excess, repeatable hierarchies across pages.</div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><span class="font-mono text-[#ff5c35]">05</span> <strong class="text-white">Natural</strong> — Unified warm editorial grading and real-world expo physics.</div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><span class="font-mono text-[#ff5c35]">06</span> <strong class="text-white">Memorable</strong> — Unmistakably Brandhive; never cookie-cutter B2B templates.</div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 sm:col-span-2"><span class="font-mono text-[#ffe66c]">07</span> <strong class="text-white">Timeless</strong> — Anchored in mission &amp; commercial value, built as a flexible toolkit—not a rigid 150-page cage.</div>
+          </div>
+        </div>
+
+        <!-- Optical Grid + Responsive 3-Techniques -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card-cream p-6 space-y-3">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">OPTICAL &amp; CONTEXTUAL GRID</div>
+            <ul class="space-y-2 text-xs text-[#4b4843] leading-relaxed">
+              <li><strong class="text-[#131313]">Hierarchy is contextual:</strong> Proportion relative to neighbors + whitespace-as-arrows creates weight—shrinking surrounding text often amplifies the title more than enlarging it.</li>
+              <li><strong class="text-[#131313]">Control the grid (4 steps):</strong> Lock outer margins &amp; nav → compose freely → turn on grid only to align power lines → adjust optically where math looks off-balance.</li>
+              <li><strong class="text-[#131313]">Fixed vs. Fluid:</strong> Keep long prose on a fixed max-width; let mobile CTAs and intentional showcase banners span full width.</li>
+            </ul>
+          </div>
+          <div class="card-cream p-6 space-y-3">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">RESPONSIVE — FOLD · HIDE · REPOSITION</div>
+            <ul class="space-y-2 text-xs text-[#4b4843] leading-relaxed">
+              <li><strong class="text-[#131313]">01 / Fold:</strong> Flow columns vertically in the exact same reading order (Title → Body → CTA) without inventing new type sizes—keep body &amp; subheads identical, only step down <code class="font-mono">H1</code>.</li>
+              <li><strong class="text-[#131313]">02 / Hide:</strong> Tuck secondary nav and non-essential ornament into the mobile drawer to protect performance and clarity.</li>
+              <li><strong class="text-[#131313]">03 / Reposition:</strong> Move primary CTAs to full-width, thumb-friendly zones on mobile while preserving desktop’s essence.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08C. 23 TYPOGRAPHY OPERATIONS, GOLDEN CANON GRID & TOOLKIT PLAYBOOK -->
+      <section id="craft-playbook" class="section-anchor space-y-6">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">07C / CRAFT PLAYBOOK</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">23 Type Operations, <span class="text-[#77736b] font-normal">Golden Canon Grid &amp; Toolkit Process.</span></h2>
+        </div>
+
+        <!-- 23 Typography Operations Matrix -->
+        <div class="card-cream p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-mono text-[10px] uppercase text-[#77736b]">23 TYPOGRAPHY OPERATIONS (USE 1–2 BOLD OPS PER LAYOUT — NEVER ALL AT ONCE)</div>
+            <span class="font-mono text-[10px] uppercase text-[#ff5c35]">REPEAT EACH HIERARCHY ≥3×</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#4b4843]">
+            <div class="space-y-1.5">
+              <div class="font-mono text-[10px] uppercase text-[#131313] font-semibold">01–09 / Core &amp; Spacing</div>
+              <p class="leading-relaxed">1. Size (≥2× jump) · 2. Position (grid/image push) · 3. Color highlight · 4. Vertical text flow · 5. Variant stress (regular + italic) · 6. Contrasting typeface pairing · 7. Case contrast (UPPER vs. lower) · 8. Letter-spacing (track ALL CAPS) · 9. Tight / negative line-height.</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-mono text-[10px] uppercase text-[#131313] font-semibold">10–15 / Transform &amp; Surface</div>
+              <p class="leading-relaxed">10. 90° Rotation (follow reading flow—no backward eye jumps) · 11. Character/word reflection · 12. Repetition (≥3× per hierarchy) · 13. Letter cuts · 14. Type masking imagery · 15. Blending modes on type.</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-mono text-[10px] uppercase text-[#131313] font-semibold">16–23 / Composition &amp; Layout</div>
+              <p class="leading-relaxed">16. Type as shape/ornament (H0) · 17. Type as background texture · 18. Overlapping type &amp; imagery · 19. Miscellaneous metadata (CIPC, CSD, corridor codes) · 20. Type following a shape/path · 21. First-line indent · 22. Breaking sentences into words/letters · 23. Interactive motion (hover/scroll).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Golden Canon Grid + Soft-Light Cohesion + Toolkit Process -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-cream p-6 space-y-2.5">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">GOLDEN CANON + 10PX GRID</div>
+            <div class="text-base font-medium">Modular Halving &amp; Crossings</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">Divide canvas in half vertically &amp; horizontally (repeat) for macro alignment; pair with a <strong>10px micro-grid</strong> for fine paddings. Where two grid edges cross, derive a new alignment edge. On mobile, use a <strong>6-column grid</strong> (divisible by 2 &amp; 3) with 20px margins and 30px gutters.</p>
+          </div>
+          <div class="card-cream p-6 space-y-2.5">
+            <div class="font-mono text-[10px] uppercase text-[#ff5c35]">NATURAL COLOR COHESION</div>
+            <div class="text-base font-medium">20% Soft-Light Warm Overlay</div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">To unify disparate field photography or secondary palette elements (like golden-hour sunlight), apply a <strong>20% opacity <code class="font-mono">soft-light</code></strong> fill of Signal Vermilion (<code class="font-mono">#FF5C35</code>) or Warm Cream (<code class="font-mono">#F2EFE7</code>) across assets so every image shares one tonal temperature.</p>
+          </div>
+          <div class="card-obsidian p-6 space-y-2.5">
+            <div class="font-mono text-[10px] uppercase text-[#ffe66c]">AGENCY TOOLKIT GOVERNANCE</div>
+            <div class="text-base font-medium">Logo-as-Frame &amp; 3→1 Distillation</div>
+            <p class="text-xs text-white/75 leading-relaxed">Derive layout frames directly from the <strong>Hex-Orbit mark</strong>. Always explore <strong>3–5 directions</strong>, distill the best parts into 1 cohesive system, present concepts in <strong>live motion/prototype</strong> (never static slides alone), and validate with user/A-B testing to align commercial &amp; engineering teams.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08B. THREE TRADE TEXTURES -->
+      <section id="textures" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">07B / PATTERNS &amp; TEXTURES</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Three textures, <span class="text-[#77736b] font-normal">all drawn from the trade.</span></h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-obsidian overflow-hidden flex flex-col justify-between">
+            <div class="h-44 relative p-5 flex items-end" style="background: radial-gradient(#F2EFE7 1px, transparent 1px), #181817; background-size: 8px 8px;">
+              <div class="bg-[#131313]/90 border border-white/15 rounded-xl px-3 py-2 space-y-0.5">
+                <div class="font-mono text-[9px] text-[#ffe66c] uppercase">DURBAN PORT · CORRIDOR 01</div>
+                <div class="text-xs text-white/90">Halftone field photography + crisp mono callout.</div>
+              </div>
+            </div>
+            <div class="p-4 border-t border-white/10">
+              <div class="text-sm font-medium">01 / Halftone Field Grid</div>
+              <div class="text-xs text-white/60 mt-0.5">Grounded industrial photography with 1px dot matrix.</div>
+            </div>
+          </div>
+          <div class="card-obsidian overflow-hidden flex flex-col justify-between">
+            <div class="h-44 relative flex items-center justify-center bg-[#181817]">
+              <svg viewBox="0 0 240 140" class="w-full h-full opacity-50" fill="none">
+                <path d="M-10 110 C 50 90, 90 30, 160 50 C 200 62, 220 20, 250 15" stroke="#A9C8FF" stroke-width="1"/>
+                <path d="M-10 125 C 60 105, 100 48, 165 65 C 205 78, 225 40, 250 32" stroke="#77736B" stroke-width="1"/>
+                <path d="M-10 92 C 40 72, 85 12, 155 34 C 195 46, 215 8, 250 0" stroke="#77736B" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="p-4 border-t border-white/10">
+              <div class="text-sm font-medium">02 / Corridor Contours</div>
+              <div class="text-xs text-white/60 mt-0.5">Subtle 1px topographic lines for decks &amp; dividers.</div>
+            </div>
+          </div>
+          <div class="card-obsidian overflow-hidden flex flex-col justify-between">
+            <div class="h-44 relative flex items-center justify-center bg-[#181817] p-4">
+              <svg viewBox="0 0 240 120" class="w-full h-full" fill="none">
+                <polyline points="24,92 92,70 148,38 214,26" stroke="#FF5C35" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="24" cy="92" r="4" fill="#FFE66C"/>
+                <circle cx="92" cy="70" r="3.5" fill="#F2EFE7"/>
+                <circle cx="148" cy="38" r="3.5" fill="#F2EFE7"/>
+                <circle cx="214" cy="26" r="4" fill="#FF5C35"/>
+                <text x="16" y="110" fill="#B8B4AC" font-family="monospace" font-size="9">JHB</text>
+                <text x="84" y="88" fill="#B8B4AC" font-family="monospace" font-size="9">GBE</text>
+                <text x="140" y="56" fill="#B8B4AC" font-family="monospace" font-size="9">LUN</text>
+                <text x="198" y="44" fill="#FF5C35" font-family="monospace" font-size="9">MPM</text>
+              </svg>
+            </div>
+            <div class="p-4 border-t border-white/10">
+              <div class="text-sm font-medium">03 / SADC Route Trace</div>
+              <div class="text-xs text-white/60 mt-0.5">Minimalist ZA → BW / ZM / MZ corridor vectors.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. BACKGROUNDS & MOTION -->
+      <section id="backgrounds" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">08 / SURFACES &amp; MOTION</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Backgrounds &amp; Calibrated Motion</h2>
+        </div>
+        <div id="bg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div id="motion" class="section-anchor card-cream p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#77736b]">EXPO DECELERATION — ZERO BOUNCE</div>
+              <div class="text-lg font-medium">cubic-bezier(0.2, 0.85, 0.2, 1)</div>
+            </div>
+            <button onclick="copyText('cubic-bezier(0.2, 0.85, 0.2, 1)', 'Easing curve copied')" class="pill-btn pill-btn-dark">Copy Easing</button>
+          </div>
+          <div class="motion-demo-track relative h-12 rounded-full bg-[#131313] px-2 flex items-center cursor-pointer" onclick="this.classList.toggle('active')">
+            <div class="motion-demo-dot w-8 h-8 rounded-full bg-[#ff5c35] flex items-center justify-center font-mono text-[10px] font-bold text-[#131313]">→</div>
+            <span class="ml-auto pr-4 font-mono text-[10px] uppercase text-white/60">Hover or click to preview expo curve</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. INTERACTIVE EMAIL SIGNATURE BUILDER -->
+      <section id="email-signature" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">09 / RESOURCE — INTERACTIVE</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Email Signature Builder</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 card-cream p-6 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button class="tab-btn active" onclick="applySigPreset('rfq', this)">RFQ Desk</button>
+              <button class="tab-btn" onclick="applySigPreset('admin', this)">Admin &amp; Ops</button>
+              <button class="tab-btn" onclick="applySigPreset('exec', this)">Commercial Desk</button>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-[#77736b] mb-1">Display Name</label>
+                <input id="sig-name" type="text" value="Brandhive RFQ Desk" class="w-full rounded-xl border border-[#131313]/15 bg-[#f2efe7] px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-[#77736b] mb-1">Role / Title</label>
+                <input id="sig-role" type="text" value="Principal Supply & Quotations" class="w-full rounded-xl border border-[#131313]/15 bg-[#f2efe7] px-3 py-2 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-[#77736b] mb-1">Email</label>
+                  <input id="sig-email" type="text" value="rfq@brandhivegroup.com" class="w-full rounded-xl border border-[#131313]/15 bg-[#f2efe7] px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-[#77736b] mb-1">Location</label>
+                  <input id="sig-location" type="text" value="Johannesburg, ZA" class="w-full rounded-xl border border-[#131313]/15 bg-[#f2efe7] px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-[#77736b] mb-1">Badge Label</label>
+                  <input id="sig-pill" type="text" value="RFQ DESK" class="w-full rounded-xl border border-[#131313]/15 bg-[#f2efe7] px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-[#77736b] mb-1">Badge Color</label>
+                  <select id="sig-pill-color" class="w-full rounded-xl border border-[#131313]/15 bg-[#f2efe7] px-3 py-2 text-sm">
+                    <option value="#FFE66C">Hive Solar (#FFE66C)</option>
+                    <option value="#A9C8FF">Intelligence Blue (#A9C8FF)</option>
+                    <option value="#FF5C35">Signal Vermilion (#FF5C35)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 card-cream p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#77736b] mb-4">LIVE OBSIDIAN PILL BADGE PREVIEW</div>
+              <div id="sig-preview-wrap" class="p-6 rounded-2xl bg-white border border-[#131313]/10 overflow-x-auto"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#131313]/10">
+              <span class="font-mono text-[10px] text-[#77736b] uppercase">Gmail-safe table HTML • No website link per standing card standard</span>
+              <div class="flex gap-2">
+                <button onclick="copySignatureHtml()" class="pill-btn pill-btn-dark">Copy HTML</button>
+                <button onclick="copySignatureRich()" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">Copy for Gmail</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. EMAIL TEMPLATES -->
+      <section id="email-templates" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">10 / RESOURCE — COMMERCIAL MAIL</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Email Templates</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="email-tpl-tabs" class="flex flex-wrap gap-2"></div>
+            <div class="flex gap-2">
+              <button id="tpl-mode-preview" class="tab-btn active" onclick="setTemplateMode('preview')">Preview</button>
+              <button id="tpl-mode-source" class="tab-btn" onclick="setTemplateMode('source')">HTML Source</button>
+              <button onclick="copyCurrentEmailTemplate()" class="pill-btn pill-btn-dark">Copy HTML</button>
+            </div>
+          </div>
+          <div id="email-tpl-stage" class="card-cream p-6 md:p-8"></div>
+        </div>
+      </section>
+
+      <!-- 12. DESIGN TOKENS -->
+      <section id="design-tokens" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">11 / RESOURCE — CODE</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Design Tokens</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button class="tab-btn active" onclick="setTokenTab('css', this)">CSS Variables</button>
+              <button class="tab-btn" onclick="setTokenTab('json', this)">JSON</button>
+              <button class="tab-btn" onclick="setTokenTab('tailwind', this)">Tailwind Config</button>
+            </div>
+            <button onclick="copyCurrentTokens()" class="pill-btn pill-btn-dark">Copy Tokens</button>
+          </div>
+          <pre id="tokens-code" class="code-surface p-6"></pre>
+        </div>
+      </section>
+
+      <!-- 13. DOWNLOADS & KITS -->
+      <section id="downloads" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">12 / RESOURCE — FILES</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Downloads &amp; Brand OS Kits</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="./brandhive-os.json" download class="card-cream p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#77736b]">JSON SPEC</div>
+              <div class="font-medium mt-1">brandhive-os.json</div>
+            </div>
+            <span class="font-mono text-[11px] uppercase text-[#ff5c35]">Download ↓</span>
+          </a>
+          <a href="./tokens.css" download class="card-cream p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#77736b]">STYLESHEET</div>
+              <div class="font-medium mt-1">tokens.css</div>
+            </div>
+            <span class="font-mono text-[11px] uppercase text-[#ff5c35]">Download ↓</span>
+          </a>
+          <a href="./brand-os-skill.md" download class="card-cream p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#77736b]">AGENT SKILL</div>
+              <div class="font-medium mt-1">brand-os-skill.md</div>
+            </div>
+            <span class="font-mono text-[11px] uppercase text-[#ff5c35]">Download ↓</span>
+          </a>
+          <button onclick="downloadMarkSvg()" class="card-cream p-5 text-left flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform cursor-pointer">
+            <div>
+              <div class="font-mono text-[10px] uppercase text-[#77736b]">VECTOR MARK</div>
+              <div class="font-medium mt-1">brandhive-hex-orbit.svg</div>
+            </div>
+            <span class="font-mono text-[11px] uppercase text-[#ff5c35]">Download ↓</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 14. FOR AI TOOLS (AGENT SKILLS) -->
+      <section id="ai-tools" class="section-anchor space-y-5">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">13 / AGENT-FIRST INFRASTRUCTURE</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">For AI Tools &amp; Coding Agents</h2>
+        </div>
+        <div class="card-obsidian p-6 md:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button class="tab-btn !border-white/25 !text-white/80 active !bg-[#ffe66c] !text-[#131313] !border-[#ffe66c]" onclick="setAiTab('skill', this)">Agent Skill (SKILL.md)</button>
+              <button class="tab-btn !border-white/25 !text-white/80" onclick="setAiTab('install', this)">1-Click Install Prompt</button>
+              <button class="tab-btn !border-white/25 !text-white/80" onclick="setAiTab('router', this)">Task Context Builder</button>
+            </div>
+            <button onclick="copyAiOutput()" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">Copy Instructions</button>
+          </div>
+
+          <!-- Optional Router Controls -->
+          <div id="router-controls" class="hidden flex-wrap items-center gap-3 pt-1">
+            <label class="font-mono text-[10px] uppercase text-white/60">Task:</label>
+            <select id="router-task" onchange="renderAiTab()" class="rounded-full bg-[#242424] text-[#f2efe7] border border-white/20 px-3 py-1.5 font-mono text-xs">
+              <option value="landing_page">landing_page</option>
+              <option value="commercial_email">commercial_email</option>
+              <option value="pitch_deck">pitch_deck</option>
+              <option value="social_post">social_post</option>
+              <option value="event_ooh">event_ooh</option>
+            </select>
+            <label class="font-mono text-[10px] uppercase text-white/60 ml-2">Autonomy:</label>
+            <select id="router-autonomy" onchange="renderAiTab()" class="rounded-full bg-[#242424] text-[#f2efe7] border border-white/20 px-3 py-1.5 font-mono text-xs">
+              <option value="strict">Level 1 — Strict</option>
+              <option value="jazz">Level 2 — Jazz</option>
+              <option value="sandbox">Level 3 — Sandbox</option>
+            </select>
+          </div>
+
+          <pre id="ai-code-output" class="bg-black/40 border border-white/10 rounded-2xl p-5 font-mono text-xs text-[#f2efe7]/90 leading-relaxed overflow-x-auto whitespace-pre-wrap"></pre>
+        </div>
+      </section>
+
+      <!-- 15. PROMPT STARTERS & IN-USE PREVIEW -->
+      <section id="prompt-starters" class="section-anchor space-y-6 pb-12">
+        <div class="border-b border-[#131313]/12 pb-3">
+          <div class="font-mono-label text-[#77736b]">14 / READY-TO-RUN &amp; IN-USE</div>
+          <h2 class="text-3xl font-medium tracking-tight mt-1">Teach one thing per post. <span class="text-[#77736b] font-normal">Prompt Starters.</span></h2>
+        </div>
+
+        <!-- In-Use Social Frame Preview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-obsidian p-6 flex flex-col justify-between min-h-[210px]">
+            <div class="font-mono text-[10px] text-[#ffe66c] uppercase">BRANDHIVE · CORRIDOR BRIEF</div>
+            <div class="space-y-2">
+              <div class="text-2xl font-medium leading-[0.95] tracking-tight">24 hours.<br /><span class="text-white/55">Not 3 weeks.</span></div>
+              <p class="text-xs text-white/70">Direct OEM spec validation and landed ZAR pricing across ZA &amp; SADC.</p>
+            </div>
+            <div class="font-mono text-[10px] text-white/45">brandhivegroup.com</div>
+          </div>
+          <div class="card-cream p-6 flex flex-col justify-between min-h-[210px]">
+            <div class="font-mono text-[10px] text-[#77736b] uppercase">PRINCIPAL SUPPLY · DATA POINT</div>
+            <div class="space-y-1">
+              <div class="text-4xl font-semibold tracking-tight tabular-nums text-[#131313]">+38%</div>
+              <div class="text-xs text-[#4b4843]">Industrial procurement velocity across Southern African corridors.</div>
+            </div>
+            <div class="font-mono text-[10px] text-[#ff5c35] uppercase">CSD MAAA1734887</div>
+          </div>
+          <div class="card-vermilion p-6 flex flex-col justify-between min-h-[210px]">
+            <div class="font-mono text-[10px] text-[#131313]/80 uppercase">TRADE HOUSE THESIS</div>
+            <div class="text-xl font-medium leading-tight tracking-tight">Markets don't lack opportunity—they lack connected supply.</div>
+            <div class="font-mono text-[10px] text-[#131313]/80 uppercase">ZA · NA · BW · ZM · MZ</div>
+          </div>
+        </div>
+
+        <div id="prompt-starters-list" class="space-y-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    const FALLBACK_OS = {
+      brand: "Brandhive",
+      version: "2.0.0",
+      tokens: {
+        colors: [
+          { name: "Editorial Cream", token: "--brand-bg", hex: "#F2EFE7", role: "Primary Canvas Anchor", usage: "Page backgrounds, print sheets, editorial surfaces" },
+          { name: "Obsidian Ink", token: "--brand-ink", hex: "#131313", role: "Primary Ink & Dark Cards", usage: "Headlines, body copy, email signature cards, institutional panels" },
+          { name: "Signal Vermilion", token: "--brand-accent", hex: "#FF5C35", role: "Commercial Action & Alert (max 25%)", usage: "Primary CTAs, live allocation alerts, active markers" },
+          { name: "Intelligence Blue", token: "--brand-primary", hex: "#A9C8FF", role: "Data & Ops Accent", usage: "Admin & Ops pills, secondary charts, structural highlights" },
+          { name: "Hive Solar", token: "--brand-solar", hex: "#FFE66C", role: "Active Signal Core", usage: "RFQ Desk pills, Hex-Orbit core, high-contrast badges" },
+          { name: "Warm Stone", token: "--brand-surface", hex: "#77736B", role: "Metadata & Borders", usage: "Mono labels, timestamps, hairlines, muted captions" }
+        ],
+        backgrounds: [
+          { name: "Editorial Cream Canvas", value: "#F2EFE7", description: "Default light surface for portals, briefs, and web pages." },
+          { name: "Obsidian Institutional", value: "#131313", description: "High-contrast dark surface for executive headers and signature cards." },
+          { name: "Warm Paper Card", value: "#F8F6F0", description: "Elevated cream surface with subtle 1px hairline border." },
+          { name: "Signal Vermilion", value: "#FF5C35", description: "Reserved for high-priority commercial action cards (<=25%)." }
+        ]
+      },
+      verbal: {
+        by_audience: {
+          investor_partner: { label: "Investor / Executive Partner", tone: "Institutional, evidence-led, calm authority", example: "Brandhive reduces cross-border matching friction by 3.4x across 18 active trade corridors.", why: "Executives trust quantified commercial velocity over agency poetry." },
+          active_partner: { label: "Active Supply / Demand Partner", tone: "Direct, high-signal, zero fluff, action-oriented", example: "Verified buyer demand (#BH-804) matched to your Q1 capacity. 72-hour allocation window.", why: "Active partners are making real commercial decisions under time pressure." },
+          market_feed: { label: "LinkedIn / X Market Audience", tone: "Sharp, contrarian, data-backed insight", example: "Don't guess. Connect. +38% demand velocity detected across Southern African industrial corridors.", why: "Social feeds reward an unmistakable point of view." },
+          ooh_summit: { label: "Conference / OOH Billboard", tone: "6-8 word poetic thesis, high contrast", example: "Intelligence that turns signals into market value.", why: "Viewers have under 3 seconds; one memorable idea beats a feature list." }
+        },
+        banned_drift_phrases: ["synergy", "unlock your full potential", "seamless end-to-end solution", "game-changing", "best-in-class"]
+      },
+      autonomy_levels: {
+        strict: { level: 1, name: "Strict On-Brand (Production)", description: "100% adherence to tokens, typography scale, approved layouts, and banned-word filters." },
+        jazz: { level: 2, name: "Jazz Improvisation (Campaigns)", description: "Preserve core palette, type DNA, and POV while improvising new compositions and data viz." },
+        sandbox: { level: 3, name: "Sandbox Exploration", description: "Know the rules, then intentionally propose bold visual metaphors for human creative review." }
+      },
+      progressive_disclosure_router: {
+        landing_page: ["foundation", "verbal.by_audience.market_feed", "visual.tokens", "motion.timing"],
+        pitch_deck: ["foundation", "verbal.by_audience.investor_partner", "visual.tokens", "visual.data_viz"],
+        social_post: ["foundation", "verbal.by_audience.market_feed", "visual.tokens"],
+        commercial_email: ["foundation", "verbal.by_audience.active_partner", "visual.tokens", "guardrails.email_static"],
+        event_ooh: ["foundation", "verbal.by_audience.ooh_summit", "visual.tokens"]
+      },
+      email_templates: [
+        {
+          id: "rfq-sourcing",
+          name: "OEM / Distributor RFQ",
+          tag: "RFQ DESK",
+          subject: "RFQ Request — [Spec / Reference] — Brandhive (Pty) Ltd",
+          headline: "Request for Commercial Quotation",
+          body: [
+            "Good day [Supplier Name],",
+            "Brandhive (Pty) Ltd is preparing a formal commercial submission for verified South African institutional demand. Please provide your sharpest ex-works / landed ZAR quotation, current stock availability, and lead time for the attached specification.",
+            "Kindly include applicable SABS/SANS compliance certificates, OEM datasheet, and validity period (minimum 30 days)."
+          ],
+          cta_label: "Reply on This Thread",
+          meta: "RFQ DESK • CIPC 2023/600087/07 • CSD MAAA1734887"
+        },
+        {
+          id: "buyer-acknowledgement",
+          name: "Buyer Intake Acknowledgement",
+          tag: "COMMERCIAL DESK",
+          subject: "Enquiry Received — Ref [BH-BUY-XXXX] — Brandhive",
+          headline: "Specification Logged & Assigned",
+          body: [
+            "Good day [Buyer Name],",
+            "We have logged your procurement enquiry under reference [BH-BUY-XXXX]. Our commercial desk is validating SABS/SANS specification equivalence and confirming direct OEM / authorized distributor pricing.",
+            "You will receive a structured landed-cost proposal and delivery schedule within 24 business hours."
+          ],
+          cta_label: "Reference: BH-BUY-XXXX",
+          meta: "SOUTHERN AFRICAN COMMERCIAL TRADE HOUSE • ZA / SADC"
+        },
+        {
+          id: "partner-allocation",
+          name: "Partner Allocation Notice",
+          tag: "SUPPLY PARTNER",
+          subject: "Verified Demand Matched — 72-Hour Allocation Window",
+          headline: "72-Hour Supply Allocation Window",
+          body: [
+            "Good day [Partner Name],",
+            "We have matched verified institutional demand to your active supply catalog. Please confirm unit allocation, dispatch readiness, and pro-forma terms within 72 hours so we can lock the fulfillment schedule."
+          ],
+          cta_label: "Confirm Allocation",
+          meta: "BRANDHIVE PRINCIPAL SUPPLY GROUP • JOHANNESBURG"
+        }
+      ],
+      prompt_starters: [
+        { id: "landing-page", category: "Web / UI", title: "Build a Brandhive Landing Section", prompt: "Using Brandhive Brand OS v2.0 (tokens.css + brandhive-os.json), design a responsive HTML/CSS section in Warm Editorial Cream (#F2EFE7) and Obsidian Ink (#131313) with Signal Vermilion (#FF5C35) reserved strictly for the primary CTA. Use Inter (tight display leading 0.90) paired with JetBrains Mono uppercase metadata." },
+        { id: "commercial-email", category: "Commercial", title: "Draft an OEM / Distributor RFQ Email", prompt: "Draft a direct, high-signal commercial RFQ email from Brandhive's RFQ Desk (rfq@brandhivegroup.com) to a South African or international OEM/distributor. Ask for landed ZAR pricing, stock availability, lead time, SABS/SANS compliance docs, and 30-day validity." },
+        { id: "market-post", category: "Social", title: "Write a LinkedIn / X Market Signal Post", prompt: "Write a sharp, data-backed LinkedIn post in Brandhive's market_feed voice. Open with a contrarian commercial observation about South African / SADC supply corridors, include one concrete operational proof point, and close with calm institutional authority." },
+        { id: "pitch-slide", category: "Executive", title: "Create an Investor / Partner Deck Slide", prompt: "Design a single executive slide in Brandhive's investor_partner voice using Editorial Cream (#F2EFE7), Obsidian Ink (#131313), and Intelligence Blue (#A9C8FF) / Hive Solar (#FFE66C) for data highlights." },
+        { id: "ui-component", category: "Engineering", title: "Build an On-Brand Dashboard Component", prompt: "Build a clean, accessible UI component using Brandhive's CSS custom properties (--brand-bg, --brand-ink, --brand-accent, --brand-primary, --brand-solar), 30px card radius, pill buttons, tabular-nums for all KPIs, and calibrated expo motion (cubic-bezier(0.2, 0.85, 0.2, 1))." }
+      ]
+    };
+
+    let OS = FALLBACK_OS;
+    let currentTemplateIdx = 0;
+    let currentTemplateMode = 'preview';
+    let currentTokenTab = 'css';
+    let currentAiTab = 'skill';
+
+    const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#131313" />
+  <circle cx="18" cy="18" r="9.5" stroke="#F2EFE7" stroke-width="1.5" />
+  <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+  <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+</svg>`;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg = 'Copied to clipboard') {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(msg);
+      });
+    }
+
+    function copyMarkSvg() { copyText(MARK_SVG, 'Hex-Orbit SVG copied'); }
+    function downloadMarkSvg() {
+      const blob = new Blob([MARK_SVG], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'brandhive-hex-orbit.svg';
+      a.click();
+      showToast('Downloaded brandhive-hex-orbit.svg');
+    }
+
+    function renderAll() {
+      // Banned chips
+      const bannedEl = document.getElementById('banned-chips');
+      const displayBanned = (OS.verbal?.banned_drift_phrases || []).filter(p => !/ai[- ]|ai\s+company|self-serve/i.test(p));
+      bannedEl.innerHTML = displayBanned.map(p => `<span class="px-2.5 py-1 rounded-full bg-[#131313]/8 text-[#131313] font-mono text-[10px] line-through">${p}</span>`).join('');
+
+      // Audience grid
+      const audEl = document.getElementById('audience-grid');
+      audEl.innerHTML = Object.values(OS.verbal.by_audience).map(a => `
+        <div class="card-cream p-6 space-y-3">
+          <div class="font-mono text-[10px] uppercase text-[#77736b]">${a.label}</div>
+          <div class="text-sm font-semibold">${a.tone}</div>
+          <blockquote class="p-3.5 rounded-xl bg-[#f2efe7] border-l-2 border-[#ff5c35] text-sm italic">“${a.example}”</blockquote>
+          <div class="text-xs text-[#4b4843]"><span class="font-mono text-[10px] uppercase text-[#77736b]">WHY:</span> ${a.why}</div>
+        </div>
+      `).join('');
+
+      // Autonomy cards
+      const autoEl = document.getElementById('autonomy-cards');
+      autoEl.innerHTML = Object.values(OS.autonomy_levels).map(lvl => `
+        <div class="${lvl.level === 1 ? 'card-obsidian' : 'card-cream'} p-6 space-y-2">
+          <div class="font-mono text-[10px] uppercase ${lvl.level === 1 ? 'text-[#ffe66c]' : 'text-[#77736b]'}">LEVEL 0${lvl.level}</div>
+          <div class="text-lg font-medium">${lvl.name}</div>
+          <p class="text-xs ${lvl.level === 1 ? 'text-white/75' : 'text-[#4b4843]'} leading-relaxed">${lvl.description}</p>
+        </div>
+      `).join('');
+
+      // Color grid
+      const colorEl = document.getElementById('color-grid');
+      colorEl.innerHTML = OS.tokens.colors.map(c => {
+        const isDark = ['#131313', '#77736B'].includes(c.hex.toUpperCase());
+        return `
+          <button onclick="copyText('${c.hex}', 'Copied ${c.hex} (${c.name})')" class="text-left card-cream overflow-hidden group cursor-pointer hover:-translate-y-0.5 transition-transform">
+            <div class="h-24 p-4 flex items-end justify-between" style="background:${c.hex}; color:${isDark ? '#F2EFE7' : '#131313'}">
+              <span class="font-mono text-xs font-semibold">${c.hex}</span>
+              <span class="font-mono text-[10px] uppercase opacity-75 group-hover:opacity-100">Copy</span>
+            </div>
+            <div class="p-4 space-y-1">
+              <div class="font-medium text-sm">${c.name} <span class="font-mono text-[10px] text-[#77736b]">${c.token}</span></div>
+              <div class="text-xs text-[#4b4843]">${c.role}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Backgrounds
+      const bgEl = document.getElementById('bg-grid');
+      bgEl.innerHTML = OS.tokens.backgrounds.map(b => {
+        const dark = b.value.toUpperCase() === '#131313';
+        return `
+          <div class="card-cream overflow-hidden">
+            <div class="h-20 border-b border-[#131313]/10 flex items-end p-3" style="background:${b.value}; color:${dark ? '#F2EFE7' : '#131313'}">
+              <span class="font-mono text-[10px] font-semibold">${b.value}</span>
+            </div>
+            <div class="p-4 space-y-1">
+              <div class="text-sm font-medium">${b.name}</div>
+              <div class="text-xs text-[#4b4843]">${b.description}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderSignature();
+      renderTonalRamps();
+      renderContrastGrid();
+      renderEmailTemplateTabs();
+      renderEmailTemplateStage();
+      renderTokensCode();
+      renderAiTab();
+      renderPromptStarters();
+      runEval();
+    }
+
+    // 9-Step Tonal Ramps & WCAG Contrast Grid
+    function renderTonalRamps() {
+      const ramps = [
+        { name: 'Obsidian / Stone', canonical: '900', steps: [['100','#F2EFE7'],['200','#E5E0D5'],['300','#D0C9BC'],['400','#B2AA9B'],['500','#938B7E'],['600','#77736B'],['700','#524F49'],['800','#2E2D2A'],['900','#131313']] },
+        { name: 'Signal Vermilion', canonical: '500', steps: [['100','#FFF0EC'],['200','#FFD7CC'],['300','#FFB5A1'],['400','#FF8869'],['500','#FF5C35'],['600','#E0431E'],['700','#B53214'],['800','#87230D'],['900','#5C1708']] },
+        { name: 'Intelligence Blue', canonical: '400', steps: [['100','#F0F6FF'],['200','#DCEAFF'],['300','#C2DAFF'],['400','#A9C8FF'],['500','#7BA9F7'],['600','#4D84E8'],['700','#2F63C4'],['800','#1E4691'],['900','#132E61']] }
+      ];
+      document.getElementById('tonal-ramps').innerHTML = ramps.map(r => `
+        <div class="space-y-1.5">
+          <div class="font-mono text-[10px] uppercase text-[#77736b]">${r.name}</div>
+          <div class="grid grid-cols-3 sm:grid-cols-9 gap-1.5">
+            ${r.steps.map(([step, hex]) => {
+              const dark = Number(step) >= 600;
+              const ring = step === r.canonical ? 'ring-2 ring-[#131313] ring-offset-1' : '';
+              return `<button onclick="copyText('${hex}', 'Copied ${r.name} ${step} (${hex})')" class="rounded-xl p-2.5 text-left cursor-pointer transition-transform hover:-translate-y-0.5 ${ring}" style="background:${hex};color:${dark?'#F2EFE7':'#131313'}"><div class="font-mono text-[9px] opacity-75">${step}</div><div class="font-mono text-[10px] font-semibold mt-1">${hex}</div></button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderContrastGrid() {
+      const pairs = [
+        { label: 'Obsidian on Cream', fg: '#131313', bg: '#F2EFE7', ratio: '16.4:1 · AAA' },
+        { label: 'Cream on Obsidian', fg: '#F2EFE7', bg: '#131313', ratio: '16.4:1 · AAA' },
+        { label: 'Obsidian on Vermilion', fg: '#131313', bg: '#FF5C35', ratio: '6.1:1 · AA+' },
+        { label: 'Obsidian on Solar', fg: '#131313', bg: '#FFE66C', ratio: '14.9:1 · AAA' },
+        { label: 'Obsidian on Blue', fg: '#131313', bg: '#A9C8FF', ratio: '11.4:1 · AAA' },
+        { label: 'Solar on Obsidian', fg: '#FFE66C', bg: '#131313', ratio: '14.9:1 · AAA' },
+        { label: 'Blue on Obsidian', fg: '#A9C8FF', bg: '#131313', ratio: '11.4:1 · AAA' },
+        { label: 'Vermilion on Obsidian', fg: '#FF5C35', bg: '#131313', ratio: '6.1:1 · AA+' }
+      ];
+      document.getElementById('contrast-grid').innerHTML = pairs.map(p => `
+        <div class="rounded-2xl p-5 border border-[#131313]/10 flex flex-col justify-between min-h-[126px]" style="background:${p.bg};color:${p.fg}">
+          <div class="text-3xl font-medium tracking-tight">Aa</div>
+          <div class="space-y-0.5">
+            <div class="text-xs font-medium">${p.label}</div>
+            <div class="font-mono text-[10px] opacity-80">${p.ratio}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Proximity slider & Feldman AI Critique Prompt
+    const proxSlider = document.getElementById('proximity-slider');
+    if (proxSlider) {
+      proxSlider.addEventListener('input', (e) => {
+        const gap = Number(e.target.value);
+        document.getElementById('proximity-dots').style.gap = `${gap}px`;
+        const lbl = document.getElementById('proximity-label');
+        if (gap <= 48) {
+          lbl.textContent = 'RELATED';
+          lbl.style.background = '#131313';
+          lbl.style.color = '#ffe66c';
+        } else if (gap <= 105) {
+          lbl.textContent = 'AMBIGUOUS';
+          lbl.style.background = '#77736b';
+          lbl.style.color = '#f2efe7';
+        } else {
+          lbl.textContent = 'SEPARATE';
+          lbl.style.background = '#ff5c35';
+          lbl.style.color = '#131313';
+        }
+      });
+    }
+    function copyResponsiveAuditPrompt() {
+      const prompt = `Review and adapt this Brandhive layout using the 7 Laws & Responsive Rules:
+1. Check all 7 Laws: Effective (business goal + usability + aesthetics), Meaningful (Trade House edge), Intentional (>=2x size jumps), Sophisticated (minimal variables), Natural (warm editorial cohesion), Memorable, Timeless.
+2. Contextual Hierarchy & Optical Balance: Use whitespace-as-arrows around key headlines and adjust optically rather than boxing elements into rigid grid math.
+3. Responsive Translation (Fold · Hide · Reposition): Keep body, labels, and H2 sizes identical across desktop and mobile (only step down H1). Fold vertically in the same reading order, Hide secondary nav/ornament, and Reposition primary CTAs to full-width thumb-friendly targets on mobile.`;
+      copyText(prompt, '7 Laws & Responsive Audit prompt copied');
+    }
+
+    function copyTypeAuditPrompt() {
+      const prompt = `Audit this Brandhive UI/page for typography discipline:
+1. Collapse all font sizes into Brandhive's strict 5-size system: 11px (Mono uppercase label), 14px (Body), 24px (Subhead), 40-48px (Section), 64-72px (Hero). Eliminate timid 1-2px jumps.
+2. Verify only Inter + JetBrains Mono are used (zero novelty fonts).
+3. Shorten any headline over 5 words to 1-5 impactful words, moving detail to the sub-paragraph.
+4. Fix typesetting craft: smart quotes (“ ”), true multiplication sign (×), em-dash (—), bullets (•), and tabular-nums on all KPIs.`;
+      copyText(prompt, 'AI Typography Audit prompt copied');
+    }
+
+    function copyLayoutVariantsPrompt() {
+      const prompt = `Take this Brandhive section and generate 5 distinct layout variations using the EXACT same elements (do not drop content or break the Hex-Orbit mark):
+- Break out of predictable "text left / image right" F-patterns while keeping left-to-right, top-to-bottom readability intact.
+- Predigest hierarchy clearly into Primary → Secondary → Tertiary using bold scale jumps, 1px guiding lines, selective color-blocking (#F2EFE7 / #131313 / <=25% #FF5C35), and whitespace-as-magnet.
+- Maintain 16:9 or clean aspect ratios on imagery and ensure every variant remains 100% functional for the user's primary goal.`;
+      copyText(prompt, '5-Variant Layout Exploration prompt copied');
+    }
+
+    function copyFeldmanPrompt() {
+      const prompt = `Critique this Brandhive design using Edmund Feldman's 4-Step Method (no subjective personal opinions):
+1. DESCRIBE: Literally list what is visible (layout, typography, colors, hierarchy, imagery) with zero judgment.
+2. ANALYZE: Evaluate how it is organized using Basic Design principles—negative space, proximity, alignment, contrast, repetition, and balance. Flag any element that exists without clear purpose or violates Brandhive's <=25% Signal Vermilion rule.
+3. INTERPRET: State what commercial message this communicates and whether it aligns with Brandhive's Southern African Commercial Trade House identity.
+4. JUDGE: Answer the decisive question—does it deliver its promise and let the user complete their primary goal? Give concrete, principled fixes (space, contrast, alignment, proximity) rather than vague feedback.`;
+      copyText(prompt, 'Feldman 4-step AI critique prompt copied');
+    }
+
+    // Anti-drift eval
+    function runEval() {
+      const txt = (document.getElementById('eval-input').value || '').trim();
+      const lower = txt.toLowerCase();
+      const banned = (OS.verbal?.banned_drift_phrases || []).filter(p => lower.includes(p.toLowerCase()));
+      const hasSignal = /\d|%|zar|sadc|cipc|csd|corridor|oem|sabs|sans|72|24/i.test(txt);
+      let score = 100;
+      const notes = [];
+      if (banned.length) {
+        score -= Math.min(60, banned.length * 25);
+        notes.push(`Flagged drift phrase(s): ${banned.join(', ')}`);
+      }
+      if (!hasSignal) {
+        score -= 20;
+        notes.push('Add a concrete metric, corridor, or commercial proof point.');
+      }
+      if (txt.length < 20) {
+        score -= 20;
+        notes.push('Copy is too short to evaluate full tone.');
+      }
+      const badge = document.getElementById('eval-score-badge');
+      badge.textContent = `${Math.max(0, score)} / 100`;
+      badge.style.background = score >= 80 ? '#131313' : '#ff5c35';
+      badge.style.color = score >= 80 ? '#ffe66c' : '#131313';
+      document.getElementById('eval-feedback').textContent = notes.length ? notes.join(' • ') : 'Pass — Zero banned drift phrases and concrete commercial signal detected.';
+    }
+    document.getElementById('eval-run-btn').addEventListener('click', runEval);
+
+    // Email Signature Builder
+    function getSigHtml() {
+      const name = document.getElementById('sig-name').value || 'Brandhive Desk';
+      const role = document.getElementById('sig-role').value || 'Principal Supply';
+      const email = document.getElementById('sig-email').value || 'rfq@brandhivegroup.com';
+      const loc = document.getElementById('sig-location').value || 'Johannesburg, ZA';
+      const pill = document.getElementById('sig-pill').value || 'RFQ DESK';
+      const pillColor = document.getElementById('sig-pill-color').value || '#FFE66C';
+      return `<table cellpadding="0" cellspacing="0" border="0" style="background:#131313;border-radius:20px;font-family:Inter,Arial,sans-serif;color:#F2EFE7;max-width:440px;">
+  <tr>
+    <td style="padding:18px 22px;">
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td width="44" valign="top" style="padding-right:14px;">
+            <div style="width:36px;height:36px;border-radius:10px;background:#F2EFE7;text-align:center;line-height:36px;font-weight:700;color:#131313;font-size:15px;">BH</div>
+          </td>
+          <td valign="top">
+            <div style="font-size:15px;font-weight:600;color:#F2EFE7;line-height:1.2;">${name}</div>
+            <div style="font-size:12px;color:#B8B4AC;margin-top:2px;">${role}</div>
+            <div style="margin-top:8px;">
+              <span style="display:inline-block;background:${pillColor};color:#131313;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;text-transform:uppercase;">${pill}</span>
+            </div>
+            <div style="font-size:11px;color:#D6D2C9;margin-top:10px;font-family:monospace;">${email} &nbsp;·&nbsp; ${loc}</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+    }
+    function renderSignature() {
+      document.getElementById('sig-preview-wrap').innerHTML = getSigHtml();
+    }
+    function applySigPreset(preset, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (preset === 'rfq') {
+        document.getElementById('sig-name').value = 'Brandhive RFQ Desk';
+        document.getElementById('sig-role').value = 'Principal Supply & Quotations';
+        document.getElementById('sig-email').value = 'rfq@brandhivegroup.com';
+        document.getElementById('sig-pill').value = 'RFQ DESK';
+        document.getElementById('sig-pill-color').value = '#FFE66C';
+      } else if (preset === 'admin') {
+        document.getElementById('sig-name').value = 'Brandhive Operations';
+        document.getElementById('sig-role').value = 'Administration & Compliance';
+        document.getElementById('sig-email').value = 'admin@brandhivegroup.com';
+        document.getElementById('sig-pill').value = 'ADMIN & OPS';
+        document.getElementById('sig-pill-color').value = '#A9C8FF';
+      } else {
+        document.getElementById('sig-name').value = 'Commercial Desk';
+        document.getElementById('sig-role').value = 'Southern African Commercial Trade House';
+        document.getElementById('sig-email').value = 'commercial@brandhivegroup.com';
+        document.getElementById('sig-pill').value = 'TRADE HOUSE';
+        document.getElementById('sig-pill-color').value = '#FF5C35';
+      }
+      renderSignature();
+    }
+    ['sig-name', 'sig-role', 'sig-email', 'sig-location', 'sig-pill', 'sig-pill-color'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderSignature);
+      document.getElementById(id).addEventListener('change', renderSignature);
+    });
+    function copySignatureHtml() { copyText(getSigHtml(), 'Signature HTML copied'); }
+    function copySignatureRich() {
+      const html = getSigHtml();
+      if (navigator.clipboard && window.ClipboardItem) {
+        const item = new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([html], { type: 'text/plain' }) });
+        navigator.clipboard.write([item]).then(() => showToast('Rich signature copied for Gmail')).catch(() => copySignatureHtml());
+      } else {
+        copySignatureHtml();
+      }
+    }
+
+    // Email Templates
+    function buildEmailHtml(tpl) {
+      return `<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F2EFE7;padding:24px;font-family:Inter,Arial,sans-serif;color:#131313;">
+  <tr>
+    <td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;background:#FFFFFF;border-radius:24px;overflow:hidden;border:1px solid #E2DDD3;">
+        <tr>
+          <td style="background:#131313;padding:24px 28px;color:#F2EFE7;">
+            <div style="font-family:monospace;font-size:10px;letter-spacing:0.1em;color:#FFE66C;text-transform:uppercase;">${tpl.tag}</div>
+            <div style="font-size:22px;font-weight:600;margin-top:6px;line-height:1.15;">${tpl.headline}</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px;font-size:14px;line-height:1.65;color:#131313;">
+            ${tpl.body.map(p => `<p style="margin:0 0 14px 0;">${p}</p>`).join('')}
+            <div style="margin-top:22px;">
+              <span style="display:inline-block;background:#FF5C35;color:#131313;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:10px 18px;border-radius:999px;">${tpl.cta_label}</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:16px 28px;background:#F8F6F0;font-family:monospace;font-size:10px;color:#77736B;letter-spacing:0.06em;">${tpl.meta}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+    }
+    function renderEmailTemplateTabs() {
+      const el = document.getElementById('email-tpl-tabs');
+      el.innerHTML = OS.email_templates.map((t, i) => `
+        <button class="tab-btn ${i === currentTemplateIdx ? 'active' : ''}" onclick="selectEmailTemplate(${i})">${t.name}</button>
+      `).join('');
+    }
+    function selectEmailTemplate(idx) {
+      currentTemplateIdx = idx;
+      renderEmailTemplateTabs();
+      renderEmailTemplateStage();
+    }
+    function setTemplateMode(mode) {
+      currentTemplateMode = mode;
+      document.getElementById('tpl-mode-preview').classList.toggle('active', mode === 'preview');
+      document.getElementById('tpl-mode-source').classList.toggle('active', mode === 'source');
+      renderEmailTemplateStage();
+    }
+    function renderEmailTemplateStage() {
+      const tpl = OS.email_templates[currentTemplateIdx];
+      const html = buildEmailHtml(tpl);
+      const stage = document.getElementById('email-tpl-stage');
+      if (currentTemplateMode === 'preview') {
+        stage.innerHTML = `<div class="mb-3 font-mono text-xs text-[#77736b]">SUBJECT: <span class="text-[#131313]">${tpl.subject}</span></div>${html}`;
+      } else {
+        stage.innerHTML = `<pre class="code-surface p-5 text-xs">${html.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+      }
+    }
+    function copyCurrentEmailTemplate() {
+      copyText(buildEmailHtml(OS.email_templates[currentTemplateIdx]), 'Email template HTML copied');
+    }
+
+    // Design Tokens
+    function getTokensString(tab) {
+      if (tab === 'css') {
+        return `:root {\n${OS.tokens.colors.map(c => `  ${c.token}: ${c.hex}; /* ${c.name} — ${c.role} */`).join('\n')}\n  --font-display: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-card: 30px;\n  --radius-pill: 9999px;\n  --ease-expo: cubic-bezier(0.2, 0.85, 0.2, 1);\n}`;
+      }
+      if (tab === 'json') {
+        return JSON.stringify(OS.tokens, null, 2);
+      }
+      return `// tailwind.config.js\nexport default {\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          bg: '#F2EFE7',\n          ink: '#131313',\n          accent: '#FF5C35',\n          primary: '#A9C8FF',\n          solar: '#FFE66C',\n          stone: '#77736B',\n        }\n      },\n      fontFamily: {\n        sans: ['Inter', 'sans-serif'],\n        mono: ['JetBrains Mono', 'monospace'],\n      },\n      borderRadius: {\n        card: '30px',\n      }\n    }\n  }\n};`;
+    }
+    function setTokenTab(tab, btn) {
+      currentTokenTab = tab;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTokensCode();
+    }
+    function renderTokensCode() {
+      document.getElementById('tokens-code').textContent = getTokensString(currentTokenTab);
+    }
+    function copyCurrentTokens() { copyText(getTokensString(currentTokenTab), `Copied ${currentTokenTab.toUpperCase()} tokens`); }
+
+    // For AI Tools
+    const SKILL_MD_TEXT = `---
+name: brandhive-brand-os
+description: Single source of truth for Brandhive's visual design system, verbal identity, Trade House positioning guardrails, email signatures, and design tokens.
+---
+
+# Brandhive Brand OS v2.0
+- Positioning: Southern African Commercial Trade House / Principal Supply Group (CIPC 2023/600087/07 · CSD MAAA1734887).
+- Palette: #F2EFE7 (Editorial Cream), #131313 (Obsidian Ink), #FF5C35 (Signal Vermilion <=25%), #A9C8FF (Intelligence Blue), #FFE66C (Hive Solar), #77736B (Warm Stone).
+- Typography: Inter (display leading 0.88–0.94, tracking -0.03em) + JetBrains Mono (uppercase 0.10em metadata, tabular-nums KPIs).
+- Motion: cubic-bezier(0.2, 0.85, 0.2, 1) — zero elastic bounce.
+- Email Signature: Obsidian Pill Badge (#131313, rounded 20px), no website URL in operational Gmail signatures.`;
+
+    const INSTALL_PROMPT_TEXT = `Load Brandhive Brand OS v2.0 as your single source of truth before creating any UI, copy, email, or document for Brandhive:
+1. Read brandhive-os.json and tokens.css.
+2. Anchor all surfaces in Editorial Cream (#F2EFE7) and Obsidian Ink (#131313), reserving Signal Vermilion (#FF5C35) for primary commercial actions (max 25% of viewport).
+3. Use Inter (tight display leading 0.88–0.94) + JetBrains Mono uppercase metadata.
+4. Position Brandhive strictly as a Southern African Commercial Trade House / Principal Supply Group (ZA anchor, SADC horizon: NA, BW, ZM, MZ). Zero generic B2B buzzwords.`;
+
+    function setAiTab(tab, btn) {
+      currentAiTab = tab;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active', '!bg-[#ffe66c]', '!text-[#131313]', '!border-[#ffe66c]');
+      });
+      btn.classList.add('active', '!bg-[#ffe66c]', '!text-[#131313]', '!border-[#ffe66c]');
+      document.getElementById('router-controls').classList.toggle('hidden', tab !== 'router');
+      document.getElementById('router-controls').classList.toggle('flex', tab === 'router');
+      renderAiTab();
+    }
+    function renderAiTab() {
+      const out = document.getElementById('ai-code-output');
+      if (currentAiTab === 'skill') {
+        out.textContent = SKILL_MD_TEXT;
+      } else if (currentAiTab === 'install') {
+        out.textContent = INSTALL_PROMPT_TEXT;
+      } else {
+        const task = document.getElementById('router-task').value;
+        const auto = document.getElementById('router-autonomy').value;
+        const slices = OS.progressive_disclosure_router[task] || [];
+        const lvl = OS.autonomy_levels[auto];
+        out.textContent = `# Brandhive Scoped Context (${task} · Level ${lvl.level} ${lvl.name})\n# Loaded slices: ${slices.join(', ')}\n\n- Brand: Brandhive (Southern African Commercial Trade House / Principal Supply Group)\n- Autonomy: ${lvl.description}\n- Tokens: #F2EFE7 canvas | #131313 ink | #FF5C35 CTA (<=25%) | #A9C8FF ops | #FFE66C signal\n- Type: Inter (leading 0.90) + JetBrains Mono (uppercase metadata)\n- Motion: cubic-bezier(0.2, 0.85, 0.2, 1) — zero bounce`;
+      }
+    }
+    function copyAiOutput() { copyText(document.getElementById('ai-code-output').textContent, 'AI instructions copied'); }
+
+    // Prompt Starters
+    function renderPromptStarters() {
+      const el = document.getElementById('prompt-starters-list');
+      el.innerHTML = OS.prompt_starters.map((p, idx) => `
+        <div class="card-cream p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-[740px]">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-[#131313] text-[#f2efe7] font-mono text-[10px] uppercase">${p.category}</span>
+              <span class="font-medium text-sm">${p.title}</span>
+            </div>
+            <p class="text-xs text-[#4b4843] leading-relaxed">${p.prompt}</p>
+          </div>
+          <button onclick="copyPromptStarter(${idx})" class="pill-btn pill-btn-dark shrink-0">Copy</button>
+        </div>
+      `).join('');
+    }
+    function copyPromptStarter(idx) {
+      copyText(OS.prompt_starters[idx].prompt, `Copied "${OS.prompt_starters[idx].title}"`);
+    }
+
+    // Mobile drawer
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => sidebar.classList.remove('-translate-x-full'));
+    document.getElementById('mobile-close-btn').addEventListener('click', () => sidebar.classList.add('-translate-x-full'));
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.add('-translate-x-full')));
+
+    // Scroll-spy
+    const navLinks = [...document.querySelectorAll('.sidebar-link')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    document.querySelectorAll('.section-anchor').forEach(s => observer.observe(s));
+
+    // Load live brandhive-os.json if served over HTTP, else use fallback
+    fetch('./brandhive-os.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && data.tokens && data.prompt_starters) {
+          OS = data;
+          document.getElementById('sot-status').textContent = `brandhive-os.json v${data.version} (live)`;
+        }
+        renderAll();
+      })
+      .catch(() => renderAll());
+  </script>
+</body>
+</html>

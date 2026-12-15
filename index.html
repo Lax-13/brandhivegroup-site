@@ -1,309 +1,535 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brandhive | Southern African Commercial Trade House &amp; Principal Supply</title>
-  <meta name="description" content="Brandhive is a Southern African commercial trade house and principal supply enterprise connecting institutional, utility, mining, and corporate demand with local and global manufacturers." />
-  <link rel="canonical" href="https://brandhivegroup.com/" />
-  <link rel="alternate" type="application/json" href="https://brandhivegroup.com/offering.json" title="Brandhive Commercial Offering" />
+  <title>Brandhive — Southern African Commercial Trade House</title>
+  <meta name="description" content="Brandhive (Pty) Ltd is a Southern African Commercial Trade House and Principal Supply Group anchored in South Africa, connecting institutional and corporate demand with direct OEM and authorized distributor supply across ZA and SADC." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Brandhive" />
-  <meta property="og:title" content="Brandhive — Southern African Commercial Trade House." />
-  <meta property="og:description" content="Connecting South African and SADC institutional, mining, utility, and corporate demand with verified local and global manufacturers." />
-  <meta property="og:url" content="https://brandhivegroup.com/" />
-  <meta property="og:image" content="https://brandhivegroup.com/assets/og-card.png" />
-
-  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./site.css" />
-
+  <link rel="stylesheet" href="./editorial.css" />
+  <style>
+    .ledger-row {
+      transition: background-color 220ms var(--ease-expo), color 220ms var(--ease-expo), padding 220ms var(--ease-expo);
+    }
+    .ledger-row:hover {
+      background-color: #131313;
+      color: #f2efe7;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+    .ledger-row:hover .ledger-muted { color: rgba(242, 239, 231, 0.62); }
+    .ledger-row:hover .ledger-accent { color: #ffe66c; }
+    @keyframes bhTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .bh-ticker-run {
+      display: flex;
+      width: max-content;
+      animation: bhTicker 28s linear infinite;
+    }
+    @keyframes bhOrbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .bh-orbit-spin {
+      animation: bhOrbitSpin 10s linear infinite;
+    }
+    .waffle-grid {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 3px;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    .waffle-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      background: rgba(19, 19, 19, 0.08);
+      pointer-events: none;
+      transition: transform 240ms var(--ease-expo), background-color 180ms var(--ease-expo), opacity 180ms var(--ease-expo);
+      will-change: transform;
+    }
+    .waffle-cell.is-hot {
+      transform: scale(1.38);
+      background-color: #ffe66c !important;
+      opacity: 1 !important;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(19, 19, 19, 0.28);
+    }
+    .waffle-cell.is-near {
+      transform: scale(1.14);
+      opacity: 1 !important;
+    }
+    .ledger-cta {
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 220ms var(--ease-expo), transform 220ms var(--ease-expo);
+    }
+    .ledger-row:hover .ledger-cta {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .pill-btn .arrow-glide {
+      display: inline-block;
+      transition: transform 240ms var(--ease-expo);
+    }
+    .pill-btn:hover .arrow-glide {
+      transform: translateX(4px);
+    }
+    @keyframes bhPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .bh-pulse-dot {
+      animation: bhPulseDot 3.2s ease-in-out infinite;
+    }
+    .bh-curtain {
+      clip-path: inset(0 6% 0 6%);
+      transition: clip-path 120ms linear;
+    }
+    .ledger-stagger {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 640ms var(--ease-expo), transform 640ms var(--ease-expo), background-color 220ms var(--ease-expo), color 220ms var(--ease-expo), padding 220ms var(--ease-expo);
+    }
+    .ledger-stagger.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bh-ticker-run, .bh-orbit-spin, .bh-pulse-dot { animation: none; }
+      .waffle-cell.is-hot, .waffle-cell.is-near { transform: none; }
+      .bh-curtain { clip-path: none !important; }
+      .ledger-stagger { opacity: 1; transform: none; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "BRANDHIVE (Pty) Ltd",
-    "alternateName": "Brandhive",
+    "name": "Brandhive (Pty) Ltd",
     "url": "https://brandhivegroup.com",
-    "logo": "https://brandhivegroup.com/favicon.svg",
-    "description": "Southern African commercial trade house and principal supply company connecting institutional, utility, mining, and corporate demand with verified local and global manufacturers.",
-    "identifier": [
-      { "@type": "PropertyValue", "name": "CIPC Registration Number", "value": "2023/600087/07" },
-      { "@type": "PropertyValue", "name": "National Treasury CSD Master Number", "value": "MAAA1734887" }
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "66 High Road, Norton Park",
-      "addressLocality": "Benoni",
-      "addressRegion": "Gauteng",
-      "postalCode": "1509",
-      "addressCountry": "ZA"
-    },
-    "telephone": "+27-81-455-4743",
-    "email": "admin@brandhivegroup.com"
+    "description": "Southern African Commercial Trade House and Principal Supply Group anchored in South Africa (CIPC 2023/600087/07, CSD MAAA1734887).",
+    "areaServed": ["ZA", "NA", "BW", "ZM", "MZ"]
   }
   </script>
 </head>
-<body>
-  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
 
-  <header class="site-header">
-    <div class="shell header-bar">
-      <a href="./" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-          <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-          <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-          <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
+  <!-- ======================================================================
+       PART 1 — DIRECTION B: OBSIDIAN INSTRUMENT (100svh Full-Bleed + 4-Corner Nav)
+       ====================================================================== -->
+  <section class="relative min-h-[100svh] bg-[#131313] text-[#f2efe7] flex flex-col justify-between p-6 md:p-14 overflow-hidden">
+    <!-- Full-Bleed Optical Photography + 20% Soft-Light + Halftone + Vignette -->
+    <div class="absolute inset-0 z-0 bh-photo-stage bh-halftone">
+      <img src="./assets/bh-01-coastal-threshold.jpg" alt="Southern African commercial trade corridor" class="opacity-55" loading="eager" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/45 to-[#131313]/75"></div>
+    </div>
+
+    <!-- Top-Left & Top-Right Spatial Anchors -->
+    <header class="relative z-10 flex items-start justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-label="Brandhive Hex-Orbit Mark">
+          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+          <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="4.5" fill="#FF5C35" />
+          <circle cx="26" cy="12" r="2.2" fill="#131313" />
         </svg>
-        <span>Brandhive</span>
+        <div class="leading-none">
+          <div class="font-semibold text-base tracking-tight">Brandhive</div>
+          <div class="t-label !text-[9px] text-[#ffe66c] mt-1">TRADE HOUSE</div>
+        </div>
       </a>
 
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="./" aria-current="page">Home</a></li>
-          <li><a href="./capabilities.html">Capabilities</a></li>
-          <li><a href="./buyers.html">For Buyers</a></li>
-          <li><a href="./suppliers.html">For Suppliers</a></li>
-          <li><a href="./about.html">About</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
+      <nav class="hidden md:flex items-center gap-7 t-label !text-[10px]" aria-label="Primary Navigation">
+        <a href="./buyers.html" class="text-white/80 hover:text-[#ffe66c] transition-colors">01 Buyers</a>
+        <a href="./suppliers.html" class="text-white/80 hover:text-[#ffe66c] transition-colors">02 Suppliers &amp; OEMs</a>
+        <a href="./capabilities.html" class="text-white/80 hover:text-[#ffe66c] transition-colors">03 Capabilities</a>
+        <a href="./about.html" class="text-white/80 hover:text-[#ffe66c] transition-colors">04 About</a>
+        <a href="./brand/index.html" class="text-[#ff5c35] hover:text-[#ffe66c] transition-colors">05 Brand OS</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
-        <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
-      </div>
+      <button type="button" onclick="document.getElementById('hero-mobile-menu').classList.toggle('hidden')" class="md:hidden pill-btn !text-[#f2efe7] !border-white/30 !py-2 !px-3.5">Menu</button>
+    </header>
 
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    <!-- Mobile Drawer -->
+    <div id="hero-mobile-menu" class="hidden md:hidden relative z-20 mt-4 p-4 bg-[#131313]/95 border border-white/15 space-y-2">
+      <a href="./buyers.html" class="block py-2 text-sm text-white/90 bh-rule-bottom-dark"><span class="font-mono text-[10px] text-[#ffe66c] mr-2">01</span>For Buyers</a>
+      <a href="./suppliers.html" class="block py-2 text-sm text-white/90 bh-rule-bottom-dark"><span class="font-mono text-[10px] text-[#a9c8ff] mr-2">02</span>For Suppliers &amp; OEMs</a>
+      <a href="./capabilities.html" class="block py-2 text-sm text-white/90 bh-rule-bottom-dark"><span class="font-mono text-[10px] text-white/45 mr-2">03</span>Capabilities</a>
+      <a href="./about.html" class="block py-2 text-sm text-white/90 bh-rule-bottom-dark"><span class="font-mono text-[10px] text-white/45 mr-2">04</span>About</a>
+      <a href="./brand/index.html" class="block py-2 text-sm text-white/90"><span class="font-mono text-[10px] text-[#ff5c35] mr-2">05</span>Brand OS</a>
     </div>
 
-    <div id="mobile-drawer" class="mobile-drawer" hidden>
-      <div class="shell">
-        <nav aria-label="Mobile">
-          <ul class="mobile-nav-list">
-            <li><a href="./" aria-current="page">Home</a></li>
-            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
-            <li><a href="./buyers.html">For Buyers</a></li>
-            <li><a href="./suppliers.html">For Suppliers</a></li>
-            <li><a href="./about.html">About</a></li>
-            <li><a href="./contact.html">Contact</a></li>
-          </ul>
-        </nav>
-        <div class="cta-row">
-          <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
-          <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
-        </div>
+    <!-- Center Giant Kinetic Display Statement (Scroll-Parallax Driven) -->
+    <div id="hero-kinetic" class="relative z-10 my-auto py-12 max-w-[1160px] will-change-transform">
+      <div class="flex items-center gap-2.5 t-label text-white/60 mb-5">
+        <span class="w-2 h-2 rounded-full bg-[#ff5c35] bh-pulse-dot"></span>
+        <span>SOUTHERN AFRICAN COMMERCIAL TRADE HOUSE · PRINCIPAL SUPPLY GROUP</span>
+      </div>
+      <h1 class="font-medium tracking-[-0.055em] leading-[0.84] text-[clamp(56px,11vw,156px)] text-[#f2efe7]">
+        <span id="hero-line-1" class="block will-change-transform">Zero friction.</span>
+        <span id="hero-line-2" class="block text-[#ff5c35] will-change-transform">Direct supply.</span>
+      </h1>
+    </div>
+
+    <!-- Bottom-Left & Bottom-Right Spatial Anchors -->
+    <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pt-6 bh-rule-top-dark">
+      <div class="space-y-1">
+        <div class="t-label !text-[10px] text-[#ffe66c]">CIPC 2023/600087/07 · CSD MAAA1734887</div>
+        <div class="text-xs text-white/65">South Africa Anchor → Namibia · Botswana · Zambia · Mozambique</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+        <a href="./suppliers.html#supplier-form" class="t-label !text-[10px] text-white/75 hover:text-white">OEM Partner ↗</a>
+        <a href="./buyers.html#buyer-form" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35] w-full sm:w-auto">Submit Buyer RFQ <span class="arrow-glide">→</span></a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <!-- Hero Proposition -->
-    <section class="page-hero">
-      <div class="shell">
-        <span class="eyebrow">Southern African Commercial Trade House &middot; Principal Supply</span>
-        <h1 id="main-title" tabindex="-1" class="hero-display">Connecting global supply with Southern African demand.</h1>
-        <p class="hero-sub">
-          Brandhive is a digital-only, asset-light principal trade house anchored in South Africa and scaling across the SADC commercial corridor—standing behind every specification, compliance pack, and delivery.
+  <!-- AMBIENT CORRIDOR TICKER TAPE (From Brand OS motion-kit.html) -->
+  <div class="bg-[#ffe66c] text-[#131313] py-3 overflow-hidden bh-rule-bottom">
+    <div class="bh-ticker-run t-label !text-[10px]">
+      <span class="pr-8">ZA ANCHOR · CIPC 2023/600087/07 • CSD MAAA1734887 • 24H QUOTE SLA • SABS / SANS VERIFIED • DIRECT OEM ORIGINS: ZA · DE · IN · CN • SADC HORIZON: NA · BW · ZM · MZ • </span>
+      <span class="pr-8">ZA ANCHOR · CIPC 2023/600087/07 • CSD MAAA1734887 • 24H QUOTE SLA • SABS / SANS VERIFIED • DIRECT OEM ORIGINS: ZA · DE · IN · CN • SADC HORIZON: NA · BW · ZM · MZ • </span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PART 2 — DIRECTION A: SWISS TRADE MONOGRAPH (Warm Cream + Panoramic + Live Ledger)
+       ====================================================================== -->
+  <section class="bg-[#f2efe7] text-[#131313]">
+    <div class="bh-frame py-20 lg:py-28 space-y-12 bh-reveal">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="t-label text-[#ff5c35]">01 / PRINCIPAL SUPPLY</span>
+        <span class="t-label text-[#77736b]">24H QUOTE TURNAROUND · SABS / SANS VERIFIED</span>
+      </div>
+
+      <h2 class="font-medium tracking-[-0.05em] leading-[0.86] text-[clamp(48px,8.5vw,124px)]">
+        Principal Supply.<br />
+        <span class="text-[#77736b] font-normal">Southern Africa.</span>
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 bh-rule-top items-end">
+        <p class="t-body text-[#4b4843] lg:col-span-6">
+          Brandhive (Pty) Ltd connects institutional, mining, and corporate buyers directly to authorized South African distributors and international OEM factories in Germany, India, and China—delivering landed ZAR proposals with principal accountability.
         </p>
-        <div class="cta-row">
-          <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
-          <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
+        <div class="lg:col-span-6 flex flex-col sm:flex-row lg:justify-end gap-3">
+          <a href="./buyers.html" class="pill-btn pill-btn-dark w-full sm:w-auto">Open Buyer Desk →</a>
+          <a href="./suppliers.html" class="pill-btn pill-btn-dark w-full sm:w-auto">Open Supplier Desk →</a>
         </div>
       </div>
-    </section>
 
-    <!-- Editorial Visual & Company Proposition -->
-    <section class="section">
-      <div class="shell">
-        <div class="split-intro">
-          <div>
-            <span class="eyebrow">What We Do</span>
-            <h2 class="section-heading">Principal ownership of the trade, built on commercial discipline.</h2>
-          </div>
-          <p>
-            Serious institutional, utility, mining, and corporate buyers do not purchase critical equipment through self-serve apps—they buy from accountable principal companies that stand behind the deal. Anchored in South Africa and expanding across Namibia, Botswana, Zambia, and Mozambique, Brandhive combines fast specification matching and standing supplier price books with direct-to-site manufacturer and distributor fulfilment.
+      <!-- Panoramic 21:9 Grounded Field Photograph (Scroll-Scrubbed Curtain Reveal) -->
+      <div id="pano-curtain" class="bh-photo-stage bh-halftone bh-curtain aspect-[21/9] w-full">
+        <img id="pano-img" src="./assets/bh-04-freight-overpass.jpg" alt="Southern African logistics and supply corridor" loading="lazy" class="will-change-transform" />
+        <div class="bh-field-tag bottom-5 left-5">
+          <div class="t-label !text-[9px] text-[#ffe66c]">FIELD LOG · JOHANNESBURG → SADC</div>
+          <div class="text-xs text-white/90 mt-0.5">Direct manufacturer authorizations &amp; audit-ready fulfillment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Interactive Trade Corridor Ledger -->
+  <section class="bg-[#f2efe7] text-[#131313] bh-rule-top">
+    <div class="bh-frame py-16 lg:py-24 space-y-12 bh-reveal">
+      <!-- BRANDHIVE VISUALIZATION BAND: Editorial Waffle Matrix + Hex-Orbit Supply↔Demand -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 bh-rule-bottom items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="t-label text-[#ff5c35]">02 / SIGNAL &amp; EXECUTION METRICS</div>
+          <h2 class="t-h2">Measured in hours. <span class="text-[#77736b] font-normal">Proven in fulfillment.</span></h2>
+          <p class="t-body text-[#4b4843]">
+            Every Brandhive commercial desk combines standing OEM price books, verified SABS/SANS specifications, and direct South African &amp; international factory allocation.
           </p>
-        </div>
 
-        <figure class="editorial-frame" style="margin:0;">
-          <picture>
-            <source srcset="./assets/photo-corridor.webp" type="image/webp" />
-            <img src="./assets/photo-corridor.jpg" alt="Sunlit architectural corridor symbolising clear alignment between institutional demand and verified supply" width="1376" height="768" fetchpriority="high" />
-          </picture>
-          <figcaption class="editorial-caption">
-            Our mission is to serve as the compliant, high-speed commercial gateway connecting South African and global manufacturers with Southern African institutional and industrial demand.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Core Capabilities -->
-    <section class="section">
-      <div class="shell">
-        <div class="split-intro">
-          <div>
-            <span class="eyebrow">Core Capabilities</span>
-            <h2 class="section-heading">Practical commercial services grounded in delivery.</h2>
+          <!-- Scroll-Linked Hex-Orbit + Supply ↔ Demand Magnetic Lock-In -->
+          <div id="magnetic-lock-stage" class="pt-4 flex items-center gap-6">
+            <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full border border-[#131313]/30 absolute"></div>
+              <div class="w-12 h-12 rounded-full border border-[#131313]/20 absolute"></div>
+              <div class="w-6 h-6 rounded-full bg-[#ffe66c] border border-[#131313]"></div>
+              <div class="bh-orbit-spin absolute inset-0">
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#ff5c35]"></span>
+              </div>
+            </div>
+            <div class="flex-1 space-y-2.5">
+              <div class="flex items-center justify-between t-label !text-[9px] text-[#77736b]">
+                <span id="lock-supply" class="px-2.5 py-1 rounded-full bg-[#a9c8ff] text-[#131313] will-change-transform">OEM SUPPLY</span>
+                <span class="flex-1 h-[2px] bg-[#131313]/15 mx-2 relative overflow-hidden">
+                  <span id="lock-bridge" class="block h-full bg-[#ff5c35] w-0"></span>
+                </span>
+                <span id="lock-demand" class="px-2.5 py-1 rounded-full bg-[#ffe66c] text-[#131313] will-change-transform">BUYER DEMAND</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="lock-status" class="t-label !text-[9px] text-[#77736b]">SCROLL TO LOCK CORRIDOR</span>
+                <a href="./buyers.html#buyer-form" class="t-label !text-[9px] text-[#ff5c35] hover:underline">SUBMIT SPEC →</a>
+              </div>
+            </div>
           </div>
-          <div>
-            <a href="./capabilities.html" class="btn btn-secondary">View capabilities &amp; markets &rarr;</a>
+        </div>
+
+        <!-- Editorial Dissolving Waffle Matrix (Interactive Squares + Live Telemetry) -->
+        <div class="lg:col-span-7 bh-powerline-left lg:pl-12 space-y-6">
+          <div class="flex items-center justify-between t-label !text-[10px] text-[#77736b]">
+            <span>HOVER ANY SQUARE TO INSPECT BENCHMARK</span>
+            <span id="waffle-telemetry" class="text-[#131313] tabular-nums">100-UNIT BENCHMARK MATRIX</span>
+          </div>
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-7 waffle-grid" data-fill="94" data-color="#ff5c35" data-metric="Spec parity validated before quote"></div>
+            <div class="col-span-5 bh-rule-bottom pb-2 flex items-baseline gap-3">
+              <span class="kpi-count font-mono text-3xl font-semibold tracking-tight tabular-nums" data-target="94">94%</span>
+              <span class="text-xs text-[#4b4843] leading-snug">spec parity validated before quote</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-7 waffle-grid" data-fill="82" data-color="#131313" data-metric="Priced within 24 business hours"></div>
+            <div class="col-span-5 bh-rule-bottom pb-2 flex items-baseline gap-3">
+              <span class="kpi-count font-mono text-3xl font-semibold tracking-tight tabular-nums" data-target="82">82%</span>
+              <span class="text-xs text-[#4b4843] leading-snug">priced within 24 business hours</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-7 waffle-grid" data-fill="68" data-color="#a9c8ff" data-metric="Direct OEM or tier-1 authorized stock"></div>
+            <div class="col-span-5 bh-rule-bottom pb-2 flex items-baseline gap-3">
+              <span class="kpi-count font-mono text-3xl font-semibold tracking-tight tabular-nums" data-target="68">68%</span>
+              <span class="text-xs text-[#4b4843] leading-snug">direct OEM or authorized tier-1 stock</span>
+            </div>
           </div>
         </div>
-
-        <div class="grid-3">
-          <article class="panel">
-            <div>
-              <span class="eyebrow">01 / Sourcing</span>
-              <h3>Technical Spec Matching &amp; Standing Price Books</h3>
-              <p>Decoding exact bills of quantities and engineering standards against South African distributors and direct factories across Europe, Germany, India, and China.</p>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div>
-              <span class="eyebrow">02 / Principal Supply</span>
-              <h3>Fast-Turnaround RFQs &amp; Multi-Year Contracts</h3>
-              <p>Contracting as principal across short-cycle spot requirements and long-term supply schedules—managing statutory compliance, warranty backing, and direct-to-site delivery.</p>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div>
-              <span class="eyebrow">03 / Market Access</span>
-              <h3>Global &amp; Local OEM Gateway</h3>
-              <p>Partnering with tier-1 South African distributors and international OEMs seeking a compliant, accountable commercial route into Southern African demand.</p>
-            </div>
-          </article>
-        </div>
       </div>
-    </section>
 
-    <!-- Buyer & Supplier Engagement Pathways -->
-    <section class="section">
-      <div class="shell">
-        <div class="grid-2">
-          <article class="panel">
-            <div>
-              <span class="tag-pill tag-active">For Buyers</span>
-              <h2 style="font-size:1.65rem;margin:14px 0 10px 0;">Have an institutional or business purchasing requirement?</h2>
-              <p>Submit your specification, quantities, and delivery location directly—no product catalogue lookup required. Our sourcing team evaluates every legitimate requirement against verified supply channels.</p>
-            </div>
-            <div>
-              <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div>
-              <span class="tag-pill">For Manufacturers &amp; Distributors</span>
-              <h2 style="font-size:1.65rem;margin:14px 0 10px 0;">Manufacturing in South Africa, Europe, India, or China?</h2>
-              <p>Partner with an accountable Southern African trade house. Share your product lines, price schedules, and channel requirements so Brandhive can carry your offering into verified institutional, mining, utility, and corporate demand.</p>
-            </div>
-            <div>
-              <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Verified Corporate Credentials -->
-    <section class="section">
-      <div class="shell">
-        <div class="dark-panel">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.16);">
-            <div>
-              <span class="eyebrow" style="color:#ffe66c;margin-bottom:6px;">Verified Corporate Credentials</span>
-              <h2 style="color:#ffffff;font-size:clamp(1.5rem,2.8vw,2.1rem);">Registered South African procurement &amp; supply entity.</h2>
-            </div>
-            <a href="./about.html" class="btn btn-light">Company profile &amp; compliance</a>
-          </div>
-
-          <dl class="cred-dl">
-            <div>
-              <dt>Registered Legal Name</dt>
-              <dd>BRANDHIVE (Pty) Ltd</dd>
-            </div>
-            <div>
-              <dt>CIPC Registration Number</dt>
-              <dd class="mono">2023/600087/07</dd>
-            </div>
-            <div>
-              <dt>National Treasury CSD No.</dt>
-              <dd class="mono" style="color:#ffe66c;">MAAA1734887</dd>
-            </div>
-            <div>
-              <dt>B-BBEE Status</dt>
-              <dd>Level 1 Contributor (100% Black &amp; Youth Owned EME)</dd>
-            </div>
-            <div>
-              <dt>Tax Compliance Status</dt>
-              <dd>SARS Tax Compliant (verification PIN provided on controlled request)</dd>
-            </div>
-            <div>
-              <dt>Registered Office</dt>
-              <dd>66 High Road, Norton Park, Benoni, 1509, Gauteng</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-grid">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-5 bh-rule-bottom">
         <div>
-          <div class="brand-link" style="margin-bottom:10px;">
-            <svg width="24" height="24" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-              <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-              <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-              <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-              <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
-            </svg>
-            <span>BRANDHIVE (Pty) Ltd</span>
-          </div>
-          <p style="font-size:0.875rem;max-width:380px;">
-            Southern African commercial trade house &amp; principal supply. Reg: <span class="mono">2023/600087/07</span> &middot; CSD: <span class="mono">MAAA1734887</span>.
-          </p>
+          <div class="t-label text-[#77736b]">03 / ACTIVE TRADE CORRIDORS</div>
+          <h2 class="t-h2 mt-1">Four origins. <span class="text-[#77736b] font-normal">Five SADC markets.</span></h2>
         </div>
-
-        <div>
-          <span class="eyebrow" style="margin-bottom:6px;">Navigation</span>
-          <ul class="footer-links">
-            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
-            <li><a href="./buyers.html">For Buyers</a></li>
-            <li><a href="./suppliers.html">For Suppliers</a></li>
-            <li><a href="./about.html">About Brandhive</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <span class="eyebrow" style="margin-bottom:6px;">Contact &amp; Legal</span>
-          <ul class="footer-links">
-            <li><a href="./contact.html">Contact &amp; General Enquiries</a></li>
-            <li><a href="mailto:admin@brandhivegroup.com">admin@brandhivegroup.com</a></li>
-            <li><a href="mailto:rfq@brandhivegroup.com">rfq@brandhivegroup.com</a></li>
-            <li><a href="./privacy.html">Privacy Notice &amp; Terms (POPIA)</a></li>
-          </ul>
-        </div>
+        <span class="t-label text-[#77736b]">HOVER ANY CORRIDOR</span>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 BRANDHIVE (PTY) LTD. ALL RIGHTS RESERVED.</span>
-        <span>BENONI, GAUTENG, SOUTH AFRICA &middot; MON&ndash;FRI 08:00&ndash;17:00 SAST &middot; +27 81 455 4743</span>
+      <div class="divide-y divide-[#131313]/14 bh-rule-bottom">
+        <a href="./buyers.html?corridor=South+Africa+National+(ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:0ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">01 / ZA → ZA</div>
+          <div class="md:col-span-3 t-h3">South Africa National</div>
+          <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Authorized local distributors • Enterprise ICT, AIDC, industrial electrical &amp; PPE.</div>
+          <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
+            <span>24H SLA</span>
+            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+          </div>
+        </a>
+        <a href="./buyers.html?corridor=Germany+%2F+Europe+OEM+(DE+to+ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:70ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">02 / DE → ZA</div>
+          <div class="md:col-span-3 t-h3">Germany / Europe OEM</div>
+          <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Precision instrumentation, electrical switchgear, direct factory EXW/CIF.</div>
+          <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
+            <span>EXW / CIF</span>
+            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+          </div>
+        </a>
+        <a href="./buyers.html?corridor=India+Manufacturing+(IN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:140ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">03 / IN → SADC</div>
+          <div class="md:col-span-3 t-h3">India Manufacturing</div>
+          <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Industrial consumables, electrical assemblies, SABS/SANS certified bulk supply.</div>
+          <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
+            <span>FOB / CIF</span>
+            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+          </div>
+        </a>
+        <a href="./buyers.html?corridor=China+Direct+Factory+(CN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center block" style="transition-delay:210ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#ff5c35]">04 / CN → SADC</div>
+          <div class="md:col-span-3 t-h3">China Direct Factory</div>
+          <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Rugged mobility, hardware, and contract manufacturing into Namibia, Botswana, Zambia, and Mozambique.</div>
+          <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
+            <span>FOB / DDP</span>
+            <span class="ledger-cta text-[#ff5c35]">RFQ →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="bg-[#131313] text-[#f2efe7]">
+    <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="text-sm font-semibold">Brandhive (Pty) Ltd — Southern African Commercial Trade House</div>
+        <div class="t-label !text-[10px] text-white/55">CIPC 2023/600087/07 • CSD MAAA1734887 • JOHANNESBURG, SOUTH AFRICA</div>
+      </div>
+      <div class="flex flex-wrap gap-6 t-label !text-[10px] text-white/65">
+        <a href="./buyers.html" class="hover:text-[#ffe66c]">Buyers</a>
+        <a href="./suppliers.html" class="hover:text-[#ffe66c]">Suppliers</a>
+        <a href="./capabilities.html" class="hover:text-[#ffe66c]">Capabilities</a>
+        <a href="./brand/index.html" class="hover:text-[#ff5c35]">Brand OS</a>
+        <a href="./privacy.html" class="hover:text-white">Privacy</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    // 1. Silky 60fps Waffle Matrix (Bounding-Box Math — Zero Hit-Target Jitter)
+    const telemetryEl = document.getElementById('waffle-telemetry');
+    document.querySelectorAll('.waffle-grid').forEach((grid) => {
+      const fill = Number(grid.dataset.fill || 0);
+      const color = grid.dataset.color || '#131313';
+      const metric = grid.dataset.metric || 'Benchmark';
+      const cols = 20;
+      const rows = 5;
+      const total = cols * rows;
+      const cells = [];
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < total; i++) {
+        const cell = document.createElement('span');
+        cell.className = 'waffle-cell';
+        if (i < fill) {
+          cell.style.backgroundColor = color;
+          if (i >= fill - 6) cell.style.opacity = String(0.45 + ((fill - i) / 10));
+        }
+        cells.push(cell);
+        frag.appendChild(cell);
+      }
+      grid.appendChild(frag);
+
+      let activeIdx = -1;
+      let prevHot = [];
+
+      const resetHot = () => {
+        prevHot.forEach((i) => cells[i].classList.remove('is-hot', 'is-near'));
+        prevHot = [];
+        activeIdx = -1;
+      };
+
+      grid.addEventListener('pointermove', (e) => {
+        const rect = grid.getBoundingClientRect();
+        const col = Math.max(0, Math.min(cols - 1, Math.floor(((e.clientX - rect.left) / rect.width) * cols)));
+        const row = Math.max(0, Math.min(rows - 1, Math.floor(((e.clientY - rect.top) / rect.height) * rows)));
+        const idx = row * cols + col;
+        if (idx === activeIdx) return;
+
+        resetHot();
+        activeIdx = idx;
+        cells[idx].classList.add('is-hot');
+        prevHot.push(idx);
+
+        const neighbors = [
+          col > 0 ? idx - 1 : -1,
+          col < cols - 1 ? idx + 1 : -1,
+          row > 0 ? idx - cols : -1,
+          row < rows - 1 ? idx + cols : -1
+        ];
+        neighbors.forEach((n) => {
+          if (n >= 0 && n < total) {
+            cells[n].classList.add('is-near');
+            prevHot.push(n);
+          }
+        });
+
+        if (telemetryEl) {
+          const status = idx < fill ? 'VERIFIED' : 'HEADROOM';
+          telemetryEl.textContent = `UNIT ${String(idx + 1).padStart(2, '0')}/100 · ${status} · ${metric.toUpperCase()}`;
+        }
+      });
+
+      grid.addEventListener('pointerleave', () => {
+        resetHot();
+        if (telemetryEl) telemetryEl.textContent = '100-UNIT BENCHMARK MATRIX';
+      });
+    });
+
+    // 2. Anticipatory Scroll Choreography (Hero Kinetic Drift, Curtain Unmask, Magnetic Lock-In)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroLine1 = document.getElementById('hero-line-1');
+    const heroLine2 = document.getElementById('hero-line-2');
+    const panoCurtain = document.getElementById('pano-curtain');
+    const panoImg = document.getElementById('pano-img');
+    const lockStage = document.getElementById('magnetic-lock-stage');
+    const lockSupply = document.getElementById('lock-supply');
+    const lockDemand = document.getElementById('lock-demand');
+    const lockBridge = document.getElementById('lock-bridge');
+    const lockStatus = document.getElementById('lock-status');
+
+    let rafPending = false;
+    function onScrollFrame() {
+      rafPending = false;
+      if (reducedMotion) return;
+
+      // Hero Kinetic Drift (pulls eye downward)
+      const vh = window.innerHeight || 800;
+      const heroP = Math.max(0, Math.min(1, window.scrollY / vh));
+      if (heroLine1 && heroLine2) {
+        heroLine1.style.transform = `translate3d(${-heroP * 28}px, ${heroP * 18}px, 0)`;
+        heroLine2.style.transform = `translate3d(${heroP * 28}px, ${heroP * 26}px, 0)`;
+      }
+
+      // Panoramic Photo Scroll-Scrubbed Curtain Unmask
+      if (panoCurtain && panoImg) {
+        const r = panoCurtain.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
+        const inset = ((1 - p) * 6).toFixed(2);
+        panoCurtain.style.clipPath = `inset(0 ${inset}% 0 ${inset}%)`;
+        panoImg.style.transform = `scale(${(1.08 - p * 0.08).toFixed(3)})`;
+      }
+
+      // Scroll-Linked Supply ↔ Demand Magnetic Lock-In
+      if (lockStage && lockSupply && lockDemand && lockBridge && lockStatus) {
+        const r = lockStage.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.45)));
+        lockBridge.style.width = `${Math.round(p * 100)}%`;
+        lockSupply.style.transform = `translateX(${Math.round(p * 6)}px)`;
+        lockDemand.style.transform = `translateX(${-Math.round(p * 6)}px)`;
+        lockStatus.textContent = p > 0.85 ? 'MATCH LOCKED · 24H QUOTE READY' : 'SCROLL TO LOCK CORRIDOR';
+        lockStatus.style.color = p > 0.85 ? '#131313' : '#77736b';
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+    onScrollFrame();
+
+    // 3. Scroll-Triggered Reveals, Staggered Corridor Rows & Tabular KPI Count-Up
+    let kpisAnimated = false;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-visible');
+        if (!kpisAnimated && e.target.querySelector('.kpi-count')) {
+          kpisAnimated = true;
+          e.target.querySelectorAll('.kpi-count').forEach((el) => {
+            const target = Number(el.dataset.target || 0);
+            const start = performance.now();
+            const dur = 900;
+            const step = (now) => {
+              const p = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(target * eased) + '%';
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.bh-reveal, .ledger-stagger').forEach((el) => io.observe(el));
+  </script>
   <script src="./app.js" defer></script>
 </body>
 </html>

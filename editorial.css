@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Brandhive Editorial v3.0 — Transcript-Grounded Design System
+   Implements:
+   - Strict 6-Hierarchy Type System (Label 11px · Body 14px · H3 24px · H2 48px · H1 84px · H0 160px+)
+   - Golden Canon Power Lines & Open Editorial Bands (Zero Generic Rounded Boxes)
+   - 20% Soft-Light Warm Color Cohesion + Halftone Field Overlays
+   - Calibrated Expo Motion (cubic-bezier(0.2, 0.85, 0.2, 1)) — Zero Bounce
+   ========================================================================== */
+
+:root {
+  --ease-expo: cubic-bezier(0.2, 0.85, 0.2, 1);
+  --rule-light: rgba(19, 19, 19, 0.14);
+  --rule-dark: rgba(242, 239, 231, 0.14);
+}
+
+/* Strict 6-Hierarchy Type Scale (Bold >=2x jumps; body/labels stay identical on mobile) */
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.62;
+  max-width: 58ch; /* Fixed readable prose measure */
+}
+
+.t-h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.t-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6.8vw, 88px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.t-h0 {
+  font-family: var(--font-display);
+  font-size: clamp(96px, 15vw, 200px);
+  font-weight: 500;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Architectural Container — 60px desktop outer margins, 20px mobile */
+.bh-frame {
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 1024px) {
+  .bh-frame {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+}
+
+/* Hairline Architectural Rules & Power Lines */
+.bh-rule-top { border-top: 1px solid var(--rule-light); }
+.bh-rule-bottom { border-bottom: 1px solid var(--rule-light); }
+.bh-rule-top-dark { border-top: 1px solid var(--rule-dark); }
+.bh-rule-bottom-dark { border-bottom: 1px solid var(--rule-dark); }
+
+@media (min-width: 1024px) {
+  .bh-powerline-left { border-left: 1px solid var(--rule-light); }
+  .bh-powerline-left-dark { border-left: 1px solid var(--rule-dark); }
+}
+
+/* Natural Color Cohesion: 20% Soft-Light Warm Brand Overlay + Subtle Halftone */
+.bh-photo-stage {
+  position: relative;
+  overflow: hidden;
+  background: #131313;
+}
+
+.bh-photo-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 900ms var(--ease-expo);
+}
+
+.bh-photo-stage:hover img {
+  transform: scale(1.03);
+}
+
+.bh-photo-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ff5c35;
+  opacity: 0.2;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.bh-halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(242, 239, 231, 0.22) 1px, transparent 1px);
+  background-size: 6px 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Crisp Small Field Callout (CarbonOS: photography carries emotion; UI stays small & calm) */
+.bh-field-tag {
+  position: absolute;
+  z-index: 3;
+  background: rgba(19, 19, 19, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f2efe7;
+  border: 1px solid rgba(242, 239, 231, 0.16);
+  padding: 10px 14px;
+}
+
+/* Vertical Rotated Metadata (Operation #10 — follows reading flow upward) */
+.bh-vertical-meta {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Calibrated Expo Scroll Reveal (Zero Bounce) */
+.bh-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 720ms var(--ease-expo), transform 720ms var(--ease-expo);
+}
+
+.bh-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Architectural Form Inputs (Hairline Editorial, Not Bubbly SaaS) */
+.bh-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(19, 19, 19, 0.28);
+  padding: 10px 0;
+  font-size: 14px;
+  color: #131313;
+  border-radius: 0;
+  transition: border-color 220ms var(--ease-expo);
+}
+
+.bh-input:focus {
+  outline: none;
+  border-bottom-color: #ff5c35;
+}
+
+.bh-input::placeholder {
+  color: #77736b;
+}

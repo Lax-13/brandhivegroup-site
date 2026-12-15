@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brandhive — 10 Expanded Trade House Components</title>
+  <meta name="description" content="Ten brand-new interactive Brandhive commercial components extending Brand OS v2.5 and Editorial v3.0." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./editorial.css" />
+  <style>
+    .toast { position: fixed; bottom: 24px; right: 24px; z-index: 100; background: #131313; color: #f2efe7; padding: 10px 18px; border-radius: 9999px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 220ms var(--ease-expo); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .chip-btn { padding: 6px 14px; border-radius: 9999px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(19,19,19,0.2); cursor: pointer; transition: all 180ms var(--ease-expo); }
+    .chip-btn.active { background: #131313; color: #ffe66c; border-color: #131313; }
+  </style>
+</head>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+
+  <header class="bg-[#131313] text-[#f2efe7] bh-rule-bottom-dark sticky top-0 z-50">
+    <div class="bh-frame h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+          <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+          <circle cx="18" cy="18" r="4.5" fill="#FF5C35" />
+          <circle cx="26" cy="12" r="2.2" fill="#131313" />
+        </svg>
+        <span class="font-semibold text-sm tracking-tight">Brandhive Expanded Components</span>
+      </a>
+      <nav class="flex items-center gap-5 t-label !text-[10px]">
+        <a href="./index.html" class="text-white/65 hover:text-white">Home</a>
+        <a href="./imagery.html" class="text-white/65 hover:text-[#ffe66c]">Poetic Imagery (10)</a>
+        <a href="./brand/index.html" class="text-[#ff5c35]">Brand OS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bh-frame py-14 md:py-20 space-y-24">
+
+    <section class="space-y-4 pb-10 bh-rule-bottom">
+      <div class="t-label text-[#ff5c35]">10 NEW COMMERCIAL &amp; EDITORIAL INSTRUMENTS</div>
+      <h1 class="t-h1">Expanded toolkit.<br /><span class="text-[#77736b] font-normal">Built for real trade.</span></h1>
+      <p class="t-body text-[#4b4843]">Ten net-new interactive Brandhive components—zero duplicates of the home page. Every specimen is live, hairline-ruled, and ready to copy.</p>
+    </section>
+
+    <!-- 01. INTERACTIVE LANDED-COST ZAR ESTIMATOR -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">01 / COMMERCIAL CALCULATOR</span><h2 class="t-h3 mt-0.5">Landed ZAR Corridor Estimator</h2></div>
+        <button onclick="copyComp('nc-01')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-01" class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-4 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block t-label text-[#77736b] mb-1">Unit Factory / Dist. Price (ZAR)</label>
+              <input id="est-unit" type="number" value="18500" min="100" step="500" class="bh-input font-mono tabular-nums" />
+            </div>
+            <div>
+              <label class="block t-label text-[#77736b] mb-1">Quantity (Units)</label>
+              <input id="est-qty" type="number" value="20" min="1" class="bh-input font-mono tabular-nums" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setEstCorridor(0.04, 'ZA Local National (+4% freight)', this)" class="chip-btn active">ZA Local</button>
+            <button onclick="setEstCorridor(0.14, 'DE → ZA Air/Sea + Duty (+14%)', this)" class="chip-btn">DE → ZA</button>
+            <button onclick="setEstCorridor(0.11, 'IN → SADC CIF + Clearing (+11%)', this)" class="chip-btn">IN → SADC</button>
+            <button onclick="setEstCorridor(0.13, 'CN → SADC FOB + Duties (+13%)', this)" class="chip-btn">CN → SADC</button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 space-y-3">
+          <div id="est-label" class="t-label !text-[10px] text-[#ffe66c]">ZA LOCAL NATIONAL (+4% FREIGHT)</div>
+          <div id="est-total" class="font-mono text-4xl font-semibold tabular-nums">R 384,800</div>
+          <div class="text-xs text-white/60">Indicative landed ZAR (ex VAT). Formal quote confirmed within 24h.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. SABS / SANS SPEC PARITY CHECKLIST -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">02 / COMPLIANCE GATE</span><h2 class="t-h3 mt-0.5">SABS / SANS Spec Parity Verifier</h2></div>
+        <button onclick="copyComp('nc-02')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-02" class="space-y-4">
+        <div class="flex items-center justify-between t-label !text-[10px]">
+          <span class="text-[#77736b]">PRE-SUBMISSION QUALITY CHECK</span>
+          <span id="parity-badge" class="px-3 py-1 rounded-full bg-[#131313] text-[#ffe66c] tabular-nums">3 / 4 VERIFIED</span>
+        </div>
+        <div class="divide-y divide-[#131313]/14 bh-rule-top bh-rule-bottom text-sm">
+          <label class="py-3.5 flex items-center justify-between gap-4 cursor-pointer"><span><input type="checkbox" checked class="parity-chk mr-3 accent-[#131313]" />OEM Technical Datasheet attached</span><span class="t-label !text-[10px] text-[#77736b]">REQUIRED</span></label>
+          <label class="py-3.5 flex items-center justify-between gap-4 cursor-pointer"><span><input type="checkbox" checked class="parity-chk mr-3 accent-[#131313]" />SABS / SANS / ISO compliance certificate verified</span><span class="t-label !text-[10px] text-[#77736b]">COMPLIANCE</span></label>
+          <label class="py-3.5 flex items-center justify-between gap-4 cursor-pointer"><span><input type="checkbox" checked class="parity-chk mr-3 accent-[#131313]" />30-day landed ZAR price validity confirmed</span><span class="t-label !text-[10px] text-[#77736b]">COMMERCIAL</span></label>
+          <label class="py-3.5 flex items-center justify-between gap-4 cursor-pointer"><span><input type="checkbox" class="parity-chk mr-3 accent-[#131313]" />Manufacturer Authorization Letter (MAF) on file</span><span class="t-label !text-[10px] text-[#ff5c35]">OPTIONAL / TENDER</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 3-STEP RFQ LIFECYCLE SCRUBBER -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">03 / PROCESS</span><h2 class="t-h3 mt-0.5">3-Step Principal Fulfillment Scrubber</h2></div>
+        <button onclick="copyComp('nc-03')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-03" class="space-y-6">
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setStep(0, this)" class="chip-btn active text-left !rounded-none !py-3">01 · Spec Logged</button>
+          <button onclick="setStep(1, this)" class="chip-btn text-left !rounded-none !py-3">02 · OEM Priced</button>
+          <button onclick="setStep(2, this)" class="chip-btn text-left !rounded-none !py-3">03 · Delivered</button>
+        </div>
+        <div id="step-stage" class="p-8 bg-[#131313] text-[#f2efe7] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <div id="step-tag" class="t-label !text-[10px] text-[#ffe66c]">HOUR 00–02 · JOHANNESBURG DESK</div>
+            <div id="step-title" class="t-h3">Requirement Logged &amp; Spec Validated</div>
+            <p id="step-desc" class="t-body text-white/70">Assigned a BH-BUY-* reference. Part numbers, SABS/SANS equivalence, and delivery corridor verified immediately.</p>
+          </div>
+          <span id="step-num" class="font-mono text-5xl font-semibold text-white/15 tabular-nums">01</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ORIGIN-FILTERABLE SUPPLY CATALOG -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">04 / CATALOG</span><h2 class="t-h3 mt-0.5">Origin-Filterable Supply Matrix</h2></div>
+        <button onclick="copyComp('nc-04')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-04" class="space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterCat('ALL', this)" class="chip-btn active">All Origins</button>
+          <button onclick="filterCat('ZA', this)" class="chip-btn">South Africa</button>
+          <button onclick="filterCat('DE', this)" class="chip-btn">Germany / EU</button>
+          <button onclick="filterCat('IN', this)" class="chip-btn">India</button>
+          <button onclick="filterCat('CN', this)" class="chip-btn">China</button>
+        </div>
+        <div id="cat-list" class="divide-y divide-[#131313]/14 bh-rule-top bh-rule-bottom"></div>
+      </div>
+    </section>
+
+    <!-- 05. DRAGGABLE BEFORE/AFTER OPTICAL COHESION COMPARATOR -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">05 / OPTICAL GRADE</span><h2 class="t-h3 mt-0.5">Before / After Soft-Light &amp; Halftone Comparator</h2></div>
+        <button onclick="copyComp('nc-05')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-05" class="space-y-3">
+        <div class="relative aspect-[21/9] w-full overflow-hidden bg-[#131313]">
+          <img src="./assets/photo-threshold.webp" alt="Raw photo" class="w-full h-full object-cover" />
+          <div id="comp-overlay" class="absolute inset-0 bh-photo-stage bh-halftone" style="clip-path: inset(0 50% 0 0);">
+            <img src="./assets/photo-threshold.webp" alt="Brandhive graded photo" class="w-full h-full object-cover" />
+          </div>
+          <div id="comp-line" class="absolute top-0 bottom-0 w-[2px] bg-[#ffe66c] pointer-events-none" style="left:50%"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#131313]/85 text-[#ffe66c] t-label !text-[9px]">BRANDHIVE GRADE (20% SOFT-LIGHT + HALFTONE)</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 bg-[#131313]/85 text-white/75 t-label !text-[9px]">RAW FRAME</span>
+        </div>
+        <input id="comp-slider" type="range" min="0" max="100" value="50" class="w-full accent-[#131313]" />
+      </div>
+    </section>
+
+    <!-- 06. INTERACTIVE INCOTERMS SPLIT BAR (EXW · FOB · CIF · DDP) -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">06 / TRADE TERMS</span><h2 class="t-h3 mt-0.5">Incoterms Responsibility Split</h2></div>
+        <button onclick="copyComp('nc-06')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-06" class="space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setInco(20, 'EXW — Factory Gate', 'OEM delivers at factory gate; Brandhive manages export, freight, customs & SADC delivery.', this)" class="chip-btn">EXW</button>
+          <button onclick="setInco(45, 'FOB — Load Port', 'OEM clears export & loads vessel; Brandhive manages ocean/air freight & ZA clearing.', this)" class="chip-btn">FOB</button>
+          <button onclick="setInco(70, 'CIF — Durban / Maputo Port', 'OEM covers freight & insurance to destination port; Brandhive clears & delivers inland.', this)" class="chip-btn active">CIF</button>
+          <button onclick="setInco(95, 'DDP — Delivered Duty Paid', 'Turnkey principal delivery directly to buyer site with all duties settled.', this)" class="chip-btn">DDP</button>
+        </div>
+        <div class="space-y-2">
+          <div class="h-3 w-full bg-[#131313]/10 flex overflow-hidden">
+            <div id="inco-oem" class="bg-[#a9c8ff] transition-all duration-300" style="width:70%"></div>
+            <div id="inco-bh" class="bg-[#ff5c35] transition-all duration-300" style="width:30%"></div>
+          </div>
+          <div class="flex justify-between t-label !text-[10px]">
+            <span id="inco-title" class="text-[#131313]">CIF — DURBAN / MAPUTO PORT</span>
+            <span class="text-[#77736b]">BLUE: OEM / SELLER · VERMILION: BRANDHIVE DESK</span>
+          </div>
+          <p id="inco-desc" class="text-xs text-[#4b4843]">OEM covers freight &amp; insurance to destination port; Brandhive clears &amp; delivers inland.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CREDENTIAL & STANDING VERIFICATION CARD -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">07 / GOVERNANCE</span><h2 class="t-h3 mt-0.5">Institutional Standing Credential Strip</h2></div>
+        <button onclick="copyComp('nc-07')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-07" class="bg-[#131313] text-[#f2efe7] p-7 grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+        <div><div class="t-label !text-[9px] text-white/45">LEGAL ENTITY</div><div class="font-medium mt-1">Brandhive (Pty) Ltd</div></div>
+        <div><div class="t-label !text-[9px] text-white/45">CIPC REGISTRATION</div><button onclick="copyText('2023/600087/07','CIPC copied')" class="font-mono text-sm text-[#ffe66c] mt-1 hover:underline cursor-pointer">2023/600087/07 ⧉</button></div>
+        <div><div class="t-label !text-[9px] text-white/45">CSD MASTER NUMBER</div><button onclick="copyText('MAAA1734887','CSD copied')" class="font-mono text-sm text-[#a9c8ff] mt-1 hover:underline cursor-pointer">MAAA1734887 ⧉</button></div>
+        <div class="md:text-right"><span class="px-3 py-1 rounded-full bg-[#ff5c35] text-[#131313] t-label !text-[10px]">ACTIVE STANDING</span></div>
+      </div>
+    </section>
+
+    <!-- 08. VOICE-SWITCHER EDITORIAL PULL-QUOTE -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">08 / VERBAL</span><h2 class="t-h3 mt-0.5">Audience Voice Pull-Quote Switcher</h2></div>
+        <button onclick="copyComp('nc-08')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-08" class="space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setVoice('inv', this)" class="chip-btn active">Investor / Exec</button>
+          <button onclick="setVoice('par', this)" class="chip-btn">Active Partner</button>
+          <button onclick="setVoice('mkt', this)" class="chip-btn">Market Feed</button>
+        </div>
+        <blockquote id="voice-quote" class="pl-6 border-l-2 border-[#ff5c35] text-2xl md:text-3xl font-medium tracking-tight leading-snug">
+          “Brandhive reduces cross-border matching friction by 3.4× across Southern African industrial corridors.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 09. QUICK-COPY RFQ BRIEF BUILDER -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">09 / UTILITY</span><h2 class="t-h3 mt-0.5">1-Click RFQ Brief Builder</h2></div>
+        <button onclick="copyComp('nc-09')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-09" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-5 space-y-4">
+          <select id="rfq-cat" onchange="buildBrief()" class="bh-input"><option>Enterprise ICT &amp; Networking</option><option>Industrial Electrical &amp; Switchgear</option><option>AIDC &amp; Rugged Mobility</option><option>PPE &amp; Test Instrumentation</option></select>
+          <select id="rfq-dest" onchange="buildBrief()" class="bh-input"><option>Johannesburg / Gauteng (ZA)</option><option>Windhoek (Namibia)</option><option>Gaborone (Botswana)</option><option>Lusaka (Zambia)</option><option>Maputo (Mozambique)</option></select>
+        </div>
+        <div class="md:col-span-7 bg-[#131313] text-[#f2efe7] p-5 space-y-3">
+          <pre id="rfq-out" class="font-mono text-xs text-white/85 whitespace-pre-wrap"></pre>
+          <button onclick="copyText(document.getElementById('rfq-out').textContent,'RFQ brief copied')" class="pill-btn !bg-[#ffe66c] !text-[#131313] !border-[#ffe66c] !py-1.5 !px-4">Copy Brief</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MOBILE THUMB COMMAND DOCK (REPOSITION PATTERN) -->
+    <section class="space-y-5 pb-12">
+      <div class="flex items-center justify-between pb-3 bh-rule-bottom">
+        <div><span class="t-label text-[#ff5c35]">10 / MOBILE REPOSITION</span><h2 class="t-h3 mt-0.5">Thumb-Zone Mobile Command Dock</h2></div>
+        <button onclick="copyComp('nc-10')" class="pill-btn pill-btn-dark">Copy HTML</button>
+      </div>
+      <div id="nc-10" class="max-w-md bg-[#131313] text-[#f2efe7] p-3 rounded-full flex items-center justify-between gap-2 shadow-xl">
+        <span class="pl-3 flex items-center gap-2 t-label !text-[9px] text-white/70"><span class="w-2 h-2 rounded-full bg-[#ff5c35]"></span>24H DESK</span>
+        <div class="flex gap-1.5">
+          <a href="./suppliers.html#supplier-form" class="px-3.5 py-2 rounded-full border border-white/25 t-label !text-[10px]">OEM</a>
+          <a href="./buyers.html#buyer-form" class="px-4 py-2 rounded-full bg-[#ff5c35] text-[#131313] t-label !text-[10px]">Submit RFQ →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast">Copied</div>
+
+  <script>
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window.__t); window.__t = setTimeout(() => t.classList.remove('show'), 2000); }
+    function copyText(txt, m) { navigator.clipboard.writeText(txt).then(() => showToast(m || 'Copied')); }
+    function copyComp(id) { copyText(document.getElementById(id).outerHTML, 'Component HTML copied'); }
+
+    // 01 Estimator
+    let estRate = 0.04;
+    function calcEst() {
+      const u = Number(document.getElementById('est-unit').value || 0);
+      const q = Number(document.getElementById('est-qty').value || 0);
+      const tot = Math.round(u * q * (1 + estRate));
+      document.getElementById('est-total').textContent = 'R ' + tot.toLocaleString('en-ZA');
+    }
+    function setEstCorridor(r, lbl, btn) {
+      estRate = r;
+      document.getElementById('est-label').textContent = lbl.toUpperCase();
+      btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calcEst();
+    }
+    document.getElementById('est-unit').addEventListener('input', calcEst);
+    document.getElementById('est-qty').addEventListener('input', calcEst);
+
+    // 02 Parity
+    const chks = [...document.querySelectorAll('.parity-chk')];
+    chks.forEach(c => c.addEventListener('change', () => {
+      const n = chks.filter(x => x.checked).length;
+      document.getElementById('parity-badge').textContent = `${n} / ${chks.length} VERIFIED`;
+    }));
+
+    // 03 Scrubber
+    const STEPS = [
+      ['HOUR 00–02 · JOHANNESBURG DESK', 'Requirement Logged & Spec Validated', 'Assigned a BH-BUY-* reference. Part numbers, SABS/SANS equivalence, and delivery corridor verified immediately.', '01'],
+      ['HOUR 02–18 · DIRECT OEM & DIST.', 'Factory & Tier-1 Pricing Locked', 'Direct quotes harvested from South Africa, Germany, India, or China with compliance datasheets and lead times.', '02'],
+      ['HOUR 18–24 · PRINCIPAL OFFER', 'Landed ZAR Proposal Delivered', 'Structured commercial offer issued with clear delivery schedule across ZA, NA, BW, ZM, or MZ.', '03']
+    ];
+    function setStep(i, btn) {
+      btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const [tag, title, desc, num] = STEPS[i];
+      document.getElementById('step-tag').textContent = tag;
+      document.getElementById('step-title').textContent = title;
+      document.getElementById('step-desc').textContent = desc;
+      document.getElementById('step-num').textContent = num;
+    }
+
+    // 04 Filterable Catalog
+    const CATS = [
+      { o: 'ZA', name: 'Enterprise ICT, Servers & Networking', sla: '24–48h Stock' },
+      { o: 'DE', name: 'Precision Electrical Switchgear & Test Instruments', sla: 'EXW / CIF' },
+      { o: 'IN', name: 'Industrial Consumables & SABS Cable Assemblies', sla: 'FOB / CIF' },
+      { o: 'CN', name: 'Rugged AIDC Mobility, Barcode & POS Hardware', sla: 'FOB / DDP' },
+      { o: 'ZA', name: 'Institutional Print, PPE & Safety Gear', sla: '24h Stock' }
+    ];
+    function filterCat(o, btn) {
+      if (btn) { btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      const rows = o === 'ALL' ? CATS : CATS.filter(c => c.o === o);
+      document.getElementById('cat-list').innerHTML = rows.map(r => `
+        <div class="py-4 flex flex-wrap items-center justify-between gap-2">
+          <div><span class="t-label !text-[10px] text-[#ff5c35] mr-3">${r.o}</span><span class="font-medium text-sm">${r.name}</span></div>
+          <span class="t-label !text-[10px] text-[#77736b]">${r.sla}</span>
+        </div>
+      `).join('');
+    }
+    filterCat('ALL');
+
+    // 05 Photo Comparator
+    document.getElementById('comp-slider').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('comp-overlay').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      document.getElementById('comp-line').style.left = v + '%';
+    });
+
+    // 06 Incoterms
+    function setInco(pct, title, desc, btn) {
+      btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('inco-oem').style.width = pct + '%';
+      document.getElementById('inco-bh').style.width = (100 - pct) + '%';
+      document.getElementById('inco-title').textContent = title.toUpperCase();
+      document.getElementById('inco-desc').textContent = desc;
+    }
+
+    // 08 Voice
+    const VOICES = {
+      inv: '“Brandhive reduces cross-border matching friction by 3.4× across Southern African industrial corridors.”',
+      par: '“Verified buyer demand (#BH-804) matched to your Q1 capacity. 72-hour allocation window.”',
+      mkt: '“Don’t guess. Connect. +38% demand velocity detected across Southern African industrial corridors.”'
+    };
+    function setVoice(k, btn) {
+      btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('voice-quote').textContent = VOICES[k];
+    }
+
+    // 09 RFQ Brief
+    function buildBrief() {
+      const c = document.getElementById('rfq-cat').value;
+      const d = document.getElementById('rfq-dest').value;
+      document.getElementById('rfq-out').textContent = `TO: rfq@brandhivegroup.com\nCATEGORY: ${c}\nDELIVERY: ${d}\nREQUEST: Please provide landed ZAR pricing, stock lead time, SABS/SANS datasheets, and 30-day validity.`;
+    }
+    buildBrief();
+  </script>
+</body>
+</html>

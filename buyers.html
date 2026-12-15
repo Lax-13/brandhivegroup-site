@@ -1,213 +1,238 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Buyers — Submit a Procurement Enquiry | Brandhive</title>
+  <title>For Buyers — Brandhive Commercial Trade House</title>
   <meta name="description" content="Submit an institutional or business procurement requirement to Brandhive. Share specifications, quantities, and delivery details for structured commercial sourcing." />
-  <link rel="canonical" href="https://brandhivegroup.com/buyers.html" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./site.css" />
+  <link rel="stylesheet" href="./editorial.css" />
 </head>
-<body>
-  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
 
-  <header class="site-header">
-    <div class="shell header-bar">
-      <a href="./" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-          <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-          <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-          <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
-        </svg>
-        <span>Brandhive</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="./">Home</a></li>
-          <li><a href="./capabilities.html">Capabilities</a></li>
-          <li><a href="./buyers.html" aria-current="page">For Buyers</a></li>
-          <li><a href="./suppliers.html">For Suppliers</a></li>
-          <li><a href="./about.html">About</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a href="./suppliers.html" class="btn btn-secondary">Become a supplier</a>
-        <a href="./buyers.html" class="btn btn-primary" aria-current="page">Submit a procurement enquiry</a>
-      </div>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
-    </div>
-    <div id="mobile-drawer" class="mobile-drawer" hidden>
-      <div class="shell">
-        <nav aria-label="Mobile">
-          <ul class="mobile-nav-list">
-            <li><a href="./">Home</a></li>
-            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
-            <li><a href="./buyers.html" aria-current="page">For Buyers</a></li>
-            <li><a href="./suppliers.html">For Suppliers</a></li>
-            <li><a href="./about.html">About</a></li>
-            <li><a href="./contact.html">Contact</a></li>
-          </ul>
+  <!-- DIRECTION C: 40% STICKY OBSIDIAN COMMAND RAIL + 60% SCROLLING WARM CREAM WORKSPACE -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+
+    <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
+    <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-7 md:p-12 flex flex-col justify-between gap-10">
+      <!-- Top Mark & Quick-Switch Nav -->
+      <div class="flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+            <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+          </svg>
+          <span class="font-semibold text-base tracking-tight">Brandhive</span>
+        </a>
+        <nav class="flex items-center gap-4 t-label !text-[10px]">
+          <a href="./index.html" class="text-white/55 hover:text-white">Home</a>
+          <a href="./suppliers.html" class="text-white/55 hover:text-[#a9c8ff]">Suppliers</a>
+          <a href="./brand/index.html" class="text-[#ff5c35]">Brand OS</a>
         </nav>
       </div>
-    </div>
-  </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="shell">
-        <span class="eyebrow">For Institutional, Corporate &amp; Contract-Holder Buyers</span>
-        <h1 id="main-title" tabindex="-1" class="hero-display">Submit a procurement enquiry.</h1>
-        <p class="hero-sub">
-          Submit a purchasing requirement directly without browsing a fixed catalogue—whether for a fast-turnaround spot RFQ, a multi-year supply schedule, or B2B sourcing for an active contract.
+      <!-- Center Desk Identity -->
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">01 / BUYER &amp; PROCUREMENT DESK</div>
+        <h1 class="t-h1 text-[#f2efe7]">
+          Send the spec.<br /><span class="text-white/40">Landed ZAR.</span>
+        </h1>
+        <p class="t-body text-white/70">
+          Submit your bill of quantities, OEM part numbers, or recurring contract supply need. Our Johannesburg desk validates SABS/SANS parity and returns landed ZAR pricing within 24 business hours.
         </p>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="shell form-layout">
-        <!-- Left Column: How We Handle Requirements -->
-        <div style="display:flex;flex-direction:column;gap:20px;">
-          <div class="panel-subtle">
-            <span class="eyebrow">How Our Process Works</span>
-            <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px;color:var(--ink-secondary);font-size:0.925rem;">
-              <li><strong>Requirement capture:</strong> Your enquiry is assigned a unique reference number and logged directly into Brandhive&rsquo;s commercial desk.</li>
-              <li><strong>Feasibility &amp; compliance review:</strong> We assess technical specifications, statutory conditions, and South African or SADC delivery requirements to confirm scope alignment.</li>
-              <li><strong>Local &amp; global OEM sourcing:</strong> Where aligned, we verify stock, lead times, landed economics, and OEM warranty backing across vetted South African distributors and international factories.</li>
-              <li><strong>Formal commercial response:</strong> Qualified requirements receive a formal written quotation or a clear notification where an item falls outside our scope.</li>
-            </ol>
+        <!-- Standing SLA & Coverage Manifest + Live Form Progress Rail -->
+        <div class="grid grid-cols-2 gap-4 pt-6 bh-rule-top-dark">
+          <div>
+            <div class="t-label !text-[10px] text-white/45">TURNAROUND</div>
+            <div class="text-base font-medium tabular-nums mt-1">24 Business Hours</div>
           </div>
-
-          <div class="panel-subtle">
-            <span class="eyebrow">Important Note</span>
-            <p style="font-size:0.875rem;">
-              Submitting an enquiry confirms receipt for commercial evaluation only and does not guarantee product availability, a specific response timeframe, or binding fulfilment until a formal Brandhive quotation is issued and accepted.
-            </p>
+          <div>
+            <div class="t-label !text-[10px] text-white/45">FULFILLMENT</div>
+            <div class="text-base font-medium mt-1">ZA · NA · BW · ZM · MZ</div>
           </div>
         </div>
 
-        <!-- Right Column: Structured Buyer Enquiry Form -->
-        <div class="form-card">
-          <h2 id="buyer-form-heading" style="font-size:1.45rem;margin-bottom:6px;">Purchasing requirement details</h2>
-          <p style="font-size:0.875rem;margin-bottom:22px;">Fields marked with <span class="req-mark">*</span> are required.</p>
-
-          <form
-            method="POST"
-            action="https://intake.brandhivegroup.com/api/v1/intake/buyer-enquiry"
-            enctype="multipart/form-data"
-            data-intake-endpoint="/api/v1/intake/buyer-enquiry"
-            aria-labelledby="buyer-form-heading"
-            novalidate
-          >
-            <div data-form-status role="status" aria-live="polite" class="status-banner" hidden></div>
-
-            <!-- Honeypot spam trap -->
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="buyer-trap">Leave this field empty</label>
-              <input type="text" id="buyer-trap" name="website_url_trap" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <div class="field">
-              <label for="buyer-org">Organisation / Institution <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="buyer-org" name="organisation" autocomplete="organization" maxlength="180" required />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-name">Contact full name <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="buyer-name" name="contact_name" autocomplete="name" maxlength="140" required />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-email">Work or institutional email <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="email" id="buyer-email" name="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" required />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-phone">Telephone number <span class="opt-mark">Optional</span></label>
-              <input type="tel" id="buyer-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="60" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-desc">Requirement description <span class="req-mark" aria-hidden="true">*</span></label>
-              <span id="buyer-desc-hint" class="field-hint">Summarise the goods, equipment, or services required (and RFQ reference if applicable).</span>
-              <textarea id="buyer-desc" name="description" aria-describedby="buyer-desc-hint" maxlength="3000" required></textarea>
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-specs">Technical specifications / part numbers <span class="opt-mark">Optional</span></label>
-              <span id="buyer-specs-hint" class="field-hint">Include OEM part numbers, model names, standards, or warranty expectations where known.</span>
-              <textarea id="buyer-specs" name="specifications" aria-describedby="buyer-specs-hint" maxlength="3000" style="min-height:86px;"></textarea>
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-qty">Quantity &amp; unit of measure <span class="opt-mark">Optional</span></label>
-              <input type="text" id="buyer-qty" name="quantity" maxlength="160" placeholder="e.g. 25 units / 12-month supply" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-loc">Delivery location (town / city &amp; province) <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="buyer-loc" name="delivery_location" autocomplete="address-level2" maxlength="240" required placeholder="e.g. Pretoria, Gauteng" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-date">Required delivery or closing date <span class="opt-mark">Optional</span></label>
-              <input type="date" id="buyer-date" name="required_date" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-budget">Indicative budget (ZAR) <span class="opt-mark">Optional</span></label>
-              <input type="text" id="buyer-budget" name="budget_zar" maxlength="80" placeholder="Optional" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="buyer-file">Supporting specification or RFQ document <span class="opt-mark">Optional &middot; Max 5 MB</span></label>
-              <span id="buyer-file-hint" class="field-hint">Accepted formats: PDF, Word, Excel, CSV, PNG, JPG. Stored with restricted access.</span>
-              <input type="file" id="buyer-file" name="attachment_file" aria-describedby="buyer-file-hint" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.txt" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <div class="choice-row">
-                <input type="checkbox" id="buyer-consent" name="privacy_consent" value="true" required />
-                <label for="buyer-consent">I confirm that Brandhive may process these contact and requirement details to evaluate and respond to this enquiry in line with the <a href="./privacy.html" style="text-decoration:underline;">Privacy Notice</a>. <span class="req-mark" aria-hidden="true">*</span></label>
-              </div>
-              <span class="field-error" hidden></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Submit procurement enquiry</button>
-          </form>
+        <div class="space-y-2 pt-2">
+          <div class="flex items-center justify-between t-label !text-[10px]">
+            <span class="text-white/55">ENQUIRY READINESS</span>
+            <span id="buyer-progress-pct" class="text-[#ffe66c] tabular-nums">0% READY</span>
+          </div>
+          <div class="h-[2px] w-full bg-white/15 overflow-hidden">
+            <div id="buyer-progress-bar" class="h-full bg-[#ff5c35] w-0 transition-all duration-300"></div>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>&copy; 2026 BRANDHIVE (PTY) LTD &middot; REG 2023/600087/07 &middot; CSD MAAA1734887</span>
-        <span><a href="./privacy.html">Privacy Notice &amp; Terms</a> &middot; <a href="./contact.html">Contact</a></span>
+      <!-- Bottom Institutional Credentials -->
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap items-center justify-between gap-3 t-label !text-[10px] text-white/50">
+        <span>CIPC 2023/600087/07</span>
+        <span>CSD MAAA1734887</span>
+        <a href="./privacy.html" class="hover:text-white">Privacy</a>
       </div>
-    </div>
-  </footer>
+    </aside>
 
+    <!-- Right 60% (7 cols) Scrolling Warm Cream Monograph & Live Intake Form -->
+    <main id="buyer-form" class="lg:col-span-7 divide-y divide-[#131313]/14">
+
+      <!-- Chapter 01: Grounded Field Frame -->
+      <section class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div class="t-h0 text-[#131313]/[0.055] leading-none">01</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">SABS / SANS &amp; PRINCIPAL ACCOUNTABILITY</div>
+          <h2 class="t-h2">Verified supply, <span class="text-[#77736b] font-normal">direct from OEMs.</span></h2>
+        </div>
+        <div class="bh-photo-stage bh-halftone aspect-[16/8] w-full">
+          <img src="./assets/bh-08-commercial-studio.jpg" alt="Institutional procurement verification" loading="eager" />
+          <div class="bh-field-tag bottom-4 left-4">
+            <div class="t-label !text-[9px] text-[#ffe66c]">REF BH-BUY-* · AUDIT-READY</div>
+            <div class="text-xs text-white/90 mt-0.5">Enterprise ICT · AIDC · Industrial Electrical · PPE</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 02: Live Hairline Architectural Intake Form -->
+      <section class="p-7 md:p-14 space-y-8 relative overflow-hidden">
+        <div class="t-h0 text-[#131313]/[0.055] leading-none">02</div>
+        <div class="space-y-2 -mt-10 relative z-10 pb-6 bh-rule-bottom">
+          <div class="t-label text-[#77736b]">LIVE COMMERCIAL INTAKE</div>
+          <h2 class="t-h2">Submit a requirement.</h2>
+        </div>
+
+        <form
+          class="space-y-8"
+          method="post"
+          action="https://intake.brandhivegroup.com/api/v1/intake/buyer-enquiry"
+          enctype="multipart/form-data"
+          data-intake-endpoint="/api/v1/intake/buyer-enquiry"
+          novalidate
+        >
+          <div class="hidden" aria-hidden="true">
+            <label for="buyer-trap">Leave empty</label>
+            <input type="text" id="buyer-trap" name="website_url_trap" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="buyer-org" class="block t-label text-[#77736b] mb-1">Organisation *</label>
+              <input type="text" id="buyer-org" name="organisation" autocomplete="organization" maxlength="180" required class="bh-input" placeholder="Company or institution name" />
+            </div>
+            <div>
+              <label for="buyer-name" class="block t-label text-[#77736b] mb-1">Contact Name *</label>
+              <input type="text" id="buyer-name" name="contact_name" autocomplete="name" maxlength="140" required class="bh-input" placeholder="Full name" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="buyer-email" class="block t-label text-[#77736b] mb-1">Work Email *</label>
+              <input type="email" id="buyer-email" name="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" required class="bh-input" placeholder="name@organisation.co.za" />
+            </div>
+            <div>
+              <label for="buyer-phone" class="block t-label text-[#77736b] mb-1">Phone</label>
+              <input type="tel" id="buyer-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="60" class="bh-input" placeholder="+27 ..." />
+            </div>
+          </div>
+
+          <div>
+            <label for="buyer-desc" class="block t-label text-[#77736b] mb-1">Requirement Summary *</label>
+            <textarea id="buyer-desc" name="description" aria-describedby="buyer-desc-hint" maxlength="3000" required rows="3" class="bh-input" placeholder="Describe the items, equipment, or contract supply required"></textarea>
+            <p id="buyer-desc-hint" class="text-xs text-[#77736b] mt-1.5">Include item descriptions, scope, or contract duration.</p>
+          </div>
+
+          <div>
+            <label for="buyer-specs" class="block t-label text-[#77736b] mb-1">Technical Specifications / Part Numbers</label>
+            <textarea id="buyer-specs" name="specifications" aria-describedby="buyer-specs-hint" maxlength="3000" rows="2" class="bh-input" placeholder="OEM part numbers, SABS/SANS standards, or tender reference"></textarea>
+            <p id="buyer-specs-hint" class="text-xs text-[#77736b] mt-1.5">Optional—attach a BOQ or spec sheet below if easier.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="buyer-qty" class="block t-label text-[#77736b] mb-1">Quantity</label>
+              <input type="text" id="buyer-qty" name="quantity" maxlength="160" placeholder="e.g. 25 units / 12-month supply" class="bh-input" />
+            </div>
+            <div>
+              <label for="buyer-loc" class="block t-label text-[#77736b] mb-1">Delivery Location *</label>
+              <input type="text" id="buyer-loc" name="delivery_location" autocomplete="address-level2" maxlength="240" required placeholder="e.g. Pretoria, Gauteng" class="bh-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="buyer-date" class="block t-label text-[#77736b] mb-1">Required Date</label>
+              <input type="date" id="buyer-date" name="required_date" class="bh-input" />
+            </div>
+            <div>
+              <label for="buyer-budget" class="block t-label text-[#77736b] mb-1">Indicative Budget (ZAR)</label>
+              <input type="text" id="buyer-budget" name="budget_zar" maxlength="80" placeholder="Optional" class="bh-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="buyer-file" class="block t-label text-[#77736b] mb-2">Attach BOQ / Spec Sheet (Optional)</label>
+            <input type="file" id="buyer-file" name="attachment_file" aria-describedby="buyer-file-hint" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.txt" class="w-full text-xs font-mono" />
+            <p id="buyer-file-hint" class="text-xs text-[#77736b] mt-1.5">PDF, Excel, Word, CSV, or image.</p>
+          </div>
+
+          <label class="flex items-start gap-3 text-xs text-[#4b4843]">
+            <input type="checkbox" id="buyer-consent" name="privacy_consent" value="true" required class="mt-0.5 accent-[#131313]" />
+            <span>I consent to Brandhive (Pty) Ltd processing this procurement enquiry in accordance with our <a href="./privacy.html" class="underline text-[#131313]">Privacy Notice</a>.</span>
+          </label>
+
+          <div class="form-status text-xs font-mono" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35] w-full sm:w-auto !py-3.5 !px-8">Submit Buyer Enquiry →</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.querySelector('#buyer-form form');
+      if (!form) return;
+      // Corridor Click-to-Prefill from Home Ledger
+      const params = new URLSearchParams(window.location.search);
+      const corridor = params.get('corridor');
+      if (corridor) {
+        const desc = document.getElementById('buyer-desc');
+        if (desc && !desc.value) desc.value = `Corridor enquiry (${corridor}): `;
+        const org = document.getElementById('buyer-org');
+        if (org) setTimeout(() => org.focus(), 250);
+      }
+      // Live Sticky Form Progress Rail
+      const reqs = [...form.querySelectorAll('[required]')];
+      const bar = document.getElementById('buyer-progress-bar');
+      const pct = document.getElementById('buyer-progress-pct');
+      const updateProgress = () => {
+        const done = reqs.filter((el) => el.type === 'checkbox' ? el.checked : el.value.trim().length > 0).length;
+        const p = Math.round((done / reqs.length) * 100);
+        if (bar) bar.style.width = p + '%';
+        if (pct) pct.textContent = p === 100 ? '100% READY TO SUBMIT' : `${p}% READY`;
+      };
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', updateProgress);
+      updateProgress();
+    })();
+  </script>
   <script src="./app.js" defer></script>
 </body>
 </html>

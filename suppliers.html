@@ -1,230 +1,226 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Suppliers — Partner &amp; Supplier Registration | Brandhive</title>
+  <title>For Suppliers &amp; OEMs — Brandhive Commercial Trade House</title>
   <meta name="description" content="Partner with Brandhive as a South African distributor or international manufacturer (Europe/Germany, India, China) to reach Southern African institutional, mining, and corporate demand." />
-  <link rel="canonical" href="https://brandhivegroup.com/suppliers.html" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./site.css" />
+  <link rel="stylesheet" href="./editorial.css" />
 </head>
-<body>
-  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
 
-  <header class="site-header">
-    <div class="shell header-bar">
-      <a href="./" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-          <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-          <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-          <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
-        </svg>
-        <span>Brandhive</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="./">Home</a></li>
-          <li><a href="./capabilities.html">Capabilities</a></li>
-          <li><a href="./buyers.html">For Buyers</a></li>
-          <li><a href="./suppliers.html" aria-current="page">For Suppliers</a></li>
-          <li><a href="./about.html">About</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a href="./suppliers.html" class="btn btn-secondary" aria-current="page">Become a supplier</a>
-        <a href="./buyers.html" class="btn btn-primary">Submit a procurement enquiry</a>
-      </div>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
-    </div>
-    <div id="mobile-drawer" class="mobile-drawer" hidden>
-      <div class="shell">
-        <nav aria-label="Mobile">
-          <ul class="mobile-nav-list">
-            <li><a href="./">Home</a></li>
-            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
-            <li><a href="./buyers.html">For Buyers</a></li>
-            <li><a href="./suppliers.html" aria-current="page">For Suppliers</a></li>
-            <li><a href="./about.html">About</a></li>
-            <li><a href="./contact.html">Contact</a></li>
-          </ul>
+  <!-- DIRECTION C: 40% STICKY OBSIDIAN COMMAND RAIL + 60% SCROLLING WARM CREAM WORKSPACE -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+
+    <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
+    <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-7 md:p-12 flex flex-col justify-between gap-10">
+      <div class="flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+            <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+          </svg>
+          <span class="font-semibold text-base tracking-tight">Brandhive</span>
+        </a>
+        <nav class="flex items-center gap-4 t-label !text-[10px]">
+          <a href="./index.html" class="text-white/55 hover:text-white">Home</a>
+          <a href="./buyers.html" class="text-white/55 hover:text-[#ffe66c]">Buyers</a>
+          <a href="./brand/index.html" class="text-[#ff5c35]">Brand OS</a>
         </nav>
       </div>
-    </div>
-  </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="shell">
-        <span class="eyebrow">For South African Distributors &amp; Global Manufacturers</span>
-        <h1 id="main-title" tabindex="-1" class="hero-display">Supply Southern Africa through one compliant trade house.</h1>
-        <p class="hero-sub">
-          We partner with tier-1 South African distributors and global OEMs across Europe (including Germany), India, and China—serving as an accountable principal commercial route into South African and SADC institutional, utility, mining, and corporate demand.
+      <div class="space-y-6">
+        <div class="t-label text-[#a9c8ff]">02 / GLOBAL OEM &amp; DISTRIBUTOR DESK</div>
+        <h1 class="t-h1 text-[#f2efe7]">
+          Factory direct.<br /><span class="text-white/40">SADC demand.</span>
+        </h1>
+        <p class="t-body text-white/70">
+          We partner with South African authorized distributors and international manufacturers across Germany/Europe, India, and China to fulfill compliant public, mining, and corporate contracts across ZA and SADC.
         </p>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="shell form-layout">
-        <!-- Left Column: What Suppliers Can Expect -->
-        <div style="display:flex;flex-direction:column;gap:20px;">
-          <div class="panel-subtle">
-            <span class="eyebrow">How We Work With Suppliers</span>
-            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px;color:var(--ink-secondary);font-size:0.925rem;">
-              <li><strong>Standing price books &amp; structured RFQs:</strong> Share dealer price schedules or receive clear part-number RFQs and delivery specifications from <span class="mono">rfq@brandhivegroup.com</span>.</li>
-              <li><strong>Principal contracting &amp; clean settlement:</strong> Brandhive contracts as principal with end buyers and settles supplier orders cleanly on agreed COD, LC/proforma, or trade-account terms (<span class="mono">admin@brandhivegroup.com</span>).</li>
-              <li><strong>Local &amp; export compliance:</strong> Full CIPC, National Treasury CSD (<span class="mono">MAAA1734887</span>), and Level 1 B-BBEE standing, plus support for Manufacturer Authorisation Letters (MAFs) and SADC corridor expansion (Namibia, Botswana, Zambia, Mozambique).</li>
-            </ul>
+        <div class="grid grid-cols-2 gap-4 pt-6 bh-rule-top-dark">
+          <div>
+            <div class="t-label !text-[10px] text-white/45">ORIGINS</div>
+            <div class="text-base font-medium mt-1">ZA · DE · IN · CN</div>
           </div>
-
-          <div class="panel-subtle">
-            <span class="eyebrow">Verification Notice</span>
-            <p style="font-size:0.875rem;">
-              All supplier registrations are subject to company identity, channel-authorisation, and compliance verification. Registration adds your catalogue and capabilities to Brandhive&rsquo;s commercial sourcing desk and is not a guarantee of RFQ volume or purchase orders.
-            </p>
+          <div>
+            <div class="t-label !text-[10px] text-white/45">TERMS</div>
+            <div class="text-base font-medium mt-1">EXW · FOB · CIF · ZAR</div>
           </div>
         </div>
 
-        <!-- Right Column: Structured Supplier Registration Form -->
-        <div class="form-card">
-          <h2 id="supplier-form-heading" style="font-size:1.45rem;margin-bottom:6px;">Supplier registration details</h2>
-          <p style="font-size:0.875rem;margin-bottom:22px;">Fields marked with <span class="req-mark">*</span> are required.</p>
-
-          <form
-            method="POST"
-            action="https://intake.brandhivegroup.com/api/v1/intake/supplier-registration"
-            enctype="multipart/form-data"
-            data-intake-endpoint="/api/v1/intake/supplier-registration"
-            aria-labelledby="supplier-form-heading"
-            novalidate
-          >
-            <div data-form-status role="status" aria-live="polite" class="status-banner" hidden></div>
-
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="sup-trap">Leave this field empty</label>
-              <input type="text" id="sup-trap" name="website_url_trap" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <div class="field">
-              <label for="sup-legal">Legal company name <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="sup-legal" name="legal_name" autocomplete="organization" maxlength="180" required />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-reg">CIPC registration or CSD number <span class="opt-mark">Optional</span></label>
-              <input type="text" id="sup-reg" name="registration_or_csd" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="120" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-contact">Primary contact full name <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="sup-contact" name="contact_name" autocomplete="name" maxlength="140" required />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-email">Sales or channel desk email <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="email" id="sup-email" name="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" required />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-phone">Telephone number <span class="opt-mark">Optional</span></label>
-              <input type="tel" id="sup-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="60" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <fieldset class="fieldset-group">
-              <legend>Product or service categories <span class="req-mark" aria-hidden="true">*</span></legend>
-              <div class="choice-stack">
-                <div class="choice-row">
-                  <input type="checkbox" id="cat-ict" name="categories" value="Enterprise ICT, Compute & Networking" />
-                  <label for="cat-ict">Enterprise ICT, Compute, Networking &amp; Software</label>
-                </div>
-                <div class="choice-row">
-                  <input type="checkbox" id="cat-aidc" name="categories" value="AIDC, Barcode, POS & Rugged Mobility" />
-                  <label for="cat-aidc">AIDC, Barcode Capture, POS &amp; Rugged Mobility</label>
-                </div>
-                <div class="choice-row">
-                  <input type="checkbox" id="cat-ind" name="categories" value="Industrial, Electrical, Test & PPE" />
-                  <label for="cat-ind">Industrial MRO, Electrical, Test Instrumentation &amp; PPE</label>
-                </div>
-                <div class="choice-row">
-                  <input type="checkbox" id="cat-work" name="categories" value="Office, Print, Furniture & Institutional Supply" />
-                  <label for="cat-work">Workplace Equipment, Print, Branding &amp; Consumables</label>
-                </div>
-                <div class="choice-row">
-                  <input type="checkbox" id="cat-svc" name="categories" value="Logistics, Equipment Leasing & General Services" />
-                  <label for="cat-svc">Courier / Logistics, Equipment Leasing &amp; Specialist Services</label>
-                </div>
-              </div>
-              <span class="field-error" hidden></span>
-            </fieldset>
-
-            <div class="field">
-              <label for="sup-web">Website or online catalogue URL <span class="opt-mark">Optional</span></label>
-              <input type="url" id="sup-web" name="website_or_catalogue" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-cov">Geographic coverage <span class="req-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="sup-cov" name="coverage" maxlength="200" required placeholder="e.g. National SA, SADC (Namibia/Botswana/Zambia), or Export EXW/FOB" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-acc">OEM authorisations &amp; accreditations <span class="opt-mark">Optional</span></label>
-              <span id="sup-acc-hint" class="field-hint">List authorised OEM brands, distributor status, ISO/SABS standards, or B-BBEE level.</span>
-              <textarea id="sup-acc" name="accreditations" aria-describedby="sup-acc-hint" maxlength="500" style="min-height:82px;"></textarea>
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-terms">Standard commercial &amp; settlement terms <span class="opt-mark">Optional</span></label>
-              <input type="text" id="sup-terms" name="commercial_terms" maxlength="500" placeholder="e.g. COD reseller account, minimum order values, lead times" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <label for="sup-file">Company profile or line card <span class="opt-mark">Optional &middot; Max 5 MB</span></label>
-              <input type="file" id="sup-file" name="attachment_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg" />
-              <span class="field-error" hidden></span>
-            </div>
-
-            <div class="field">
-              <div class="choice-row">
-                <input type="checkbox" id="sup-consent" name="privacy_consent" value="true" required />
-                <label for="sup-consent">I confirm that Brandhive may verify and retain these supplier details in line with the <a href="./privacy.html" style="text-decoration:underline;">Privacy Notice</a>, and understand registration does not guarantee business. <span class="req-mark" aria-hidden="true">*</span></label>
-              </div>
-              <span class="field-error" hidden></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Submit supplier registration</button>
-          </form>
+        <div class="space-y-2 pt-2">
+          <div class="flex items-center justify-between t-label !text-[10px]">
+            <span class="text-white/55">ONBOARDING READINESS</span>
+            <span id="sup-progress-pct" class="text-[#a9c8ff] tabular-nums">0% READY</span>
+          </div>
+          <div class="h-[2px] w-full bg-white/15 overflow-hidden">
+            <div id="sup-progress-bar" class="h-full bg-[#ff5c35] w-0 transition-all duration-300"></div>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>&copy; 2026 BRANDHIVE (PTY) LTD &middot; REG 2023/600087/07 &middot; CSD MAAA1734887</span>
-        <span><a href="./privacy.html">Privacy Notice &amp; Terms</a> &middot; <a href="./contact.html">Contact</a></span>
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap items-center justify-between gap-3 t-label !text-[10px] text-white/50">
+        <span>CIPC 2023/600087/07</span>
+        <span>CSD MAAA1734887</span>
+        <a href="./privacy.html" class="hover:text-white">Privacy</a>
       </div>
-    </div>
-  </footer>
+    </aside>
 
+    <!-- Right 60% (7 cols) Scrolling Warm Cream Monograph & Supplier Registration -->
+    <main id="supplier-form" class="lg:col-span-7 divide-y divide-[#131313]/14">
+
+      <!-- Chapter 01 -->
+      <section class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div class="t-h0 text-[#131313]/[0.055] leading-none">01</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">PRINCIPAL BUYER · SOUTH AFRICA → SADC</div>
+          <h2 class="t-h2">Place your catalog <span class="text-[#77736b] font-normal">into live tenders.</span></h2>
+        </div>
+        <div class="bh-photo-stage bh-halftone aspect-[16/8] w-full">
+          <img src="./assets/bh-05-oem-precision-bay.jpg" alt="Industrial OEM manufacturing precision" loading="eager" />
+          <div class="bh-field-tag bottom-4 left-4">
+            <div class="t-label !text-[9px] text-[#a9c8ff]">DEAL REGISTRATION · MAF SUPPORT</div>
+            <div class="text-xs text-white/90 mt-0.5">South Africa · Namibia · Botswana · Zambia · Mozambique</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 02: Registration Form -->
+      <section class="p-7 md:p-14 space-y-8 relative overflow-hidden">
+        <div class="t-h0 text-[#131313]/[0.055] leading-none">02</div>
+        <div class="space-y-2 -mt-10 relative z-10 pb-6 bh-rule-bottom">
+          <div class="t-label text-[#77736b]">SUPPLIER &amp; OEM ONBOARDING</div>
+          <h2 class="t-h2">Register your catalog.</h2>
+        </div>
+
+        <form
+          class="space-y-8"
+          method="post"
+          action="https://intake.brandhivegroup.com/api/v1/intake/supplier-registration"
+          enctype="multipart/form-data"
+          data-intake-endpoint="/api/v1/intake/supplier-registration"
+          novalidate
+        >
+          <div class="hidden" aria-hidden="true">
+            <label for="sup-trap">Leave empty</label>
+            <input type="text" id="sup-trap" name="website_url_trap" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="sup-legal" class="block t-label text-[#77736b] mb-1">Legal Entity Name *</label>
+              <input type="text" id="sup-legal" name="legal_name" autocomplete="organization" maxlength="180" required class="bh-input" placeholder="Registered company name" />
+            </div>
+            <div>
+              <label for="sup-reg" class="block t-label text-[#77736b] mb-1">Registration / CSD / VAT</label>
+              <input type="text" id="sup-reg" name="registration_or_csd" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="120" class="bh-input" placeholder="CIPC / MAAA / Export ID" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+              <label for="sup-contact" class="block t-label text-[#77736b] mb-1">Contact Name *</label>
+              <input type="text" id="sup-contact" name="contact_name" autocomplete="name" maxlength="140" required class="bh-input" />
+            </div>
+            <div>
+              <label for="sup-email" class="block t-label text-[#77736b] mb-1">Email *</label>
+              <input type="email" id="sup-email" name="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200" required class="bh-input" />
+            </div>
+            <div>
+              <label for="sup-phone" class="block t-label text-[#77736b] mb-1">Phone</label>
+              <input type="tel" id="sup-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="60" class="bh-input" />
+            </div>
+          </div>
+
+          <fieldset class="space-y-3">
+            <legend class="t-label text-[#77736b]">Supply Categories</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] text-[#131313]">
+              <label class="flex items-center gap-2.5"><input type="checkbox" id="cat-ict" name="categories" value="Enterprise ICT, Compute & Networking" class="accent-[#131313]" /> Enterprise ICT, Compute &amp; Networking</label>
+              <label class="flex items-center gap-2.5"><input type="checkbox" id="cat-aidc" name="categories" value="AIDC, Barcode, POS & Rugged Mobility" class="accent-[#131313]" /> AIDC, Barcode, POS &amp; Rugged Mobility</label>
+              <label class="flex items-center gap-2.5"><input type="checkbox" id="cat-ind" name="categories" value="Industrial, Electrical, Test & PPE" class="accent-[#131313]" /> Industrial, Electrical, Test &amp; PPE</label>
+              <label class="flex items-center gap-2.5"><input type="checkbox" id="cat-work" name="categories" value="Office, Print, Furniture & Institutional Supply" class="accent-[#131313]" /> Office, Print, Furniture &amp; Institutional</label>
+              <label class="flex items-center gap-2.5 sm:col-span-2"><input type="checkbox" id="cat-svc" name="categories" value="Logistics, Equipment Leasing & General Services" class="accent-[#131313]" /> Logistics, Equipment Leasing &amp; General Services</label>
+            </div>
+          </fieldset>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div>
+              <label for="sup-web" class="block t-label text-[#77736b] mb-1">Website / Catalogue URL</label>
+              <input type="url" id="sup-web" name="website_or_catalogue" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://" class="bh-input" />
+            </div>
+            <div>
+              <label for="sup-cov" class="block t-label text-[#77736b] mb-1">Geographic Coverage *</label>
+              <input type="text" id="sup-cov" name="coverage" maxlength="200" required placeholder="e.g. National SA, SADC, or Export EXW/FOB" class="bh-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="sup-acc" class="block t-label text-[#77736b] mb-1">OEM Accreditations / SABS / ISO</label>
+            <textarea id="sup-acc" name="accreditations" aria-describedby="sup-acc-hint" maxlength="500" rows="2" class="bh-input" placeholder="Authorized distributor brands, SABS/SANS certifications, or ISO standards"></textarea>
+            <p id="sup-acc-hint" class="text-xs text-[#77736b] mt-1.5">Helps us match your catalog directly to institutional tender requirements.</p>
+          </div>
+
+          <div>
+            <label for="sup-terms" class="block t-label text-[#77736b] mb-1">Commercial Terms &amp; Lead Times</label>
+            <input type="text" id="sup-terms" name="commercial_terms" maxlength="500" placeholder="e.g. COD reseller account, minimum order values, lead times" class="bh-input" />
+          </div>
+
+          <div>
+            <label for="sup-file" class="block t-label text-[#77736b] mb-2">Attach Price List / Company Profile (Optional)</label>
+            <input type="file" id="sup-file" name="attachment_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg" class="w-full text-xs font-mono" />
+          </div>
+
+          <label class="flex items-start gap-3 text-xs text-[#4b4843]">
+            <input type="checkbox" id="sup-consent" name="privacy_consent" value="true" required class="mt-0.5 accent-[#131313]" />
+            <span>I consent to Brandhive (Pty) Ltd processing this supplier registration in accordance with our <a href="./privacy.html" class="underline text-[#131313]">Privacy Notice</a>.</span>
+          </label>
+
+          <div class="form-status text-xs font-mono" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35] w-full sm:w-auto !py-3.5 !px-8">Submit Supplier Registration →</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.querySelector('#supplier-form form');
+      if (!form) return;
+      const reqs = [...form.querySelectorAll('[required]')];
+      const bar = document.getElementById('sup-progress-bar');
+      const pct = document.getElementById('sup-progress-pct');
+      const updateProgress = () => {
+        const done = reqs.filter((el) => el.type === 'checkbox' ? el.checked : el.value.trim().length > 0).length;
+        const p = Math.round((done / reqs.length) * 100);
+        if (bar) bar.style.width = p + '%';
+        if (pct) pct.textContent = p === 100 ? '100% READY TO SUBMIT' : `${p}% READY`;
+      };
+      form.addEventListener('input', updateProgress);
+      form.addEventListener('change', updateProgress);
+      updateProgress();
+    })();
+  </script>
   <script src="./app.js" defer></script>
 </body>
 </html>
