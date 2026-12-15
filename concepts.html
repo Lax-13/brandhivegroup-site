@@ -75,6 +75,14 @@
     }
     .ledger-row:hover .ledger-muted { color: rgba(242, 239, 231, 0.6); }
     .ledger-row:hover .ledger-accent { color: #ffe66c; }
+    .concept-shade { background: linear-gradient(90deg,#131313f5,transparent 66%), linear-gradient(#131313aa,transparent 50%,#131313de); }
+    #concept-b .bh-halftone::before { opacity: .35; }
+    #concept-b img { object-position: 44% center; }
+    @media (max-width: 760px) {
+      #concept-b .concept-shade { background: linear-gradient(#131313, #131313c9 30%, transparent 66%, #131313 94%); }
+      #concept-b .my-auto { margin: 0 0 auto; padding-block: 36px 35vh; }
+      #concept-b img { object-position: 51% center; }
+    }
   </style>
   <link rel="stylesheet" href="/navigation.css" />
   <script src="/navigation.js" defer></script>
@@ -117,7 +125,7 @@
         <span class="t-label text-[#77736b]">ZA ANCHOR → NA · BW · ZM · MZ</span>
       </div>
 
-      <h1 class="font-medium tracking-[-0.055em] leading-[0.83] text-[clamp(56px,10.5vw,148px)]">
+      <h1 class="font-medium tracking-[-0.055em] leading-[0.96] text-[clamp(32px,9vw,130px)]">
         Manufacturers reach<br />
         <span class="text-[#77736b] font-normal">Southern Africa.</span>
       </h1>
@@ -136,12 +144,9 @@
     <!-- Panoramic 21:9 Grounded Field Photograph -->
     <section class="bh-frame pb-16">
       <div class="bh-photo-stage bh-halftone aspect-[21/9] w-full">
-        <img src="./assets/photo-corridor.webp" alt="Southern African commercial supply corridor" />
-        <div class="bh-field-tag bottom-5 left-5">
-          <div class="t-label !text-[9px] text-[#ffe66c]">FIELD LOG · BENONI → SADC</div>
-          <div class="text-xs text-white/90 mt-0.5">SABS / SANS verified • Direct manufacturer authorizations</div>
-        </div>
+        <img src="./assets/bh-35-road-freight.jpg" alt="Southern African commercial supply corridor" />
       </div>
+      <p class="t-label mt-4 text-[#635f56]">South African distribution · Road freight</p>
     </section>
 
     <!-- Signature Interactive Trade Corridor Ledger -->
@@ -190,9 +195,9 @@
     <!-- Full-Viewport 100svh Cinema Frame with 4-Corner Navigation (Zero Traditional Navbar) -->
     <section class="relative min-h-[100svh] flex flex-col justify-between p-6 md:p-12 overflow-hidden">
       <!-- Full-bleed background photo + 20% soft-light + halftone + dark vignette -->
-      <div class="absolute inset-0 z-0 bh-photo-stage bh-halftone">
-        <img src="./assets/photo-threshold.webp" alt="Brandhive South African trade house" class="opacity-45" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/45 to-[#131313]/75"></div>
+      <div class="!absolute inset-0 z-0 bh-photo-stage bh-halftone">
+        <img src="./assets/bh-33-vessel-twilight.jpg" alt="A cargo vessel framed by a harbour arch" />
+        <div class="absolute inset-0 concept-shade"></div>
       </div>
 
       <!-- Top Corners -->
@@ -216,7 +221,7 @@
       <!-- Center Asymmetric Giant Kinetic Type -->
       <div class="relative z-10 my-auto py-12 max-w-[1100px]">
         <div class="t-label text-white/55 mb-5">SOUTH AFRICAN TRADE HOUSE</div>
-        <h1 class="font-medium tracking-[-0.055em] leading-[0.84] text-[clamp(58px,11vw,156px)] text-[#f2efe7]">
+        <h1 class="font-medium tracking-[-0.055em] leading-[0.96] text-[clamp(36px,6vw,96px)] text-[#f2efe7]">
           One contract.<br />
           <span class="text-[#ff5c35]">Direct supply.</span>
         </h1>
@@ -262,7 +267,7 @@
        DIRECTION C — SPLIT-PANE TRADE LEDGER (40% Sticky Obsidian Rail + 60% Cream Chapters)
        ====================================================================== -->
   <div id="concept-c" class="concept-pane bg-[#f2efe7] text-[#131313] min-h-screen pb-28">
-    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
       <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
       <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-8 md:p-12 flex flex-col justify-between gap-10">
         <div class="flex items-center justify-between">
@@ -302,26 +307,24 @@
       <!-- Right 60% (7 cols) Scrolling Warm Cream Editorial Chapters with 200px H0 Numerals -->
       <main class="lg:col-span-7 divide-y divide-[#131313]/14">
         <article class="p-8 md:p-14 space-y-8 relative overflow-hidden">
-          <div class="t-h0 text-[#131313]/[0.06] leading-none">01</div>
-          <div class="space-y-3 -mt-10 relative z-10">
-            <div class="t-label text-[#ff5c35]">FOR BUYERS &amp; PROCUREMENT</div>
+          <div class="story-heading space-y-3">
+            <div class="t-label"><span>01</span> / FOR BUYERS &amp; PROCUREMENT</div>
             <h2 class="t-h2">We quote against <span class="text-[#77736b] font-normal">your specification.</span></h2>
-            <p class="t-body text-[#4b4843]">Submit a BOQ or technical requirement. We validate SABS/SANS equivalence, confirm OEM stock, and quote as a single principal counterparty.</p>
+            <p class="t-body text-[#4b4843]">We review your bill of quantities, confirm stock and quote against the required standards.</p>
           </div>
           <div class="bh-photo-stage aspect-[16/9] w-full">
-            <img src="./assets/photo-perspective.webp" alt="Buyer supply desk" />
+            <img src="./assets/bh-16-object-aidc-spec.jpg" alt="Barcode scanner with a specification sheet" />
           </div>
         </article>
 
         <article class="p-8 md:p-14 space-y-8 relative overflow-hidden">
-          <div class="t-h0 text-[#131313]/[0.06] leading-none">02</div>
-          <div class="space-y-3 -mt-10 relative z-10">
-            <div class="t-label text-[#ff5c35]">FOR SUPPLIERS &amp; OEMS</div>
-            <h2 class="t-h2">ZA · DE · IN · CN. <span class="text-[#77736b] font-normal">Into SADC demand.</span></h2>
+          <div class="story-heading space-y-3">
+            <div class="t-label"><span>02</span> / FOR SUPPLIERS &amp; OEMS</div>
+            <h2 class="t-h2">Manufacturers reach <span class="text-[#77736b] font-normal">institutional buyers.</span></h2>
             <p class="t-body text-[#4b4843]">Discuss South African market access and potential distribution in Namibia, Botswana, Zambia and Mozambique.</p>
           </div>
           <div class="bh-photo-stage aspect-[16/9] w-full">
-            <img src="./assets/photo-macro.webp" alt="OEM industrial precision" />
+            <img src="./assets/bh-32-valve-macro.jpg" alt="A brass collar on an industrial valve" />
           </div>
         </article>
       </main>

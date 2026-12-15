@@ -190,3 +190,58 @@
 .bh-input::placeholder {
   color: #77736b;
 }
+
+/* Split pages share the same reading order on both sides of the breakpoint. */
+.story > aside {
+  container-type: inline-size;
+  padding: clamp(28px, 3.8vw, 60px);
+}
+.story > aside .t-h1 {
+  font-size: clamp(36px, 12.45cqw, 82px);
+  text-wrap: balance;
+  line-height: .98;
+}
+.story > aside .t-body { max-width: 43ch; text-wrap: pretty; }
+.story-photo { aspect-ratio: 2 / 1; }
+.story-detail { aspect-ratio: 2.55 / 1; }
+.story-photo::before, #pano-curtain::before { opacity: .36; }
+.story-photo:hover img { transform: none; }
+.story-section {
+  padding: clamp(32px, 4.3vw, 72px) clamp(24px, 4.2vw, 68px);
+}
+.story-section > * + * { margin-top: 24px; }
+.story-heading .t-label { color: #635f56; margin-bottom: 18px; }
+.story-heading .t-label span { color: #bd3919; }
+.story-heading .t-h2 {
+  max-width: 22ch;
+  font-size: clamp(32px, 3.45vw, 56px);
+  text-wrap: balance;
+  line-height: 1.02;
+}
+.story-heading .t-h2 span { color: #706c63; }
+.story-section .t-body { text-wrap: pretty; }
+.story-section dl:last-child > div:last-child { border: 0; padding-bottom: 0; }
+.story-section .pill-btn { max-width: 100%; text-align: center; }
+.story-section > form { min-width: 0; }
+.story-section input[type=file] { max-width: 100%; }
+#gallery-root .bh-halftone::before { opacity: .36; }
+#gallery-root .bh-photo-stage:hover img { transform: none; }
+#gallery-root .bh-photo-stage { aspect-ratio: 16 / 9; }
+.story-section .t-body a { overflow-wrap: anywhere; }
+
+@media (max-width: 1023px) {
+  .story > aside .t-h1 { font-size: clamp(36px, 12.45cqw, 70px); }
+  .story > aside { gap: 28px; }
+  .story > aside .t-body { max-width: 52ch; }
+  .story-heading .t-h2 { font-size: clamp(31px, 7.65vw, 46px); }
+  .story-section > * + * { margin-top: 20px; }
+}
+@media (max-width: 600px) {
+  .story-photo { aspect-ratio: 16 / 10; }
+  .story-detail { aspect-ratio: 16 / 9; }
+  .story > aside { padding: 32px 24px 24px; }
+  .story > aside .t-h1 { font-size: 12.45cqw; }
+  .story-section { padding-block: 36px; }
+  .story-heading .t-label { margin-bottom: 14px; }
+  #pano-curtain { aspect-ratio: 16 / 10; }
+}

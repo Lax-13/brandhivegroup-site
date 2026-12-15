@@ -51,7 +51,7 @@
   </header>
 
   <!-- DIRECTION C: 40% STICKY OBSIDIAN COMMAND RAIL + 60% SCROLLING WARM CREAM WORKSPACE -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+  <div class="story grid grid-cols-1 lg:grid-cols-12 min-h-screen">
 
     <!-- Left 40% (5 cols) Sticky Obsidian Command Rail -->
     <aside class="lg:col-span-5 bg-[#131313] text-[#f2efe7] lg:sticky lg:top-0 lg:h-screen p-7 md:p-12 flex flex-col justify-between gap-10">
@@ -60,13 +60,13 @@
       <div class="space-y-6">
         <div class="t-label text-[#ffe66c]">01 / INSTITUTIONAL BUYERS</div>
         <h1 class="t-h1 text-[#f2efe7]">
-          One contract.<br /><span class="text-white/40">One supplier.</span>
+          One contract.<br /><span class="text-white/55">One supplier.</span>
         </h1>
         <p class="t-body text-white/70">
           We confirm specifications and pricing in writing and manage delivery to your site.
         </p>
 
-        <!-- Standing SLA & Coverage Manifest + Live Form Progress Rail -->
+        <!-- Commercial terms and form progress -->
         <div class="grid grid-cols-2 gap-4 pt-6 bh-rule-top-dark">
           <div>
             <div class="t-label !text-[10px] text-white/45">PRICING</div>
@@ -98,32 +98,28 @@
     </aside>
 
     <!-- Right 60% (7 cols) Scrolling Warm Cream Monograph & Live Intake Form -->
-    <main id="buyer-form" class="lg:col-span-7 divide-y divide-[#131313]/14">
+    <main class="min-w-0 lg:col-span-7 divide-y divide-[#131313]/14">
+      <div class="bh-photo-stage bh-halftone story-photo">
+        <img src="/assets/bh-25-aidc-operator.jpg" alt="An operator holds a barcode scanner at a warehouse" fetchpriority="high" />
+      </div>
 
       <!-- Chapter 01: Grounded Field Frame -->
-      <section class="p-7 md:p-14 space-y-6 relative overflow-hidden">
-        <div class="t-h0 text-[#131313]/[0.055] leading-none">01</div>
-        <div class="space-y-2 -mt-10 relative z-10">
-          <div class="t-label text-[#ff5c35]">TECHNICAL REQUIREMENTS</div>
+      <section class="story-section">
+        <div class="story-heading">
+          <div class="t-label"><span>01</span> / TECHNICAL REQUIREMENTS</div>
           <h2 class="t-h2">We verify supply <span class="text-[#77736b] font-normal">before we quote.</span></h2>
         </div>
-        <div class="bh-photo-stage bh-halftone aspect-[16/8] w-full">
-          <img src="./assets/bh-08-commercial-studio.jpg" alt="Institutional procurement verification" loading="eager" />
-          <div class="bh-field-tag bottom-4 left-4">
-            <div class="t-label !text-[9px] text-[#ffe66c]">SPECIFICATION REVIEW</div>
-            <div class="text-xs text-white/90 mt-0.5">Product codes · Standards · Warranty terms</div>
-          </div>
-        </div>
+        <p class="t-body text-[#4b4843]">We check part numbers, standards and warranty cover with the manufacturer before confirming price and availability.</p>
       </section>
 
       <!-- Chapter 02: Live Hairline Architectural Intake Form -->
-      <section class="p-7 md:p-14 space-y-8 relative overflow-hidden">
-        <div class="t-h0 text-[#131313]/[0.055] leading-none">02</div>
-        <div class="space-y-2 -mt-10 relative z-10 pb-6 bh-rule-bottom">
-          <div class="t-label text-[#77736b]">BUYER ENQUIRIES</div>
-          <h2 class="t-h2">Share your procurement requirements.</h2>
+      <section id="buyer-form" class="story-section">
+        <div class="story-heading">
+          <div class="t-label"><span>02</span> / BUYER ENQUIRIES</div>
+          <h2 class="t-h2">Tell us what <span class="text-[#77736b] font-normal">you need.</span></h2>
         </div>
 
+        <p class="t-body text-[#4b4843]">Include product codes, quantities and the delivery site so we can check stock and lead times.</p>
         <form
           class="space-y-8"
           method="post"

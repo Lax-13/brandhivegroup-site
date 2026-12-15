@@ -57,8 +57,8 @@
     <a class="t-label" href="./components.html">Components ↗</a>
     <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 bh-rule-bottom">
       <div class="space-y-3">
-        <div class="t-label text-[#ff5c35]">BRANDHIVE COMPLETE IMAGERY SYSTEM · 37 COHESIVE ASSETS</div>
-        <h1 class="t-h1">One visual world.<br /><span class="text-[#77736b] font-normal">Thresholds to cartography.</span></h1>
+        <div class="t-label text-[#ff5c35]">Brandhive field library · 37 images</div>
+        <h1 class="t-h1">Trade imagery<br /><span class="text-[#77736b] font-normal">by subject and scale.</span></h1>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="filterShot('ALL', this)" class="shot-btn pill-btn !bg-[#ff5c35] !text-[#131313] !border-[#ff5c35]">All (37)</button>
@@ -130,17 +130,14 @@
         <article class="space-y-3 pb-6 bh-rule-bottom">
           <div class="bh-photo-stage bh-halftone aspect-[16/10] w-full">
             <img src="${src}" alt="${img.title}" loading="lazy" />
-            <div class="bh-field-tag bottom-4 left-4">
-              <div class="t-label !text-[9px] text-[#ffe66c]">${img.id} / ${img.tag}</div>
-              <div class="text-xs text-white/90 mt-0.5">${img.use}</div>
-            </div>
           </div>
-          <div class="flex items-center justify-between gap-4 pt-1">
-            <div>
-              <div class="font-medium text-base tracking-tight">${img.title}</div>
-              <div class="t-label !text-[10px] text-[#77736b] mt-0.5">${img.file.replace('./assets/', '')}</div>
+          <div class="t-label !text-[10px] text-[#635f56]">${img.id} / ${img.tag}</div>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h2 class="font-medium text-lg tracking-tight">${img.title}</h2>
+              <p class="text-sm text-[#635f56] mt-1">${img.use}</p>
             </div>
-            <a href="${img.file}" download class="pill-btn pill-btn-dark !py-1.5 !px-3.5">Download ↓</a>
+            <a href="${img.file}" download aria-label="Download ${img.title}" class="pill-btn pill-btn-dark !py-1.5 !px-3.5">Download ↓</a>
           </div>
         </article>
       `; }).join('');

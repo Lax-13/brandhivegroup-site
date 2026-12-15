@@ -161,20 +161,22 @@
     <!-- 05. DRAGGABLE BEFORE/AFTER OPTICAL COHESION COMPARATOR -->
     <section class="space-y-5">
       <div class="flex items-center justify-between pb-3 bh-rule-bottom">
-        <div><span class="t-label text-[#ff5c35]">05 / OPTICAL GRADE</span><h2 class="t-h3 mt-0.5">Before / After Soft-Light &amp; Halftone Comparator</h2></div>
+        <div><span class="t-label text-[#ff5c35]">05 / OPTICAL GRADE</span><h2 class="t-h3 mt-0.5">Compare the original and graded image</h2></div>
         <button onclick="copyComp('nc-05')" class="pill-btn pill-btn-dark">Copy HTML</button>
       </div>
       <div id="nc-05" class="space-y-3">
         <div class="relative aspect-[21/9] w-full overflow-hidden bg-[#131313]">
-          <img src="./assets/photo-threshold.webp" alt="Raw photo" class="w-full h-full object-cover" />
-          <div id="comp-overlay" class="absolute inset-0 bh-photo-stage bh-halftone" style="clip-path: inset(0 50% 0 0);">
-            <img src="./assets/photo-threshold.webp" alt="Brandhive graded photo" class="w-full h-full object-cover" />
+          <img src="./assets/bh-01-coastal-threshold.jpg" alt="Original coastal view" class="w-full h-full object-cover" />
+          <div id="comp-overlay" class="!absolute inset-0 bh-photo-stage bh-halftone" style="clip-path: inset(0 50% 0 0);">
+            <img src="./assets/bh-01-coastal-threshold.jpg" alt="Brandhive graded photo" class="w-full h-full object-cover" />
           </div>
           <div id="comp-line" class="absolute top-0 bottom-0 w-[2px] bg-[#ffe66c] pointer-events-none" style="left:50%"></div>
-          <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#131313]/85 text-[#ffe66c] t-label !text-[9px]">BRANDHIVE GRADE (20% SOFT-LIGHT + HALFTONE)</span>
-          <span class="absolute top-3 right-3 px-2.5 py-1 bg-[#131313]/85 text-white/75 t-label !text-[9px]">RAW FRAME</span>
         </div>
-        <input id="comp-slider" type="range" min="0" max="100" value="50" class="w-full accent-[#131313]" />
+        <div class="flex items-center justify-between gap-4 t-label text-[#635f56]">
+          <span>Soft light and halftone</span>
+          <span class="text-right">Original image</span>
+        </div>
+        <input id="comp-slider" aria-label="Share of graded image" type="range" min="0" max="100" value="50" class="w-full accent-[#131313]" />
       </div>
     </section>
 

@@ -268,14 +268,14 @@
         <span class="t-label text-[#77736b]"><a href="./governance.html" class="hover:underline">Ownership and governance ↗</a></span>
       </div>
 
-      <h2 class="font-medium tracking-[-0.05em] leading-[0.86] text-[clamp(48px,8.5vw,124px)]">
+      <h2 class="font-medium tracking-[-0.05em] leading-[0.96] text-[clamp(34px,10.8vw,116px)]">
         We build and own<br />
         <span class="text-[#77736b] font-normal">trade businesses.</span>
       </h2>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 bh-rule-top items-end">
         <p class="t-body text-[#4b4843] lg:col-span-6">
-          Our South African businesses connect local and global manufacturers with institutional buyers. We sign the supply contract and stand behind delivery.
+          Our distribution businesses connect South African and global manufacturers with institutional buyers.
         </p>
         <div class="lg:col-span-6 flex flex-col sm:flex-row lg:justify-end gap-3">
           <a href="./buyers.html" class="pill-btn pill-btn-dark w-full sm:w-auto">Institutional Buyers →</a>
@@ -283,14 +283,15 @@
         </div>
       </div>
 
-      <!-- Panoramic 21:9 Grounded Field Photograph (Scroll-Scrubbed Curtain Reveal) -->
-      <div id="pano-curtain" class="bh-photo-stage bh-halftone bh-curtain aspect-[21/9] w-full">
-        <img id="pano-img" src="./assets/bh-04-freight-overpass.jpg" alt="Southern African logistics and supply corridor" loading="lazy" class="will-change-transform" />
-        <div class="bh-field-tag bottom-5 left-5">
-          <div class="t-label !text-[9px] text-[#ffe66c]">SOUTH AFRICA → SOUTHERN AFRICA</div>
-          <div class="text-xs text-white/90 mt-0.5">Local contracts, regional distribution and supply continuity</div>
+      <figure>
+        <div id="pano-curtain" class="bh-photo-stage bh-halftone bh-curtain aspect-[21/9] w-full">
+          <img id="pano-img" src="./assets/bh-04-freight-overpass.jpg" alt="A freight truck passes beneath a concrete overpass" loading="lazy" class="will-change-transform" />
         </div>
-      </div>
+        <figcaption class="flex flex-wrap items-baseline justify-between gap-3 mt-4">
+          <span class="t-label text-[#635f56]">South Africa → Southern Africa</span>
+          <a href="./markets.html" class="text-sm hover:underline">Explore our regional markets ↗</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -301,9 +302,9 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 bh-rule-bottom items-center">
         <div class="lg:col-span-5 space-y-6">
           <div class="t-label text-[#ff5c35]">02 / COMMERCIAL EXECUTION</div>
-          <h2 class="t-h2">We contract directly. <span class="text-[#77736b] font-normal">We answer for delivery.</span></h2>
+          <h2 class="t-h2">We sign the contract. <span class="text-[#77736b] font-normal">We manage delivery.</span></h2>
           <p class="t-body text-[#4b4843]">
-            We check stock, pricing and technical fit in parallel so buyers can assess cost and delivery dates together.
+            We check specifications, price and stock in parallel, then confirm delivery terms in writing.
           </p>
 
           <!-- Scroll-Linked Hex-Orbit + Supply ↔ Demand Magnetic Lock-In -->
@@ -325,7 +326,7 @@
                 <span id="lock-demand" class="px-2.5 py-1 rounded-full bg-[#ffe66c] text-[#131313] will-change-transform">BUYER DEMAND</span>
               </div>
               <div class="flex items-center justify-between">
-                <span id="lock-status" class="t-label !text-[9px] text-[#77736b]">SCROLL TO ALIGN</span>
+                <span id="lock-status" class="t-label !text-[9px] text-[#77736b]">SUPPLY REVIEW</span>
                 <a href="./buyers.html#buyer-form" class="t-label !text-[9px] text-[#ff5c35] hover:underline">BUYER ENQUIRIES →</a>
               </div>
             </div>
@@ -364,8 +365,8 @@
 
       <div class="flex flex-wrap items-end justify-between gap-4 pb-5 bh-rule-bottom">
         <div>
-          <div class="t-label text-[#77736b]">03 / REGIONAL GROWTH</div>
-          <h2 class="t-h2 mt-1">South African base. <span class="text-[#77736b] font-normal">Southern African reach.</span></h2>
+          <div class="t-label text-[#77736b]">03 / SUPPLY MARKETS</div>
+          <h2 class="t-h2 mt-1">Four supply markets. <span class="text-[#77736b] font-normal">One local contract.</span></h2>
         </div>
         <span class="t-label text-[#77736b]"><a href="./markets.html" class="hover:underline">Explore our markets ↗</a></span>
       </div>
@@ -533,7 +534,7 @@
         lockBridge.style.width = `${Math.round(p * 100)}%`;
         lockSupply.style.transform = `translateX(${Math.round(p * 6)}px)`;
         lockDemand.style.transform = `translateX(${-Math.round(p * 6)}px)`;
-        lockStatus.textContent = p > 0.85 ? 'SUPPLY AND DEMAND ALIGNED' : 'SCROLL TO ALIGN';
+        lockStatus.textContent = p > 0.85 ? 'CONTRACT DELIVERY' : 'SUPPLY REVIEW';
         lockStatus.style.color = p > 0.85 ? '#131313' : '#77736b';
       }
     }
