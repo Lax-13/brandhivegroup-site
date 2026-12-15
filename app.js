@@ -12,6 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Keep the topic editable when a partner arrives from Governance.
+  const credentials = document.getElementById('top-cred');
+  if (credentials && new URLSearchParams(location.search).get('topic') === 'credentials_request') {
+    credentials.checked = true;
+  }
+
   // 2. Progressive Enhancement for Buzz-Native Intake Forms
   const queryIntakeBase = new URLSearchParams(window.location.search).get('intake_base');
   const DEFAULT_API_BASE = window.BRANDHIVE_INTAKE_BASE

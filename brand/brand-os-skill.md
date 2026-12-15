@@ -9,7 +9,7 @@ description: Single source of truth for Brandhive's visual design system, verbal
 **Coherence Principle:** Consistent does not mean identical. Brandhive behaves like jazz—coherent across every market moment, never a rigid monolith.
 
 ## 1. Non-Negotiable External Positioning (Trade House Charter)
-- Externally (`brandhivegroup.com`, proposals, buyer/supplier/OEM outreach, decks, social), Brandhive is strictly a **South African commercial holding group**.
+- Externally (`brandhivegroup.com`, proposals, buyer/supplier/OEM outreach, decks, social), Brandhive is strictly a **South African trade house**.
 - **Anchor:** South Africa (`ZA`) — CIPC `2023/600087/07` · CSD `MAAA1734887`.
 - **SADC Horizon:** Namibia (`NA`), Botswana (`BW`), Zambia (`ZM`), Mozambique (`MZ`).
 - **Global OEM Corridors:** South Africa, Germany / Europe, India, China.

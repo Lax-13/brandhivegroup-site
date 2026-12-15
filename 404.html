@@ -1,39 +1,96 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found — Brandhive</title>
-  <!-- Brandhive Brand OS: Inter + JetBrains Mono | #F2EFE7 #131313 #FFE66C -->
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="description" content="Return to Brandhive or use the links to reach our commercial team." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./site.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/editorial.css" />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/corporate.css" />
 </head>
-<body>
-  <main class="shell" style="min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding-block:64px;">
-    <div class="brand-link" style="margin-bottom:8px;">
-      <svg width="26" height="26" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-        <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-        <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-        <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-        <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
-      </svg>
-      <span>Brandhive</span>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+  <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <aside class="company-rail lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 md:p-12 flex flex-col justify-between gap-10">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <a href="/index.html" class="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+            <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+          </svg>
+          <span class="font-semibold text-base tracking-tight">Brandhive</span>
+        </a>
+        <nav class="flex gap-4 t-label !text-[10px]" aria-label="Primary">
+          <a class="text-white/70 hover:text-white" href="/index.html">Home</a>
+          <a class="text-[#ff5c35]" href="#directory">Menu ↓</a>
+        </nav>
+      </header>
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">404 / Page Not Found</div>
+        <h1 class="t-h1">This page<br /><span class="text-white/50">is unavailable.</span></h1>
+        <p class="t-body text-white/75">Return to Brandhive or use the links to reach our commercial team.</p>
+        <div class="pt-6 bh-rule-top-dark">
+          <a class="pill-btn pill-btn-light" href="/">Return to Brandhive →</a>
+        </div>
+      </div>
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap gap-3 justify-between t-label !text-[10px] text-white/55">
+        <span>CIPC 2023/600087/07</span><span>CSD MAAA1734887</span>
+      </div>
+    </aside>
+    <main id="main" class="lg:col-span-7 min-w-0 divide-y divide-[#131313]/15">
+      <div class="bh-photo-stage bh-halftone aspect-[16/8] w-full">
+        <img src="/assets/bh-01-coastal-threshold.jpg" alt="Coastline viewed through an open doorway" fetchpriority="high" />
+      </div>
+
+      <section id="section-1" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">01</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Directory</div>
+          <h2 class="t-h2">Find the right <span class="text-[#77736b] font-normal">commercial contact.</span></h2>
+        </div>
+        <div class="flex flex-wrap gap-3"><a class="pill-btn pill-btn-dark" href="/buyers.html">Buyer Enquiries →</a><a class="pill-btn pill-btn-dark" href="/suppliers.html">Supply Partnerships →</a><a class="pill-btn pill-btn-dark" href="/contact.html">Corporate Enquiries →</a></div>
+      </section>
+    </main>
+  </div>
+  <footer id="directory" class="bg-[#131313] text-[#f2efe7]">
+    <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="text-sm font-semibold">Brandhive (Pty) Ltd — South African Trade House</div>
+        <div class="t-label !text-[10px] text-white/55">CIPC 2023/600087/07 • CSD MAAA1734887 • BENONI, SOUTH AFRICA</div>
+      </div>
+      <nav aria-label="Site links" class="flex flex-wrap gap-x-6 gap-y-4 t-label !text-[10px] text-white/65 max-w-xl">
+        <a href="/index.html" class="hover:text-[#ffe66c]">Home</a>
+        <a href="/buyers.html" class="hover:text-[#ffe66c]">Buyers</a>
+        <a href="/suppliers.html" class="hover:text-[#ffe66c]">Suppliers</a>
+        <a href="/capabilities.html" class="hover:text-[#ffe66c]">Capabilities</a>
+        <a href="/about.html" class="hover:text-[#ffe66c]">About</a>
+        <a href="/markets.html" class="hover:text-[#ffe66c]">Markets</a>
+        <a href="/governance.html" class="hover:text-[#ffe66c]">Governance</a>
+        <a href="/contact.html" class="hover:text-[#ffe66c]">Corporate Enquiries</a>
+        <a href="/privacy.html" class="hover:text-[#ffe66c]">Privacy</a>
+        <a href="/brand/index.html" class="hover:text-[#ffe66c]">Brand OS</a>
+      </nav>
     </div>
-    <span class="eyebrow">404 / Route Not Found</span>
-    <h1 style="max-width:16ch;">
-      This page is unavailable.
-    </h1>
-    <p style="max-width:480px;">
-      Return to the homepage or contact the group office (<span class="mono">admin@brandhivegroup.com</span>) or procurement team (<span class="mono">rfq@brandhivegroup.com</span>).
-    </p>
-    <div class="btn-row">
-      <a href="./" class="btn btn-primary">Return to Brandhive &rarr;</a>
-      <a href="./buyers.html" class="btn btn-secondary">Buyer Enquiries</a>
-    </div>
-  </main>
+  </footer>
+
 </body>
 </html>

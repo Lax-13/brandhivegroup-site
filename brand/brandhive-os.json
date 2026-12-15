@@ -60,13 +60,13 @@
   },
   "verbal": {
     "conviction_pov": "Brandhive builds and owns businesses that connect manufacturers with institutional demand. Our trade house stands behind each transaction.",
-    "positioning_guardrail": "Lead with a South African commercial holding group. Show direct commercial accountability, ethical trade and disciplined regional growth.",
+    "positioning_guardrail": "Lead with a South African trade house. Show direct commercial accountability, ethical trade and disciplined regional growth.",
     "by_audience": {
       "investor_partner": {
         "label": "Investor / Executive Partner",
         "tone": "Institutional, evidence-led, calm authority",
         "example": "Brandhive builds and owns distribution businesses for institutional supply.",
-        "why": "Executives trust quantified commercial velocity and clear economic theses over agency poetry."
+        "why": "Identify who owns the business and who carries the commercial risk."
       },
       "active_partner": {
         "label": "Active Supply / Demand Partner",
@@ -186,15 +186,15 @@
       "name": "Buyer Intake Acknowledgement",
       "tag": "COMMERCIAL DESK",
       "subject": "Enquiry Received — Ref [BH-BUY-XXXX] — Brandhive",
-      "preheader": "Your procurement specification is logged with our Johannesburg commercial desk.",
+      "preheader": "Your procurement specification is logged with our Benoni office.",
       "headline": "Specification Logged & Assigned",
       "body": [
         "Good day [Buyer Name],",
-        "We have logged your procurement enquiry under reference [BH-BUY-XXXX]. Our commercial desk is validating SABS/SANS specification equivalence and confirming direct OEM / authorized distributor pricing.",
-        "You will receive a structured landed-cost proposal and delivery schedule within 24 business hours."
+        "We received your enquiry under reference [BH-BUY-XXXX]. We are checking specifications, availability and pricing with the manufacturer or authorised distributor.",
+        "We will confirm pricing and delivery dates once we verify availability."
       ],
       "cta_label": "Reference: BH-BUY-XXXX",
-      "meta": "SOUTH AFRICAN COMMERCIAL HOLDING GROUP • ZA / SADC"
+      "meta": "SOUTH AFRICAN TRADE HOUSE • ZA / SADC"
     },
     {
       "id": "partner-allocation",
@@ -205,11 +205,11 @@
       "headline": "72-Hour Supply Allocation Window",
       "body": [
         "Good day [Partner Name],",
-        "We have matched verified institutional demand to your active supply catalog. Please confirm unit allocation, dispatch readiness, and pro-forma terms within 72 hours so we can lock the fulfillment schedule.",
+        "Please confirm the available quantity, dispatch date and payment terms for the attached requirement.",
         "All correspondence remains on this thread for audit continuity."
       ],
       "cta_label": "Confirm Allocation",
-      "meta": "BRANDHIVE PRINCIPAL SUPPLY GROUP • JOHANNESBURG"
+      "meta": "BRANDHIVE • BENONI, SOUTH AFRICA"
     }
   ],
   "prompt_starters": [
@@ -217,7 +217,7 @@
       "id": "landing-page",
       "category": "Web / UI",
       "title": "Build a Brandhive Landing Section",
-      "prompt": "Using Brandhive Brand OS v2.0 (tokens.css + brandhive-os.json), design a responsive HTML/CSS section in Warm Editorial Cream (#F2EFE7) and Obsidian Ink (#131313) with Signal Vermilion (#FF5C35) reserved strictly for the primary CTA. Use Inter (tight display leading 0.90) paired with JetBrains Mono uppercase metadata. Position Brandhive strictly as a South African commercial holding group—zero generic B2B buzzwords."
+      "prompt": "Using Brandhive Brand OS v2.0 (tokens.css + brandhive-os.json), design a responsive HTML/CSS section in Warm Editorial Cream (#F2EFE7) and Obsidian Ink (#131313) with Signal Vermilion (#FF5C35) reserved strictly for the primary CTA. Use Inter (tight display leading 0.90) paired with JetBrains Mono uppercase metadata. Position Brandhive strictly as a South African trade house—zero generic B2B buzzwords."
     },
     {
       "id": "commercial-email",

@@ -52,9 +52,9 @@
   <main class="bh-frame py-14 md:py-20 space-y-24">
 
     <section class="space-y-4 pb-10 bh-rule-bottom">
-      <div class="t-label text-[#ff5c35]">10 NEW COMMERCIAL &amp; EDITORIAL INSTRUMENTS</div>
-      <h1 class="t-h1">Expanded toolkit.<br /><span class="text-[#77736b] font-normal">Built for real trade.</span></h1>
-      <p class="t-body text-[#4b4843]">Ten net-new interactive Brandhive components—zero duplicates of the home page. Every specimen is live, hairline-ruled, and ready to copy.</p>
+      <div class="t-label text-[#ff5c35]">BRANDHIVE COMPONENT LIBRARY</div>
+      <h1 class="t-h1">Commercial components<br /><span class="text-[#77736b] font-normal">for institutional trade.</span></h1>
+      <p class="t-body text-[#4b4843]">These ten examples use illustrative costs, timeframes and product data for design review.</p>
     </section>
 
     <!-- 01. INTERACTIVE LANDED-COST ZAR ESTIMATOR -->
@@ -124,9 +124,9 @@
         </div>
         <div id="step-stage" class="p-8 bg-[#131313] text-[#f2efe7] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-1.5">
-            <div id="step-tag" class="t-label !text-[10px] text-[#ffe66c]">HOUR 00–02 · JOHANNESBURG DESK</div>
+            <div id="step-tag" class="t-label !text-[10px] text-[#ffe66c]">01 · TECHNICAL REVIEW</div>
             <div id="step-title" class="t-h3">Requirement Logged &amp; Spec Validated</div>
-            <p id="step-desc" class="t-body text-white/70">Assigned a BH-BUY-* reference. Part numbers, SABS/SANS equivalence, and delivery corridor verified immediately.</p>
+            <p id="step-desc" class="t-body text-white/70">We review part numbers, applicable standards and the delivery site.</p>
           </div>
           <span id="step-num" class="font-mono text-5xl font-semibold text-white/15 tabular-nums">01</span>
         </div>
@@ -255,7 +255,7 @@
         <button onclick="copyComp('nc-10')" class="pill-btn pill-btn-dark">Copy HTML</button>
       </div>
       <div id="nc-10" class="max-w-md bg-[#131313] text-[#f2efe7] p-3 rounded-full flex items-center justify-between gap-2 shadow-xl">
-        <span class="pl-3 flex items-center gap-2 t-label !text-[9px] text-white/70"><span class="w-2 h-2 rounded-full bg-[#ff5c35]"></span>24H DESK</span>
+        <span class="pl-3 flex items-center gap-2 t-label !text-[9px] text-white/70"><span class="w-2 h-2 rounded-full bg-[#ff5c35]"></span>BUYER ENQUIRIES</span>
         <div class="flex gap-1.5">
           <a href="./suppliers.html#supplier-form" class="px-3.5 py-2 rounded-full border border-white/25 t-label !text-[10px]">OEM</a>
           <a href="./buyers.html#buyer-form" class="px-4 py-2 rounded-full bg-[#ff5c35] text-[#131313] t-label !text-[10px]">Submit RFQ →</a>
@@ -299,9 +299,9 @@
 
     // 03 Scrubber
     const STEPS = [
-      ['HOUR 00–02 · JOHANNESBURG DESK', 'Requirement Logged & Spec Validated', 'Assigned a BH-BUY-* reference. Part numbers, SABS/SANS equivalence, and delivery corridor verified immediately.', '01'],
-      ['HOUR 02–18 · DIRECT OEM & DIST.', 'Factory & Tier-1 Pricing Locked', 'Direct quotes harvested from South Africa, Germany, India, or China with compliance datasheets and lead times.', '02'],
-      ['HOUR 18–24 · PRINCIPAL OFFER', 'Landed ZAR Proposal Delivered', 'Structured commercial offer issued with clear delivery schedule across ZA, NA, BW, ZM, or MZ.', '03']
+      ['01 · TECHNICAL REVIEW', 'Requirement Logged & Spec Validated', 'We review part numbers, applicable standards and the delivery site.', '01'],
+      ['02 · SUPPLIER TERMS', 'Factory & Tier-1 Pricing Locked', 'We confirm stock, warranty cover and lead times with the manufacturer or authorised distributor.', '02'],
+      ['03 · WRITTEN QUOTATION', 'Landed ZAR Proposal Delivered', 'We set out price, delivery dates and responsibility for freight in writing.', '03']
     ];
     function setStep(i, btn) {
       btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
@@ -319,7 +319,7 @@
       { o: 'DE', name: 'Precision Electrical Switchgear & Test Instruments', sla: 'EXW / CIF' },
       { o: 'IN', name: 'Industrial Consumables & SABS Cable Assemblies', sla: 'FOB / CIF' },
       { o: 'CN', name: 'Rugged AIDC Mobility, Barcode & POS Hardware', sla: 'FOB / DDP' },
-      { o: 'ZA', name: 'Institutional Print, PPE & Safety Gear', sla: '24h Stock' }
+      { o: 'ZA', name: 'Institutional Print, PPE & Safety Gear', sla: 'Check stock' }
     ];
     function filterCat(o, btn) {
       if (btn) { btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }

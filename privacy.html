@@ -1,115 +1,126 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Notice &amp; Website Terms (POPIA) | Brandhive</title>
-  <meta name="description" content="BRANDHIVE (Pty) Ltd Privacy Notice under South Africa's Protection of Personal Information Act (POPIA) and Website Terms of Use." />
-  <link rel="canonical" href="https://brandhivegroup.com/privacy.html" />
+  <title>Privacy and Terms — Brandhive</title>
+  <meta name="description" content="This notice applies to BRANDHIVE (Pty) Ltd, registration 2023/600087/07, from 1 December 2026." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./site.css" />
+  <link rel="stylesheet" href="./editorial.css" />
+  <link rel="canonical" href="https://brandhivegroup.com/privacy.html" />
+  <link rel="stylesheet" href="./corporate.css" />
 </head>
-<body>
-  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="shell header-bar">
-      <a href="./" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-          <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-          <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-          <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
-        </svg>
-        <span>Brandhive</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="./">Home</a></li>
-          <li><a href="./capabilities.html">Capabilities</a></li>
-          <li><a href="./buyers.html">For Buyers</a></li>
-          <li><a href="./suppliers.html">For Suppliers</a></li>
-          <li><a href="./about.html">About</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a href="./buyers.html" class="btn btn-primary">Buyer Enquiries</a>
-      </div>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
-    </div>
-    <div id="mobile-drawer" class="mobile-drawer" hidden>
-      <div class="shell">
-        <nav aria-label="Mobile">
-          <ul class="mobile-nav-list">
-            <li><a href="./">Home</a></li>
-            <li><a href="./capabilities.html">Capabilities &amp; Industries</a></li>
-            <li><a href="./buyers.html">For Buyers</a></li>
-            <li><a href="./suppliers.html">For Suppliers</a></li>
-            <li><a href="./about.html">About</a></li>
-            <li><a href="./contact.html">Contact</a></li>
-          </ul>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+  <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <aside class="company-rail lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 md:p-12 flex flex-col justify-between gap-10">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+            <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+          </svg>
+          <span class="font-semibold text-base tracking-tight">Brandhive</span>
+        </a>
+        <nav class="flex gap-4 t-label !text-[10px]" aria-label="Primary">
+          <a class="text-white/70 hover:text-white" href="./index.html">Home</a>
+          <a class="text-[#ff5c35]" href="#directory">Menu ↓</a>
         </nav>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <div class="shell">
-        <span class="eyebrow">Legal &amp; Data Protection</span>
-        <h1 id="main-title" tabindex="-1" class="hero-display">Privacy notice and website terms.</h1>
-        <p class="hero-sub">Effective date: 1 December 2026 &middot; Responsible Party: BRANDHIVE (Pty) Ltd (Reg: 2023/600087/07).</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="shell" style="max-width:840px;margin-inline:0;">
-        <div class="panel" style="gap:24px;">
-          <div>
-            <h2 style="font-size:1.35rem;margin-bottom:8px;">1. Our responsibilities under POPIA</h2>
-            <p>BRANDHIVE (Pty) Ltd (&ldquo;Brandhive&rdquo;) processes personal and juristic-person information in accordance with the Protection of Personal Information Act, 4 of 2013 (&ldquo;POPIA&rdquo;) of the Republic of South Africa.</p>
-          </div>
-
-          <div>
-            <h2 style="font-size:1.35rem;margin-bottom:8px;">2. What information we collect</h2>
-            <p>We collect only the business contact, organisation, procurement-specification, and supplier-capability information that you voluntarily submit through our Buyer Enquiry, Supplier Registration, or General Enquiry forms, or via direct email correspondence.</p>
-          </div>
-
-          <div>
-            <h2 style="font-size:1.35rem;margin-bottom:8px;">3. How we protect your information</h2>
-            <p>Submitted information is used solely to evaluate purchasing requirements, verify supplier credentials, coordinate authorised sourcing, and maintain commercial records. Uploaded supporting specifications and company profiles are stored on restricted-access server directories and are never made publicly accessible. We do not sell personal or supplier information to third parties.</p>
-          </div>
-
-          <div>
-            <h2 style="font-size:1.35rem;margin-bottom:8px;">4. Your rights under POPIA</h2>
-            <p>You may request access to, correction of, or deletion of your submitted information (subject to statutory record-keeping obligations) by contacting <a href="mailto:admin@brandhivegroup.com" class="mono" style="text-decoration:underline;">admin@brandhivegroup.com</a> at 66 High Road, Norton Park, Benoni, 1509, Gauteng. You also have the right to lodge a complaint with the Information Regulator (South Africa).</p>
-          </div>
-
-          <div>
-            <h2 style="font-size:1.35rem;margin-bottom:8px;">5. Terms of website use</h2>
-            <p>Content on this website provides general corporate information about Brandhive&rsquo;s capabilities and does not constitute a binding commercial offer. Buyer enquiries confirm receipt for evaluation only until a formal written Brandhive quotation is issued and accepted. Supplier registration is subject to verification and does not guarantee RFQs or purchase orders.</p>
-          </div>
+      </header>
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">08 / Privacy and Terms</div>
+        <h1 class="t-h1">How we use<br /><span class="text-white/50">your information.</span></h1>
+        <p class="t-body text-white/75">This notice applies to BRANDHIVE (Pty) Ltd, registration 2023/600087/07, from 1 December 2026.</p>
+        <div class="pt-6 bh-rule-top-dark">
+          <a class="pill-btn pill-btn-light" href="mailto:admin@brandhivegroup.com">Privacy Enquiries →</a>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>&copy; 2026 BRANDHIVE (PTY) LTD &middot; REG 2023/600087/07 &middot; CSD MAAA1734887</span>
-        <span><a href="./">Home</a> &middot; <a href="./contact.html">Contact</a></span>
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap gap-3 justify-between t-label !text-[10px] text-white/55">
+        <span>CIPC 2023/600087/07</span><span>CSD MAAA1734887</span>
       </div>
+    </aside>
+    <main id="main" class="lg:col-span-7 min-w-0 divide-y divide-[#131313]/15">
+
+
+      <section id="section-1" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">01</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Privacy notice</div>
+          <h2 class="t-h2">Our responsibilities <span class="text-[#77736b] font-normal">under POPIA</span></h2>
+        </div>
+        <p class="t-body text-[#4b4843]">BRANDHIVE (Pty) Ltd (&ldquo;Brandhive&rdquo;) processes personal and juristic-person information in accordance with the Protection of Personal Information Act, 4 of 2013 (&ldquo;POPIA&rdquo;) of the Republic of South Africa.</p>
+      </section>
+      <section id="section-2" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">02</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Privacy notice</div>
+          <h2 class="t-h2">What information <span class="text-[#77736b] font-normal">we collect</span></h2>
+        </div>
+        <p class="t-body text-[#4b4843]">We collect only the business contact, organisation, procurement-specification, and supplier-capability information that you voluntarily submit through our Buyer Enquiry, Supplier Registration, or General Enquiry forms, or via direct email correspondence.</p>
+      </section>
+      <section id="section-3" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">03</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Privacy notice</div>
+          <h2 class="t-h2">How we protect <span class="text-[#77736b] font-normal">your information</span></h2>
+        </div>
+        <p class="t-body text-[#4b4843]">Submitted information is used solely to evaluate purchasing requirements, verify supplier credentials, coordinate authorised sourcing, and maintain commercial records.</p><p class="t-body text-[#4b4843]">Uploaded supporting specifications and company profiles are stored on restricted-access server directories and are never made publicly accessible.</p><p class="t-body text-[#4b4843]">We do not sell personal or supplier information to third parties.</p>
+      </section>
+      <section id="section-4" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">04</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Privacy notice</div>
+          <h2 class="t-h2">Your rights <span class="text-[#77736b] font-normal">under POPIA</span></h2>
+        </div>
+        <p class="t-body text-[#4b4843]">You may request access to, correction of, or deletion of your submitted information (subject to statutory record-keeping obligations) by contacting <a href="mailto:admin@brandhivegroup.com" class="mono" style="text-decoration:underline;">admin@brandhivegroup.com</a> at 66 High Road, Norton Park, Benoni, 1509, Gauteng.</p><p class="t-body text-[#4b4843]">You also have the right to lodge a complaint with the Information Regulator (South Africa).</p>
+      </section>
+      <section id="section-5" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">05</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Website terms</div>
+          <h2 class="t-h2">Terms of <span class="text-[#77736b] font-normal">website use</span></h2>
+        </div>
+        <p class="t-body text-[#4b4843]">Content on this website provides general corporate information about Brandhive&rsquo;s capabilities and does not constitute a binding commercial offer.</p><p class="t-body text-[#4b4843]">Buyer enquiries confirm receipt for evaluation only until a formal written Brandhive quotation is issued and accepted.</p><p class="t-body text-[#4b4843]">Supplier registration is subject to verification and does not guarantee RFQs or purchase orders.</p>
+      </section>
+    </main>
+  </div>
+  <footer id="directory" class="bg-[#131313] text-[#f2efe7]">
+    <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="text-sm font-semibold">Brandhive (Pty) Ltd — South African Trade House</div>
+        <div class="t-label !text-[10px] text-white/55">CIPC 2023/600087/07 • CSD MAAA1734887 • BENONI, SOUTH AFRICA</div>
+      </div>
+      <nav aria-label="Site links" class="flex flex-wrap gap-x-6 gap-y-4 t-label !text-[10px] text-white/65 max-w-xl">
+        <a href="./index.html" class="hover:text-[#ffe66c]">Home</a>
+        <a href="./buyers.html" class="hover:text-[#ffe66c]">Buyers</a>
+        <a href="./suppliers.html" class="hover:text-[#ffe66c]">Suppliers</a>
+        <a href="./capabilities.html" class="hover:text-[#ffe66c]">Capabilities</a>
+        <a href="./about.html" class="hover:text-[#ffe66c]">About</a>
+        <a href="./markets.html" class="hover:text-[#ffe66c]">Markets</a>
+        <a href="./governance.html" class="hover:text-[#ffe66c]">Governance</a>
+        <a href="./contact.html" class="hover:text-[#ffe66c]">Corporate Enquiries</a>
+        <a href="./privacy.html" class="hover:text-[#ffe66c]">Privacy</a>
+        <a href="./brand/index.html" class="hover:text-[#ffe66c]">Brand OS</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
 </body>
 </html>

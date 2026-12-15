@@ -1,220 +1,156 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commercial Operations — Brandhive</title>
-  <meta name="description" content="Brandhive manages technical sourcing, commercial terms and delivery for institutional supply contracts in South Africa." />
-  <link rel="canonical" href="https://brandhivegroup.com/capabilities.html" />
+  <title>Capabilities — Brandhive</title>
+  <meta name="description" content="We take responsibility for technical sourcing, commercial terms and delivery on individual orders and multi-year agreements." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <!-- Brandhive Brand OS: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./site.css" />
+  <link rel="stylesheet" href="./editorial.css" />
+  <link rel="canonical" href="https://brandhivegroup.com/capabilities.html" />
+  <link rel="stylesheet" href="./corporate.css" />
 </head>
-<body>
-  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="shell header-bar">
-      <a href="./" class="brand-link">
-        <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" fill="#131313"/>
-          <circle cx="48" cy="48" r="24" stroke="#F2EFE7" stroke-width="3.2" fill="none"/>
-          <circle cx="48" cy="48" r="11.5" fill="#FFE66C"/>
-          <circle cx="68" cy="33" r="5.5" fill="#FF5C35"/>
-        </svg>
-        <span>Brandhive</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="./">Home</a></li>
-          <li><a href="./capabilities.html" aria-current="page">Capabilities</a></li>
-          <li><a href="./buyers.html">For Buyers</a></li>
-          <li><a href="./suppliers.html">For Suppliers</a></li>
-          <li><a href="./about.html">About</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a href="./suppliers.html" class="btn btn-secondary">Explore a Partnership</a>
-        <a href="./buyers.html" class="btn btn-primary">Buyer Enquiries</a>
-      </div>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
-    </div>
-    <div id="mobile-drawer" class="mobile-drawer" hidden>
-      <div class="shell">
-        <nav aria-label="Mobile">
-          <ul class="mobile-nav-list">
-            <li><a href="./">Home</a></li>
-            <li><a href="./capabilities.html" aria-current="page">Capabilities &amp; Industries</a></li>
-            <li><a href="./buyers.html">For Buyers</a></li>
-            <li><a href="./suppliers.html">For Suppliers</a></li>
-            <li><a href="./about.html">About</a></li>
-            <li><a href="./contact.html">Contact</a></li>
-          </ul>
+<body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
+  <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <aside class="company-rail lg:col-span-5 bg-[#131313] text-[#f2efe7] p-7 md:p-12 flex flex-col justify-between gap-10">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Brandhive mark">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#F2EFE7" />
+            <circle cx="18" cy="18" r="9.5" stroke="#131313" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="4.5" fill="#FFE66C" />
+            <circle cx="26" cy="12" r="2.2" fill="#FF5C35" />
+          </svg>
+          <span class="font-semibold text-base tracking-tight">Brandhive</span>
+        </a>
+        <nav class="flex gap-4 t-label !text-[10px]" aria-label="Primary">
+          <a class="text-white/70 hover:text-white" href="./index.html">Home</a>
+          <a class="text-[#ff5c35]" href="#directory">Menu ↓</a>
         </nav>
+      </header>
+      <div class="space-y-6">
+        <div class="t-label text-[#ffe66c]">03 / Capabilities</div>
+        <h1 class="t-h1">We manage<br /><span class="text-white/50">supply contracts.</span></h1>
+        <p class="t-body text-white/75">We take responsibility for technical sourcing, commercial terms and delivery on individual orders and multi-year agreements.</p>
+        <div class="pt-6 bh-rule-top-dark">
+          <a class="pill-btn pill-btn-light" href="./buyers.html#buyer-form">Buyer Enquiries →</a>
+        </div>
       </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <div class="shell">
-        <span class="eyebrow">Commercial operations</span>
-        <h1 id="main-title" tabindex="-1" class="hero-display">We manage supply from specification to delivery.</h1>
-        <p class="hero-sub">
-          Our trade house contracts directly with buyers for individual orders and multi-year supply agreements.
-        </p>
+      <div class="pt-5 bh-rule-top-dark flex flex-wrap gap-3 justify-between t-label !text-[10px] text-white/55">
+        <span>CIPC 2023/600087/07</span><span>CSD MAAA1734887</span>
       </div>
-    </section>
+    </aside>
+    <main id="main" class="lg:col-span-7 min-w-0 divide-y divide-[#131313]/15">
+      <div class="bh-photo-stage bh-halftone aspect-[16/8] w-full">
+        <img src="/assets/bh-27-hardware-staging.jpg" alt="Equipment staged for dispatch in an industrial depot" fetchpriority="high" />
+      </div>
 
-    <!-- Core Services -->
-    <section class="section">
-      <div class="shell">
-        <div class="split-intro">
-          <div>
-            <span class="eyebrow">01 / Contract execution</span>
-            <h2 class="section-heading">Five controls govern each supply contract.</h2>
+      <section id="section-1" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">01</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Commercial execution</div>
+          <h2 class="t-h2">Five checks govern <span class="text-[#77736b] font-normal">each supply contract.</span></h2>
+        </div>
+        <dl class="bh-rule-top">
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Technical fit</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">We compare product codes, standards and equivalent parts against the buyer’s specification.</dd>
           </div>
-          <p>We check technical fit, availability and cost together so buyers can make procurement decisions earlier.</p>
-        </div>
-
-        <div class="grid-2">
-          <article class="panel">
-            <div>
-              <span class="eyebrow">Capability 01</span>
-              <h3>We verify the specification.</h3>
-              <p>We match part numbers, performance criteria and applicable standards against the buyer’s bill of quantities.</p>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div>
-              <span class="eyebrow">Capability 02</span>
-              <h3>We agree the supply schedule.</h3>
-              <p>We confirm quantities, prices and delivery dates for individual purchases and recurring orders.</p>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div>
-              <span class="eyebrow">Capability 03</span>
-              <h3>We confirm manufacturer support.</h3>
-              <p>We check distributor authorisation, product availability and warranty cover before quoting.</p>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div>
-              <span class="eyebrow">Capability 04</span>
-              <h3>We coordinate delivery to site.</h3>
-              <p>We arrange freight, customs clearance and dispatch checks against the agreed delivery terms.</p>
-            </div>
-          </article>
-
-          <article class="panel" style="grid-column: 1 / -1;">
-            <div>
-              <span class="eyebrow">Capability 05</span>
-              <h3>We manage commercial risk.</h3>
-              <p>We review payment terms and capital requirements before accepting an order.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Industries: Active vs Targets -->
-    <section class="section">
-      <div class="shell">
-        <div class="split-intro">
-          <div>
-            <span class="eyebrow">02 / Markets</span>
-            <h2 class="section-heading">South Africa anchors our regional growth.</h2>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Manufacturer support</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">We verify channel authorisation, warranty cover and available stock.</dd>
           </div>
-          <p>Our distribution businesses serve South African institutions, with regional expansion focused on Namibia, Botswana, Zambia and Mozambique.</p>
-        </div>
-
-        <div class="panel" style="padding:clamp(18px,3vw,30px);">
-          <table class="data-table">
-            <caption>Brandhive sector engagement status</caption>
-            <thead>
-              <tr>
-                <th scope="col" style="width:28%;">Sector</th>
-                <th scope="col" style="width:22%;">Status</th>
-                <th scope="col" style="width:50%;">Scope</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Public sector</strong></td>
-                <td><span class="tag-pill tag-active">Active</span></td>
-                <td>ICT and equipment for public bodies, cities and state firms.</td>
-              </tr>
-              <tr>
-                <td><strong>ICT</strong></td>
-                <td><span class="tag-pill">Active</span></td>
-                <td>Computers, barcode readers, network devices and backup power.</td>
-              </tr>
-              <tr>
-                <td><strong>Education</strong></td>
-                <td><span class="tag-pill">Active</span></td>
-                <td>Lab and campus equipment for colleges and research teams.</td>
-              </tr>
-              <tr>
-                <td><strong>Corporate</strong></td>
-                <td><span class="tag-pill">Target</span></td>
-                <td>Office equipment and delivery to business sites.</td>
-              </tr>
-              <tr>
-                <td><strong>Mining</strong></td>
-                <td><span class="tag-pill">Target</span></td>
-                <td>Spares, test devices, safety gear and hardware.</td>
-              </tr>
-              <tr>
-                <td><strong>Industry</strong></td>
-                <td><span class="tag-pill">Target</span></td>
-                <td>Electrical and plant supplies. We exclude work that requires licences or regis&shy;trations we do not hold.</td>
-              </tr>
-              <tr>
-                <td><strong>SADC</strong></td>
-                <td><span class="tag-pill">Growth</span></td>
-                <td>Equipment for industry and utilities across the region.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="shell">
-        <div class="panel-subtle" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
-          <div>
-            <h2 style="font-size:1.5rem;margin-bottom:6px;">Discuss a commercial requirement.</h2>
-            <p>Contact our team about institutional procurement or a distribution partnership.</p>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Commercial risk</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">We assess payment terms and capital requirements before accepting an order.</dd>
           </div>
-          <div class="cta-row">
-            <a href="./buyers.html" class="btn btn-primary">Buyer Enquiries</a>
-            <a href="./suppliers.html" class="btn btn-secondary">Explore a Partnership</a>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Supply schedule</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">We confirm prices, quantities and dates for individual or recurring deliveries.</dd>
           </div>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Delivery to site</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">We coordinate freight, customs clearance and dispatch checks against agreed terms.</dd>
+          </div></dl>
+      </section>
+      <section id="section-2" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">02</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Current focus</div>
+          <h2 class="t-h2">We supply institutional <span class="text-[#77736b] font-normal">and technical buyers.</span></h2>
         </div>
+        <dl class="bh-rule-top">
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Public sector</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">Equipment and technology for government departments, municipalities and state enterprises.</dd>
+          </div>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Enterprise technology</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">Computers, barcode readers, network hardware and backup power.</dd>
+          </div>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Education and research</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">Laboratory equipment and campus infrastructure for colleges, universities and research councils.</dd>
+          </div></dl><a class="pill-btn pill-btn-dark" href="./buyers.html">Discuss a Requirement →</a>
+      </section>
+      <section id="section-3" class="p-7 md:p-14 space-y-6 relative overflow-hidden">
+        <div aria-hidden="true" class="t-h0 text-[#131313]/[0.055] leading-none">03</div>
+        <div class="space-y-2 -mt-10 relative z-10">
+          <div class="t-label text-[#ff5c35]">Expansion priorities</div>
+          <h2 class="t-h2">We assess demand <span class="text-[#77736b] font-normal">in three additional sectors.</span></h2>
+        </div>
+        <dl class="bh-rule-top">
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Corporate procurement</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">Workplace equipment and coordinated delivery across business sites.</dd>
+          </div>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Mining</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">Maintenance supplies, test instruments and protective equipment.</dd>
+          </div>
+          <div class="grid sm:grid-cols-5 gap-2 sm:gap-5 py-5 bh-rule-bottom">
+            <dt class="sm:col-span-2 text-base font-medium tracking-tight">Industrial infrastructure</dt>
+            <dd class="sm:col-span-3 t-body text-[#4b4843]">Electrical equipment and plant supplies. We exclude work requiring specialist registrations we do not hold.</dd>
+          </div></dl><a class="pill-btn pill-btn-dark" href="./markets.html">Regional Markets →</a>
+      </section>
+    </main>
+  </div>
+  <footer id="directory" class="bg-[#131313] text-[#f2efe7]">
+    <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="text-sm font-semibold">Brandhive (Pty) Ltd — South African Trade House</div>
+        <div class="t-label !text-[10px] text-white/55">CIPC 2023/600087/07 • CSD MAAA1734887 • BENONI, SOUTH AFRICA</div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>&copy; 2026 BRANDHIVE (PTY) LTD &middot; REG 2023/600087/07 &middot; CSD MAAA1734887</span>
-        <span><a href="./privacy.html">Privacy Notice &amp; Terms</a> &middot; <a href="./contact.html">Contact</a></span>
-      </div>
+      <nav aria-label="Site links" class="flex flex-wrap gap-x-6 gap-y-4 t-label !text-[10px] text-white/65 max-w-xl">
+        <a href="./index.html" class="hover:text-[#ffe66c]">Home</a>
+        <a href="./buyers.html" class="hover:text-[#ffe66c]">Buyers</a>
+        <a href="./suppliers.html" class="hover:text-[#ffe66c]">Suppliers</a>
+        <a href="./capabilities.html" class="hover:text-[#ffe66c]">Capabilities</a>
+        <a href="./about.html" class="hover:text-[#ffe66c]">About</a>
+        <a href="./markets.html" class="hover:text-[#ffe66c]">Markets</a>
+        <a href="./governance.html" class="hover:text-[#ffe66c]">Governance</a>
+        <a href="./contact.html" class="hover:text-[#ffe66c]">Corporate Enquiries</a>
+        <a href="./privacy.html" class="hover:text-[#ffe66c]">Privacy</a>
+        <a href="./brand/index.html" class="hover:text-[#ffe66c]">Brand OS</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
 </body>
 </html>
