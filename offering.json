@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "organisation": {
     "legal_name": "BRANDHIVE (Pty) Ltd",
     "trading_name": "Brandhive",
@@ -11,26 +11,44 @@
     "telephone": "+27 81 455 4743",
     "website": "https://brandhivegroup.com"
   },
-  "positioning": "Intelligence-led procurement and supply enterprise connecting institutional and corporate demand with verified suppliers, products, and services.",
-  "mission": "To harness intelligence, technology and commercial relationships to discover economic opportunities, connect demand with supply, and create value across markets.",
+  "positioning": "Southern African commercial trade house and principal supply enterprise connecting institutional, utility, mining, and corporate demand with local and global manufacturers.",
+  "mission": "To serve as a trusted commercial gateway connecting South African and global manufacturers with Southern African institutional, industrial, and corporate demand through principal ownership and disciplined execution.",
   "capabilities": [
-    "Strategic sourcing & specification matching",
-    "Institutional & business procurement and supply",
-    "Commercial & supply-corridor intelligence",
-    "Authorised OEM & distributor coordination",
-    "Commercial partnerships & national delivery coordination"
+    "Principal commercial supply & technical specification matching",
+    "Fast-turnaround RFQs & multi-year institutional supply contracts",
+    "Local & global OEM channel execution (South Africa, Europe/Germany, India, China)",
+    "Asset-light direct-to-site & SADC corridor fulfilment",
+    "Supply-to-contract-holder & distributor price-book execution"
   ],
+  "regional_corridors": {
+    "anchor": "ZA",
+    "sadc_horizon": [
+      "NA",
+      "BW",
+      "ZM",
+      "MZ"
+    ]
+  },
+  "supply_partners": {
+    "south_africa": "Authorised distributors, wholesalers, and domestic Tier-0 manufacturers",
+    "international_oem_corridors": [
+      "Europe / Germany",
+      "India",
+      "China",
+      "Global industrial hubs"
+    ]
+  },
   "markets": {
     "active_primary": [
-      "Public sector & state institutions"
+      "South African public sector, state utilities & institutional buyers"
     ],
     "applicable_target": [
-      "Technology & enterprise ICT",
-      "Education & research institutions",
-      "Corporate & commercial operations",
+      "Utilities, power & water infrastructure",
       "Mining & mineral processing",
-      "Industrial & technical MRO",
-      "Infrastructure & utilities"
+      "Industrial instrumentation, valves & technical MRO",
+      "Enterprise ICT, networking & OT systems",
+      "Corporate & commercial operations",
+      "SADC cross-border industrial & public corridors (Namibia, Botswana, Zambia, Mozambique)"
     ]
   },
   "engagement_endpoints": {
