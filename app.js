@@ -1,10 +1,9 @@
 // Brandhive Corporate Website — Accessible Navigation & Buzz-Native Form Submission
 document.addEventListener('DOMContentLoaded', () => {
-  // Keep the topic editable when a partner arrives from Governance.
-  const credentials = document.getElementById('top-cred');
-  if (credentials && new URLSearchParams(location.search).get('topic') === 'credentials_request') {
-    credentials.checked = true;
-  }
+  // Preserve the entry point, while allowing the visitor to change subjects.
+  const topic = new URLSearchParams(location.search).get('topic');
+  const choice = [...document.querySelectorAll('input[name="topic"]')].find(el => el.value === topic);
+  if (choice) choice.checked = true;
 
   const corridor = new URLSearchParams(location.search).get('corridor');
   const description = document.getElementById('buyer-desc');
@@ -188,7 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
           const msg = document.createElement('p');
           msg.style.color = '#131313';
           msg.style.margin = '0';
-          msg.textContent = result.message;
+          const nextStep = {
+            '/api/v1/intake/buyer-enquiry': 'We review availability and delivery terms before quoting.',
+            '/api/v1/intake/supplier-registration': 'We review your product range and distribution rights. Registration does not guarantee orders.',
+            '/api/v1/intake/general-enquiry': 'Our Benoni office will review your enquiry.',
+          };
+          msg.textContent = (nextStep[endpoint] || result.message) + ' Keep this reference for follow-up. You can reach us on +27 81 455 4743.';
           statusBox.appendChild(tag);
           statusBox.appendChild(msg);
           statusBox.hidden = false;

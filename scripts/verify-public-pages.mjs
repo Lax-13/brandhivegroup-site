@@ -1,4 +1,4 @@
-// Run offline against every root document, including the 404 and design references.
+// Check every public document, including the custom 404.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +6,9 @@ import './navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(root + path, 'utf8');
+for (const internal of ['brand','concepts.html','components.html','imagery.html']) {
+  assert.ok(!statSync(root + internal, {throwIfNoEntry:false}), internal + ' belongs outside the public site');
+}
 const pages = readdirSync(root).filter(f => f.endsWith('.html'));
 const origin = 'https://brandhivegroup.com';
 const forms = new Map([
@@ -31,6 +34,11 @@ for (const page of pages) {
       if (target.hash) assert.ok(read(file).includes('id="' + target.hash.slice(1) + '"'), where);
     }
     checked++;
+  }
+  if (page !== '404.html') {
+    const canonical = origin + '/' + (page === 'index.html' ? '' : page);
+    assert.ok(read('sitemap.xml').includes('<loc>' + canonical + '</loc>'), page);
+    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), page);
   }
   const inputs = [...html.matchAll(/<form\b[^>]*>/gi)];
   assert.equal(inputs.length, Number(forms.has(page)), page);

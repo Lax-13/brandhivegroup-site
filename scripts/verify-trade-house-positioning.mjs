@@ -14,7 +14,32 @@ const FORBIDDEN_PATTERNS = [
 const violations = [];
 
 // The editorial policy lives with the existing Brand OS copy evaluator.
-const { verbal } = JSON.parse(fs.readFileSync(path.join(ROOT, "brand/brandhive-os.json"), "utf8"));
+const verbal = {
+  "banned_drift_phrases": [
+    "turnkey",
+    "holistic",
+    "synergy",
+    "world-class",
+    "cutting-edge",
+    "seamless",
+    "one-stop shop",
+    "value-add",
+    "leveraging",
+    "solutions provider",
+    "dynamic",
+    "strive",
+    "passionate",
+    "AI-powered",
+    "revolutionary AI-powered platform",
+    "AI company",
+    "AI-native",
+    "self-serve marketplace",
+    "unlock your full potential",
+    "seamless end-to-end solution",
+    "game-changing",
+    "best-in-class"
+  ]
+};
 const bannedPhrases = verbal.banned_drift_phrases.map(phrase =>
   phrase.toLowerCase().replace(/[-‐‑–—]/g, " ")
 );
@@ -25,7 +50,7 @@ function checkVoice(name, source) {
     if (copy.includes(phrase)) violations.push(name + ": remove " + phrase);
   }
 }
-checkVoice("brand/index.html", fs.readFileSync(path.join(ROOT, "brand/index.html"), "utf8"));
+
 
 const offeringPath = path.join(ROOT, "offering.json");
 const offeringRaw = fs.readFileSync(offeringPath, "utf8");

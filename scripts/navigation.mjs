@@ -12,7 +12,10 @@ const primary = [
   ['governance', 'Governance'],
   ['contact', 'Corporate Enquiries'],
 ];
-const directory = [['index', 'Home'], ...primary, ['privacy', 'Privacy']];
+const directory = [['index', 'Home'], ...primary,
+  ['leadership', 'Leadership'], ['credentials', 'Credentials'],
+  ['partnerships', 'Manufacturer Partnerships'], ['conduct', 'Business Conduct'],
+  ['fraud-prevention', 'Fraud Prevention'], ['news', 'Corporate News'], ['privacy', 'Privacy']];
 
 function render(page) {
   const current = slug => page === slug ? ' aria-current="page"' : '';
