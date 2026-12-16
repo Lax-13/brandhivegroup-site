@@ -88,7 +88,7 @@
           <div class="t-label"><span>02</span> / Corporate correspondence</div>
           <h2 id="contact-form-heading" class="t-h2">Send a <span class="text-[#77736b] font-normal">corporate enquiry.</span></h2>
         </div>
-        <p class="t-body text-[#4b4843]">Choose a subject so we can direct your request. For an existing matter, include the reference and continue on the original email thread.</p>
+        <p class="t-body text-[#4b4843]">Already have a reference? Reply to the original email. For a new enquiry, choose a subject below.</p>
         <form class="space-y-7"
             method="POST"
             action="https://intake.brandhivegroup.com/api/v1/intake/general-enquiry"
@@ -131,7 +131,7 @@
               <legend>Subject <span class="req-mark" aria-hidden="true">*</span></legend>
               <div class="choice-stack">
                 <div class="choice-row">
-                  <input type="radio" id="top-part" name="topic" value="partnerships" checked />
+                  <input type="radio" id="top-part" name="topic" value="partnerships" required />
                   <label for="top-part">Commercial or distribution partnership</label>
                 </div>
                 <div class="choice-row">

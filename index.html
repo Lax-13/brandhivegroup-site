@@ -27,6 +27,24 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+    @media (min-width: 1100px) {
+      .coastal-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 180px;
+        pointer-events: none;
+        background: linear-gradient(to bottom, #13131399 0%, #13131380 55%, transparent);
+      }
+    }
+    .bh-ticker { position: relative; }
+    .bh-ticker button {
+      position: absolute; right: 0; top: 0; height: 100%;
+      padding-inline: 16px; background: #ffe66c; color: #131313;
+      border-left: 1px solid #13131355; cursor: pointer;
+    }
+    .bh-ticker button:focus-visible { outline: 2px solid #131313; outline-offset: -4px; }
+    .bh-ticker-run[data-paused] { animation-play-state: paused; }
     .bh-ticker-run {
       display: flex;
       width: max-content;
@@ -65,15 +83,7 @@
       transform: scale(1.14);
       opacity: 1 !important;
     }
-    .ledger-cta {
-      opacity: 0;
-      transform: translateX(-8px);
-      transition: opacity 220ms var(--ease-expo), transform 220ms var(--ease-expo);
-    }
-    .ledger-row:hover .ledger-cta {
-      opacity: 1;
-      transform: translateX(0);
-    }
+    .ledger-row:focus-visible { outline: 2px solid #131313; outline-offset: 2px; }
     .pill-btn .arrow-glide {
       display: inline-block;
       transition: transform 240ms var(--ease-expo);
@@ -103,6 +113,9 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .bh-ticker-run, .bh-orbit-spin, .bh-pulse-dot { animation: none; }
+      .bh-ticker-run { width: auto; padding-inline: 20px; line-height: 1.7; }
+      .bh-ticker-run span { padding: 0; white-space: normal; }
+      .bh-ticker-run [aria-hidden], .bh-ticker button { display: none; }
       .waffle-cell.is-hot, .waffle-cell.is-near { transform: none; }
       .bh-curtain { clip-path: none !important; }
       .ledger-stagger { opacity: 1; transform: none; }
@@ -181,6 +194,8 @@
 </head>
 <body class="bg-[#f2efe7] text-[#131313] font-sans antialiased selection:bg-[#131313] selection:text-[#f2efe7]">
 
+  <a class="sr-only focus:not-sr-only" href="#hero-kinetic">Skip to content</a>
+  <main>
   <!-- ======================================================================
        PART 1 — DIRECTION B: OBSIDIAN INSTRUMENT (100svh Full-Bleed + 4-Corner Nav)
        ====================================================================== -->
@@ -216,7 +231,7 @@
   </header>
 
     <!-- Headline and coastal view -->
-    <div id="hero-kinetic" class="relative z-10 my-auto py-12">
+    <div id="hero-kinetic" tabindex="-1" class="relative z-10 my-auto py-12">
       <div class="flex items-center gap-2.5 t-label text-white/60 mb-5">
         <span class="w-2 h-2 rounded-full bg-[#ff5c35] bh-pulse-dot"></span>
         <span>SOUTH AFRICAN TRADE HOUSE · INSTITUTIONAL SUPPLY</span>
@@ -241,11 +256,12 @@
   </section>
 
   <!-- AMBIENT CORRIDOR TICKER TAPE (From Brand OS motion-kit.html) -->
-  <div class="bg-[#ffe66c] text-[#131313] py-3 overflow-hidden bh-rule-bottom">
+  <div class="bh-ticker bg-[#ffe66c] text-[#131313] py-3 overflow-hidden bh-rule-bottom">
     <div class="bh-ticker-run t-label !text-[10px]">
-      <span class="pr-8">SOUTH AFRICA • CIPC 2023/600087/07 • CSD MAAA1734887 • LEVEL 1 B-BBEE • 100% BLACK YOUTH OWNERSHIP • MANUFACTURERS: ZA · DE · IN · CN • REGIONAL FOCUS: NA · BW · ZM · MZ • </span>
-      <span class="pr-8">SOUTH AFRICA • CIPC 2023/600087/07 • CSD MAAA1734887 • LEVEL 1 B-BBEE • 100% BLACK YOUTH OWNERSHIP • MANUFACTURERS: ZA · DE · IN · CN • REGIONAL FOCUS: NA · BW · ZM · MZ • </span>
+      <span class="pr-8">SOUTH AFRICA • CIPC 2023/600087/07 • CSD MAAA1734887 • LEVEL 1 B-BBEE • 100% BLACK YOUTH OWNERSHIP • SOURCING OPTIONS: ZA · DE · IN · CN • REGIONAL FOCUS: NA · BW · ZM · MZ • </span>
+      <span aria-hidden="true" class="pr-8">SOUTH AFRICA • CIPC 2023/600087/07 • CSD MAAA1734887 • LEVEL 1 B-BBEE • 100% BLACK YOUTH OWNERSHIP • SOURCING OPTIONS: ZA · DE · IN · CN • REGIONAL FOCUS: NA · BW · ZM · MZ • </span>
     </div>
+    <button type="button" class="t-label" hidden>Pause</button>
   </div>
 
   <!-- ======================================================================
@@ -356,45 +372,42 @@
       <div class="flex flex-wrap items-end justify-between gap-4 pb-5 bh-rule-bottom">
         <div>
           <div class="t-label text-[#69655e]">03 / SUPPLY MARKETS</div>
-          <h2 class="t-h2 mt-1">Four supply markets. <span class="text-[#69655e] font-normal">One local contract.</span></h2>
+          <h2 class="t-h2 mt-1">Supply options for <span class="text-[#69655e] font-normal">institutional buyers.</span></h2>
+          <p class="t-body text-[#4b4843] mt-2">We confirm origin, freight and delivery terms for each quotation.</p>
         </div>
         <span class="t-label text-[#69655e]"><a href="./markets.html" class="hover:underline">Explore our markets ↗</a></span>
       </div>
 
       <div class="divide-y divide-[#131313]/14 bh-rule-bottom">
-        <a href="./buyers.html?corridor=South+Africa+National+(ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:0ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">01 / ZA → ZA</div>
+        <a href="./buyers.html?origin=ZA#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:0ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">01 / ZA</div>
           <div class="md:col-span-3 t-h3">South African supply</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Local manufacturers and authorised distributors of network hardware and electrical equipment.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
-            <span>ZAR</span>
             <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
-        <a href="./buyers.html?corridor=Germany+%2F+Europe+OEM+(DE+to+ZA)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:70ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">02 / DE → ZA</div>
+        <a href="./buyers.html?origin=DE#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:70ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">02 / DE</div>
           <div class="md:col-span-3 t-h3">Germany and Europe</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Precision instruments and switchgear for utilities and industrial operators.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
-            <span>EXW / CIF</span>
             <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
-        <a href="./buyers.html?corridor=India+Manufacturing+(IN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:140ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">03 / IN → SADC</div>
+        <a href="./buyers.html?origin=IN#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:140ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">03 / IN</div>
           <div class="md:col-span-3 t-h3">India</div>
           <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Electrical assemblies and industrial consumables for institutional contracts.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
-            <span>FOB / CIF</span>
             <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
-        <a href="./buyers.html?corridor=China+Direct+Factory+(CN+to+SADC)#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:210ms">
-          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">04 / CN → SADC</div>
+        <a href="./buyers.html?origin=CN#buyer-form" class="ledger-row ledger-stagger py-7 grid grid-cols-1 md:grid-cols-12 gap-3 items-center" style="transition-delay:210ms">
+          <div class="md:col-span-2 t-label ledger-accent text-[#b53819]">04 / CN</div>
           <div class="md:col-span-3 t-h3">China</div>
-          <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Rugged devices and network hardware for regional distribution.</div>
+          <div class="md:col-span-5 text-sm ledger-muted text-[#4b4843]">Rugged devices and network hardware for institutional buyers.</div>
           <div class="md:col-span-2 md:text-right flex md:justify-end items-center gap-2 t-label tabular-nums">
-            <span>FOB / DDP</span>
             <span class="ledger-cta text-[#b53819]">RFQ →</span>
           </div>
         </a>
@@ -402,6 +415,7 @@
     </div>
   </section>
 
+  </main>
   <!-- Minimal Architectural Footer -->
   <footer id="directory" class="bg-[#131313] text-[#f2efe7] bh-rule-top-dark">
     <div class="bh-frame py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -430,6 +444,12 @@
   </footer>
 
   <script>
+    const ticker = document.querySelector('.bh-ticker-run');
+    const tickerButton = document.querySelector('.bh-ticker button');
+    tickerButton.hidden = false;
+    tickerButton.addEventListener('click', () => {
+      tickerButton.textContent = ticker.toggleAttribute('data-paused') ? 'Resume' : 'Pause';
+    });
     // 1. Silky 60fps Waffle Matrix (Bounding-Box Math — Zero Hit-Target Jitter)
     const telemetryEl = document.getElementById('waffle-telemetry');
     document.querySelectorAll('.waffle-grid').forEach((grid) => {

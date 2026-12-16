@@ -72,8 +72,8 @@
 
         <div class="space-y-2 pt-2">
           <div class="flex items-center justify-between t-label !text-[10px]">
-            <span class="text-white/55">ENQUIRY READINESS</span>
-            <span id="buyer-progress-pct" class="text-[#ffe66c] tabular-nums">0% READY</span>
+            <span class="text-white/55">FORM PROGRESS</span>
+            <span id="buyer-progress-pct" class="text-[#ffe66c] tabular-nums">0 OF 6 REQUIRED FIELDS</span>
           </div>
           <div class="h-[2px] w-full bg-white/15 overflow-hidden">
             <div id="buyer-progress-bar" role="progressbar" aria-label="Required fields completed" aria-valuenow="0" class="h-full bg-[#ff5c35] w-0 transition-all duration-300"></div>
@@ -152,7 +152,8 @@
 
           <div>
             <label for="buyer-desc" class="block t-label text-[#77736b] mb-1">Requirement Summary *</label>
-            <textarea id="buyer-desc" name="description" aria-describedby="buyer-desc-hint" maxlength="3000" required rows="3" class="bh-input" placeholder="Describe the items, equipment, or contract supply required"></textarea>
+            <p id="buyer-origin" class="field-hint" hidden></p>
+            <textarea id="buyer-desc" name="description" aria-describedby="buyer-origin buyer-desc-hint" maxlength="3000" required rows="3" class="bh-input" placeholder="Describe the items, equipment, or contract supply required"></textarea>
             <p id="buyer-desc-hint" class="text-xs text-[#77736b] mt-1.5">Include item descriptions, scope, or contract duration.</p>
           </div>
 
@@ -187,7 +188,7 @@
           <div>
             <label for="buyer-file" class="block t-label text-[#77736b] mb-2">Attach BOQ / Spec Sheet (Optional)</label>
             <input type="file" id="buyer-file" name="attachment_file" aria-describedby="buyer-file-hint" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.txt" class="w-full text-xs font-mono" />
-            <p id="buyer-file-hint" class="field-hint">PDF, Word, Excel, CSV, TXT, PNG or JPG · Up to 5 MB.</p>
+            <p id="buyer-file-hint" class="field-hint">PDF, Word, Excel, CSV, TXT, PNG or JPG · Up to 5 MB. Exclude identity documents, banking records and unrelated personal details.</p>
           </div>
 
           <label class="flex items-start gap-3 text-xs text-[#4b4843]">

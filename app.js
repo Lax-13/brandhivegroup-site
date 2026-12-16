@@ -5,10 +5,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const choice = [...document.querySelectorAll('input[name="topic"]')].find(el => el.value === topic);
   if (choice) choice.checked = true;
 
-  const corridor = new URLSearchParams(location.search).get('corridor');
+  // Preserve existing RFQ links without counting a suggested origin as buyer input.
+  const params = new URLSearchParams(location.search);
+  const origins = new Map([
+    ['ZA', 'South Africa'], ['DE', 'Germany and Europe'], ['IN', 'India'], ['CN', 'China'],
+  ]);
+  const legacyOrigins = new Map([
+    ['South Africa National (ZA)', 'ZA'], ['Germany / Europe OEM (DE to ZA)', 'DE'],
+    ['India Manufacturing (IN to SADC)', 'IN'], ['China Direct Factory (CN to SADC)', 'CN'],
+  ]);
+  const origin = origins.get(params.get('origin') || legacyOrigins.get(params.get('corridor')));
   const description = document.getElementById('buyer-desc');
-  if (description && corridor && !description.value) {
-    description.value = `Corridor enquiry (${corridor.slice(0, 120)}): `;
+  const originHint = document.getElementById('buyer-origin');
+  const context = origin && description && originHint ? `Sourcing option: ${origin}` : '';
+  if (context) {
+    originHint.textContent = context;
+    originHint.hidden = false;
+    description.maxLength -= context.length + 1;
   }
 
   const queryIntakeBase = new URLSearchParams(window.location.search).get('intake_base');
@@ -50,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let idempotencyKey = newKey();
     const categories = Array.from(form.querySelectorAll('[name="categories"]'));
     const desk = form.closest('.story');
+    const topics = Array.from(form.querySelectorAll('input[name="topic"]'));
     const progress = desk.querySelector('[role="progressbar"]');
     const percent = desk.querySelector('[id$="-progress-pct"]');
     const controls = Array.from(form.querySelectorAll('input:not([name="website_url_trap"]), textarea, select'))
@@ -57,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const required = controls.filter(c => c.required || c === categories[0]);
 
     function errorFor(c) {
+      if (c === topics[0]) return topics.some(radio => radio.checked) ? '' : 'Choose an enquiry subject.';
       if (c === categories[0] && !categories.some(box => box.checked)) return 'Select at least one supply category.';
       if (c.type === 'checkbox' && c.required && !c.checked) return 'Confirm your consent to send this enquiry.';
       if (c.required && !c.value.trim()) return 'Complete this field.';
@@ -73,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function validate(c) {
       const message = errorFor(c);
-      const group = c === categories[0] ? c.closest('fieldset') : c.closest('.field, label') || c.parentElement;
+      const group = (c === categories[0] || c === topics[0]) ? c.closest('fieldset') : c.closest('.field, label') || c.parentElement;
       let error = group.querySelector('.field-error');
       if (!error && message) {
         error = document.createElement('span');
@@ -100,12 +115,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const value = Math.round(100 * completed / required.length);
       progress.style.width = value + '%';
       progress.setAttribute('aria-valuenow', String(value));
-      percent.textContent = value === 100 ? '100% READY TO SUBMIT' : value + '% READY';
+      const label = `${completed} of ${required.length} required fields`;
+      progress.setAttribute('aria-valuetext', label);
+      percent.textContent = label.toUpperCase();
     }
 
     form.noValidate = true;
     form.addEventListener('input', e => {
-      const c = e.target.name === 'categories' ? categories[0] : e.target;
+      const c = e.target.name === 'categories' ? categories[0]
+        : e.target.name === 'topic' ? topics[0] : e.target;
       if (c.hasAttribute('aria-invalid')) validate(c);
       if (!submitBtn.disabled) {
         if (!statusBox.hidden) idempotencyKey = newKey();
@@ -150,6 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
             payload[key] = String(val);
           }
         });
+        if (context && description.form === form) {
+          payload.description = `${context}\n${payload.description}`;
+        }
         payload.privacy_consent = form.querySelector('input[name="privacy_consent"]')?.checked === true;
         payload.idempotency_key = idempotencyKey;
 
@@ -196,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
           statusBox.appendChild(tag);
           statusBox.appendChild(msg);
           statusBox.hidden = false;
-          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          statusBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
         }
         document.title = `Submission Received (${result.receipt_id}) | Brandhive`;
         form.reset();
