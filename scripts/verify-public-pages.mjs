@@ -27,6 +27,9 @@ for (const page of pages) {
       assert.match(ref, /^mailto:(admin|rfq)@brandhivegroup\.com$/, where);
     } else if (target.protocol === 'tel:') {
       assert.match(ref, /^tel:\+\d{8,15}$/, where);
+    } else if (target.href === 'https://www.linkedin.com/company/brandhive-group/') {
+      // Official company profile: the only approved third-party navigation destination.
+      assert.equal(ref, 'https://www.linkedin.com/company/brandhive-group/', where);
     } else {
       assert.equal(target.origin, origin, where);
       const file = target.pathname.slice(1) || 'index.html';
