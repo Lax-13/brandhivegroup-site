@@ -48,6 +48,7 @@ ${links(primary, true)}
       </div>
       <nav aria-label="Site links" class="bh-directory t-label">
 ${links(directory, false)}
+        <a href="https://www.linkedin.com/company/brandhive-group/">LinkedIn</a>
       </nav>
     </div>
   </footer>`;
